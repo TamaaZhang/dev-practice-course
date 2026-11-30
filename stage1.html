@@ -309,10 +309,15 @@ a.btn:hover { text-decoration: none; }
   <div class="meta"></div>
   <p>看板帳號放在試算表的「使用者」工作表。密碼<strong>只存雜湊</strong>：一串從密碼算出來的亂碼，還原不回密碼。就算試算表外流，別人也拿不到你的密碼。</p>
   <ol class="steps">
-    <li>自己編一個這門課專用的密碼（8 個字以上）。<strong>不要用公司或個人帳號的密碼。</strong></li>
+    <li>自己想一個這門課專用的<strong>新密碼</strong>（8 個字以上），之後登入看板就用它，請記住。<strong>不要用公司或個人帳號的密碼。</strong></li>
     <li>在<strong>你自己的終端機</strong>，到起始包的 <code>bff</code> 資料夾執行：
       <div class="cp block"><code>npm run hash-password</code></div>
-      照提示輸入兩次密碼（打字時畫面不會顯示），最後會印出一行 <code>scrypt$</code> 開頭的雜湊。
+      畫面會分兩步問你，打字時只會顯示 <code>*</code>：
+      <ol>
+        <li>「第 1 步｜輸入你要設定的新密碼」：輸入剛剛想好的密碼，按 Enter。</li>
+        <li>「第 2 步｜再輸入一次同一個密碼」：再輸入一次確認沒打錯，按 Enter。</li>
+      </ol>
+      兩次一樣，就會印出一行 <code>scrypt$</code> 開頭的雜湊；太短或兩次不一樣，會請你從第 1 步重新輸入。
       <div class="warn"><p>不要請 AI 幫你執行：AI 執行的指令和你輸入的內容會留在對話紀錄裡。這支程式也會拒絕從 AI 傳入的密碼。</p></div>
     </li>
     <li>在試算表「使用者」工作表新增一列：
