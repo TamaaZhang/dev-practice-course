@@ -3,7 +3,8 @@
 <section data-step data-min="2" data-title="概覽">
   <h1>概覽</h1>
   <div class="meta"></div>
-  <p>這個階段把看板的資料來源從 Google Sheet 換成階段二建好的 ECP 單元。看板的畫面和操作<strong>完全一樣</strong>，查詢、新增、修改、刪除一次換完。</p>
+  <p>這個階段把會議室和預約從 Google Sheet 換成階段二建好的 ECP 單元。看板的畫面和操作<strong>完全一樣</strong>，查詢、新增、修改、刪除一次換完。</p>
+  <p><strong>登入不換</strong>：帳號還是放在 Google Sheet 的「使用者」，所以 Sheet 的設定要留著。預約人的帳號存在 ECP，名字從 Sheet 查，BFF 把兩邊合起來。</p>
   <table>
     <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
     <tr><td>A. 加上 ECP 設定</td><td>在 <code>bff/.env</code> 加四行</td><td>你</td></tr>
@@ -13,8 +14,8 @@
   </table>
   <h2>開始前</h2>
   <ul>
-    <li>階段一的「新增修改刪除」驗收通過。</li>
-    <li>階段二做完：本地 ECP 已啟動，兩個單元和範例資料都在，「建立 ECP 單元」驗收通過。</li>
+    <li>階段一的「登入」「新增修改刪除」驗收通過。</li>
+    <li>階段二做完：本地 ECP 已啟動，兩個單元（含 <code>FBookerAccount</code>）和範例資料都在，「建立 ECP 單元」驗收通過。</li>
     <li>手邊有階段二最後記下的設定（ECP 網址、帳號、兩個單元編碼）。</li>
   </ul>
 </section>
@@ -27,8 +28,9 @@
     <tr><th>檔案</th><th>這個階段</th></tr>
     <tr><td><code>web/</code>（前端）</td><td><strong>不動</strong></td></tr>
     <tr><td><code>bff/src/graphql/</code>（前端和 BFF 之間的約定）</td><td><strong>不動</strong></td></tr>
-    <tr><td><code>bff/src/meetingRooms/meetingRoomService.js</code>（業務規則：檢查輸入、衝突、排序）</td><td><strong>不動</strong></td></tr>
-    <tr><td><code>bff/src/sources/sheetSource.js</code>（Google Sheet 轉接層）</td><td>不動，留著可以切回去</td></tr>
+    <tr><td><code>bff/src/meetingRooms/meetingRoomService.js</code>（業務規則：登入檢查、檢查輸入、衝突、排序、預約人）</td><td><strong>不動</strong></td></tr>
+    <tr><td><code>bff/src/auth/</code>、<code>sheetUserSource.js</code>（登入、使用者）</td><td><strong>不動</strong>：登入一直用 Google Sheet</td></tr>
+    <tr><td><code>bff/src/sources/sheetSource.js</code>（Google Sheet 的會議室、預約轉接層）</td><td>不動，留著可以切回去</td></tr>
     <tr><td><code>bff/src/sources/ecpSource.js</code>、<code>ecpUnits.js</code></td><td><strong>新增</strong>：唯一會呼叫 ECP 的地方、ECP 白名單</td></tr>
     <tr><td><code>bff/src/config.js</code>、<code>index.js</code></td><td>小改：讀 ECP 設定，依 <code>DATA_SOURCE</code> 選資料來源</td></tr>
   </table>
@@ -56,7 +58,8 @@ ECP_LOGIN_NAME=administrator
 ECP_LOGIN_PASSWORD='你的密碼'</code></div>
     </li>
     <li>把 <code>你的密碼</code> 換成你的 ECP 密碼（在 <code>初始密碼.txt</code>；如果你改過密碼，填新的），<strong>前後的單引號要留著</strong>。沒有單引號的話，密碼裡的 <code>#</code> 和後面的字會被當成註解切掉，ECP 就會說密碼錯。</li>
-    <li>存檔。Sheet 的兩行（<code>SHEET_API_URL</code>、<code>SHEET_API_TOKEN</code>）留著，驗收時會切回去比較。</li>
+    <li>存檔。Sheet 的兩行（<code>SHEET_API_URL</code>、<code>SHEET_API_TOKEN</code>）<strong>一定要留著</strong>：登入要用，驗收時也會切回去比較。</li>
+    <li>如果 <code>bff/.env</code> 裡已經有 <code>DATA_SOURCE=sheet</code> 或空的 <code>ECP_</code> 開頭的行（從 <code>.env.example</code> 複製來的），直接改那幾行，不要重複加。</li>
   </ol>
   <div class="warn"><p><strong>密碼錯約 3 次，ECP 會把帳號鎖 30 分鐘</strong>，鎖住期間連 ECP 網頁也登不進去。BFF 收到一次帳密錯誤就會停止連線；看到 <code>source_auth_failed</code> 時，先檢查 <code>bff/.env</code> 的密碼再重新 <code>npm start</code>，不要一直重試。</p></div>
   <div class="note"><p>密碼和階段一的通行碼一樣只寫在 <code>bff/.env</code>（原因見階段一準備 D）；網址和帳號不是秘密，可以直接告訴 AI。起始包的 <code>bff/.env.example</code> 也有這幾行和說明，可以對照。</p></div>
@@ -68,12 +71,12 @@ ECP_LOGIN_PASSWORD='你的密碼'</code></div>
   <ol class="steps">
     <li>先停掉 BFF（在跑 <code>npm start</code> 的終端機按 Ctrl+C）。</li>
     <li>在 Claude Code 輸入：<span class="cp"><code>/bff-ecp</code></span><br>
-      Codex 使用者：把起始包 <code>提示詞/3_改接ECP.md</code> 的內容整份貼上。</li>
+      Codex 使用者：把起始包 <code>提示詞/4_改接ECP.md</code> 的內容整份貼上。</li>
     <li>AI 會先問你四件事：階段一驗收過了嗎、階段二做完了嗎、單元編碼和欄位名稱和階段二的表格一樣嗎、<code>bff/.env</code> 加好 ECP 設定了嗎。都是就回答「是」。
       <div class="note"><p>如果你在階段二用了不同的編碼或欄位名稱，這時告訴 AI 實際的名稱（這是公開資訊），它會寫進 <code>ecpUnits.js</code>。</p></div>
     </li>
-    <li>AI 開始寫程式。它每寫完一個檔案會說明那個檔案負責什麼。注意看它最後列出的檔案：前端、GraphQL、service 應該都<strong>沒有</strong>在裡面。</li>
-    <li>寫完後在 <code>bff</code> 資料夾執行 <code>npm start</code>，終端機應該印出「資料來源：ECP」。打開 <a href="http://localhost:4000" target="_blank" rel="noopener">http://localhost:4000</a>。
+    <li>AI 開始寫程式。它每寫完一個檔案會說明那個檔案負責什麼。注意看它最後列出的檔案：前端、GraphQL、service、登入應該都<strong>沒有</strong>在裡面。</li>
+    <li>寫完後在 <code>bff</code> 資料夾執行 <code>npm start</code>，終端機應該印出「會議室和預約：ECP」。打開 <a href="http://localhost:4000" target="_blank" rel="noopener">http://localhost:4000</a>，用同一個看板帳號重新登入（BFF 重開了）。
       查建範例資料的那一天，會議室後面出現「台北」、看到的是 ECP 裡的預約，就是接上了。你的看板外觀可以和下圖不一樣，看的是資料對不對：
       <figure class="shot"><a href="img/stage3/k1.jpg" target="_blank" rel="noopener"><img src="img/stage3/k1.jpg" alt="看板查 2026/11/25，紅框標出時間軸上從 ECP 查到的兩筆預約，和會議室選項的「台北 9樓」" loading="lazy" width="800"></a></figure></li>
   </ol>
@@ -83,25 +86,27 @@ ECP_LOGIN_PASSWORD='你的密碼'</code></div>
 <section data-step data-min="15" data-title="驗收：改接 ECP">
   <h1>驗收：改接 ECP</h1>
   <div class="meta"></div>
-  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「改接 ECP」（Codex：貼上 <code>提示詞/驗收.md</code>），結果寫進 <code>驗收檢核表/4_改接ECP.md</code>。</p>
+  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「改接 ECP」（Codex：貼上 <code>提示詞/驗收.md</code>），結果寫進 <code>驗收檢核表/5_改接ECP.md</code>。</p>
   <p>寫入的項目要<strong>同時看看板和 ECP 畫面</strong>。ECP 的預約清單用這個網址打開，每次按「重新整理」：</p>
   <p><span class="cp"><code>http://127.0.0.1:22821/aipower/Demo.MeetingRoomApply.List.page</code></span></p>
-  <h2>你會做的 8 件事</h2>
+  <h2>你會做的 9 件事</h2>
   <table>
     <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
-    <tr><td>1</td><td>看板查建範例資料的那一天</td><td>「專案週會」「客戶簡報」，依開始時間排序，地點「台北」</td></tr>
-    <tr><td>2</td><td>在 ECP 畫面新增一筆同一天的預約，回看板再查</td><td>新的那筆出現，不用重啟 BFF</td></tr>
-    <tr><td>3</td><td>在看板新增 16:00–17:00</td><td>看板和 ECP 清單都多一筆</td></tr>
-    <tr><td>4</td><td>改成 17:00–18:00</td><td>看板和 ECP 清單的時間都變了</td></tr>
-    <tr><td>5</td><td>刪除那筆</td><td>看板和 ECP 清單都不見了</td></tr>
-    <tr><td>6</td><td>在「九樓討論室」新增 09:30–10:30</td><td>「這個時段已經有人預約了」（<code>DATA-409</code>），ECP 沒有多一筆</td></tr>
-    <tr><td>7</td><td>停止 ECP（Windows：<code>停止ECP.cmd</code>；Mac：<code>bash ecp.sh stop</code>），看板再查</td><td>資料來源暫時無法使用（<code>DATA-503</code>），有追蹤編號；終端機沒有印出密碼。做完把 ECP 啟動回來</td></tr>
-    <tr><td>8</td><td><code>DATA_SOURCE</code> 改成 <code>sheet</code>，重新 <code>npm start</code></td><td>看板變回 Google Sheet 的資料，程式一行都沒改。做完改回 <code>ecp</code></td></tr>
+    <tr><td>1</td><td><code>npm start</code>，打開看板</td><td>要重新登入；用同一個看板帳號登得進去（登入還在 Sheet）</td></tr>
+    <tr><td>2</td><td>看板查建範例資料的那一天</td><td>「專案週會」「客戶簡報」，依開始時間排序，地點「台北」</td></tr>
+    <tr><td>3</td><td>在 ECP 畫面新增一筆同一天的預約，回看板再查</td><td>新的那筆出現，不用重啟 BFF</td></tr>
+    <tr><td>4</td><td>在看板新增 16:00–17:00</td><td>看板和 ECP 清單都多一筆；看板的預約人是你的名字，ECP 的「預約人帳號」是你的帳號</td></tr>
+    <tr><td>5</td><td>改成 17:00–18:00</td><td>看板和 ECP 清單的時間都變了；預約人沒變</td></tr>
+    <tr><td>6</td><td>刪除那筆</td><td>看板和 ECP 清單都不見了</td></tr>
+    <tr><td>7</td><td>在「九樓討論室」新增 09:30–10:30</td><td>「這個時段已經有人預約了」（<code>DATA-409</code>），ECP 沒有多一筆</td></tr>
+    <tr><td>8</td><td>停止 ECP（Windows：<code>停止ECP.cmd</code>；Mac：<code>bash ecp.sh stop</code>），看板再查</td><td>資料來源暫時無法使用（<code>DATA-503</code>），有追蹤編號；終端機沒有印出密碼。做完把 ECP 啟動回來</td></tr>
+    <tr><td>9</td><td><code>DATA_SOURCE</code> 改成 <code>sheet</code>，重新 <code>npm start</code>、登入</td><td>看板變回 Google Sheet 的資料，程式一行都沒改。做完改回 <code>ecp</code></td></tr>
   </table>
-  <p>第 3 項做完的樣子：看板出現新的那筆，ECP 清單按「重新整理」後也多了同一筆。</p>
+  <p>第 4 項做完的樣子：看板出現新的那筆，預約人是你的名字；ECP 清單按「重新整理」後也多了同一筆。</p>
+  <figure class="shot"><a href="img/stage3/l1.jpg" target="_blank" rel="noopener"><img src="img/stage3/l1.jpg" alt="改接 ECP 後的看板，紅框標出右上角登入的人和清單的預約人「講師」" loading="lazy" width="800"></a><figcaption>講師版的畫面：預約存在 ECP，預約人的名字從 Sheet 查出來。</figcaption></figure>
   <figure class="shot"><a href="img/stage3/k2.jpg" target="_blank" rel="noopener"><img src="img/stage3/k2.jpg" alt="看板新增後，紅框標出時間軸和清單上 16:00–17:00 的「試跑會議」，以及「已新增「試跑會議」」訊息" loading="lazy" width="800"></a></figure>
   <figure class="shot"><a href="img/stage3/e1.jpg" target="_blank" rel="noopener"><img src="img/stage3/e1.jpg" alt="ECP 會議室預約列表，紅框標出同一筆「試跑會議」" loading="lazy" width="800"></a></figure>
-  <div class="note"><p>第 8 項就是這門課的重點：前端和業務規則完全不知道資料是從 Sheet 還是 ECP 來的。</p></div>
+  <div class="note"><p>第 9 項就是這門課的重點：前端和業務規則完全不知道資料是從 Sheet 還是 ECP 來的。</p></div>
 </section>
 
 <section data-step data-min="10" data-optional data-title="看懂程式">
@@ -113,6 +118,7 @@ ECP_LOGIN_PASSWORD='你的密碼'</code></div>
     <li><span class="cp"><code>ECP 回傳 _failed 的時候，BFF 怎麼決定要回 DATA-503、DATA-404 還是 DATA-502？</code></span></li>
     <li><span class="cp"><code>ecpUnits.js 的白名單擋了哪些東西？如果前端想查別的單元會怎樣？</code></span></li>
     <li><span class="cp"><code>為什麼排序和衝突檢查不用為 ECP 重寫？</code></span></li>
+    <li><span class="cp"><code>預約存在 ECP、名字在 Sheet，看板上的預約人是在哪裡合起來的？</code></span></li>
   </ul>
   <h2>一個值得記住的發現</h2>
   <p>在 ECP 畫面上，「會議室」是必填，不選就存不了。但透過 API 寫入時，ECP <strong>不檢查必填，也不檢查選的會議室存不存在</strong>：畫面上的檢查只在畫面。</p>
@@ -122,11 +128,13 @@ ECP_LOGIN_PASSWORD='你的密碼'</code></div>
 <section data-step data-min="1" data-title="做完了">
   <h1>做完了</h1>
   <div class="meta"></div>
-  <p>你完成了整門課：同一個看板，先接 Google Sheet，再接 ECP，前端和業務規則都沒改。</p>
+  <p>你完成了整門課：同一個要登入的看板，先接 Google Sheet，再把會議室和預約接到 ECP，前端、業務規則、登入都沒改。</p>
   <h2>回顧 BFF 做了哪些事</h2>
   <table>
     <tr><th>BFF 的工作</th><th>在這門課的哪裡</th></tr>
     <tr><td>保管密碼</td><td>通行碼、ECP 密碼由 BFF 保管在 <code>bff/.env</code>，瀏覽器看不到</td></tr>
+    <tr><td>登入</td><td>密碼只存雜湊、比對在 BFF；登入後靠 HttpOnly cookie；預約人由 BFF 填，前端冒充不了</td></tr>
+    <tr><td>合併資料</td><td>預約在 ECP、名字在 Sheet，BFF 合在一起給前端</td></tr>
     <tr><td>白名單</td><td>只能讀寫固定的工作表、單元、欄位</td></tr>
     <tr><td>檢查輸入</td><td>主旨、時間、會議室、時段衝突，在寫入前擋下</td></tr>
     <tr><td>整理資料</td><td>中文欄名、F 開頭欄位都轉成 <code>topic</code>、<code>startsAt</code> 這類前端好懂的名稱</td></tr>
@@ -141,7 +149,9 @@ ECP_LOGIN_PASSWORD='你的密碼'</code></div>
   <table>
     <tr><th>看到</th><th>原因</th></tr>
     <tr><td><code>npm start</code> 拒絕啟動，說缺 ECP 設定</td><td><code>bff/.env</code> 少了某一行，或密碼後面是空的。照錯誤訊息補上</td></tr>
-    <tr><td>終端機還是印出「資料來源：Google Sheet」</td><td><code>DATA_SOURCE</code> 不是 <code>ecp</code>，或改完沒有重新 <code>npm start</code></td></tr>
+    <tr><td>終端機還是印出「會議室和預約：Google Sheet」</td><td><code>DATA_SOURCE</code> 不是 <code>ecp</code>，或改完沒有重新 <code>npm start</code></td></tr>
+    <tr><td><code>npm start</code> 拒絕啟動，說缺 <code>SHEET_API_URL</code> 或 <code>SHEET_API_TOKEN</code></td><td>Sheet 的設定被刪了。登入還在用 Sheet，兩行都要留著</td></tr>
+    <tr><td>新增的預約，ECP 清單看不到「預約人帳號」</td><td>「預約人帳號」沒放進「列表類型」；或 ECP 沒有 <code>FBookerAccount</code> 欄位（看板的預約人會是「—」）</td></tr>
     <tr><td>看板顯示 <code>DATA-503</code>、<code>source_unavailable</code></td><td>ECP 沒有啟動，或 <code>ECP_BASE_URL</code> 打錯（結尾是 <code>/aipower</code>）</td></tr>
     <tr><td>看板顯示 <code>DATA-503</code>、<code>source_auth_failed</code></td><td>ECP 帳號或密碼錯。常見原因：密碼沒有用單引號包起來（密碼裡有 <code>#</code>），或改了 ECP 密碼但 <code>bff/.env</code> 沒改。改好後重新 <code>npm start</code></td></tr>
     <tr><td>ECP 網頁說帳號已被鎖定</td><td>密碼連錯約 3 次。等 30 分鐘自動解鎖，這段時間先把 <code>bff/.env</code> 的密碼改對</td></tr>

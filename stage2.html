@@ -184,12 +184,12 @@ a.btn:hover { text-decoration: none; }
 <section data-step data-min="2" data-title="概覽">
   <h1>概覽</h1>
   <div class="meta"></div>
-  <p>做完這份說明，你的本地 ECP 會有兩個單元（「會議室」「會議室預約」），以及和 Google Sheet 一樣的範例資料。階段三的 BFF 會改從這兩個單元讀寫資料。</p>
+  <p>做完這份說明，你的本地 ECP 會有兩個單元（「會議室」「會議室預約」），以及和 Google Sheet 一樣的範例資料。階段三的 BFF 會改從這兩個單元讀寫會議室和預約。登入用的「使用者」<strong>不搬</strong>，一直留在 Google Sheet。</p>
   <p><strong>不用寫程式</strong>，全部在 ECP 畫面上用 QS（快速設定）完成。</p>
   <h2>你會做的事</h2>
   <ul>
     <li>建一個字典（下拉選單的選項）</li>
-    <li>建兩個單元，並設定它們的欄位</li>
+    <li>建兩個單元，並設定它們的欄位（「會議室預約」要有「預約人帳號」）</li>
     <li>手動建 2 間會議室、2 筆預約</li>
   </ul>
   <h2>開始前</h2>
@@ -212,6 +212,8 @@ a.btn:hover { text-decoration: none; }
     <tr><td>第一列的欄名（「主旨」「開始時間」…）</td><td>欄位的「資料庫欄位」（<code>FName</code>、<code>FNormalMeetingStartDateTime</code>…）</td></tr>
     <tr><td>一列資料</td><td>一筆資料，ECP 自動給一個 <code>FId</code> 當編號</td></tr>
     <tr><td>會議室編號 <code>R01</code></td><td>「實體框」直接選會議室，存的是會議室的 <code>FId</code></td></tr>
+    <tr><td>「預約人帳號」（<code>alice</code>）</td><td>文字方塊 <code>FBookerAccount</code>，一樣存帳號</td></tr>
+    <tr><td>「使用者」工作表</td><td><strong>沒有</strong>：登入一直用 Google Sheet</td></tr>
   </table>
 </section>
 
@@ -293,20 +295,23 @@ a.btn:hover { text-decoration: none; }
       <figure class="shot"><a href="img/stage2/a1.jpg" target="_blank" rel="noopener"><img src="img/stage2/a1.jpg" alt="會議室預約單元的表單，紅框標出名稱、編碼、記錄建立資訊、資料表" loading="lazy" width="800"></a></figure>
       不勾「支援工作流」：預約新增後直接生效，不用簽核。
     </li>
-    <li>保存後到「欄位設定」：除了 <code>FId</code>、<code>FName</code>，還會看到「記錄建立資訊」自動加的「建立部門」「建立時間」，不用動。預設的名稱欄位 <code>FName</code> 標題改成「會議主旨」，再新增三個欄位：
+    <li>保存後到「欄位設定」：除了 <code>FId</code>、<code>FName</code>，還會看到「記錄建立資訊」自動加的「建立部門」「建立時間」，不用動。預設的名稱欄位 <code>FName</code> 標題改成「會議主旨」，再新增四個欄位：
       <table class="fields">
         <tr><th>標題</th><th>資料庫欄位</th><th>類型</th><th>字典／實體</th><th>必填</th><th>支援查詢</th></tr>
         <tr><td>會議主旨</td><td><code>FName</code>（預設已有）</td><td>文字方塊</td><td>—</td><td>✓</td><td>✓</td></tr>
         <tr><td>會議室</td><td><span class="cp"><code>FMeetingRoomId</code></span></td><td>實體框</td><td>會議室（<code>Demo.MeetingRoom</code>）</td><td>✓</td><td>✓</td></tr>
         <tr><td>開始時間</td><td><span class="cp"><code>FNormalMeetingStartDateTime</code></span></td><td>日期時間框</td><td>—</td><td>✓</td><td>✓</td></tr>
         <tr><td>結束時間</td><td><span class="cp"><code>FNormalMeetingEndDateTime</code></span></td><td>日期時間框</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td>預約人帳號</td><td><span class="cp"><code>FBookerAccount</code></span></td><td>文字方塊（長度 64）</td><td>—</td><td>—</td><td>✓</td></tr>
       </table>
       <figure class="shot"><a href="img/stage2/a3.jpg" target="_blank" rel="noopener"><img src="img/stage2/a3.jpg" alt="新增「會議室」欄位，紅框標出類型「實體框」和下方實體資訊的實體單元「會議室」" loading="lazy" width="800"></a><figcaption>選「實體框」後，往下捲到「實體資訊」，實體單元選「會議室」。</figcaption></figure>
       <figure class="shot"><a href="img/stage2/a4.jpg" target="_blank" rel="noopener"><img src="img/stage2/a4.jpg" alt="新增「結束時間」欄位，紅框標出類型「日期時間框」和必填" loading="lazy" width="800"></a></figure>
       做完欄位清單會像這樣：
-      <figure class="shot"><a href="img/stage2/a5.jpg" target="_blank" rel="noopener"><img src="img/stage2/a5.jpg" alt="會議室預約的欄位清單，紅框標出 FMeetingRoomId、FNormalMeetingEndDateTime、FNormalMeetingStartDateTime" loading="lazy" width="800"></a></figure>
+      <figure class="shot"><a href="img/stage2/a5.jpg" target="_blank" rel="noopener"><img src="img/stage2/a5.jpg" alt="會議室預約的欄位清單，紅框標出 FMeetingRoomId、FNormalMeetingEndDateTime、FNormalMeetingStartDateTime" loading="lazy" width="800"></a><figcaption>這張圖還沒有 <code>FBookerAccount</code>，你的清單會多它一列。</figcaption></figure>
+      「預約人帳號」<strong>不要勾必填</strong>：在 ECP 畫面手動建的預約沒有預約人，由看板新增的才會自動填。
+      <figure class="shot"><a href="img/stage2/a6.jpg" target="_blank" rel="noopener"><img src="img/stage2/a6.jpg" alt="新增欄位視窗，紅框標出標題「預約人帳號」、資料庫欄位 FBookerAccount、類型「文字方塊」、長度 64 和「保存」按鈕" loading="lazy" width="800"></a></figure>
     </li>
-    <li><strong>把新欄位放到畫面上</strong>：和「會議室」一樣，在「表單類型」（基本資訊）和「列表類型」把「會議室」「開始時間」「結束時間」依序移到「已選擇欄位」，保存。「建立時間」「建立部門」不用移。</li>
+    <li><strong>把新欄位放到畫面上</strong>：和「會議室」一樣，在「表單類型」（基本資訊）和「列表類型」把「會議室」「開始時間」「結束時間」依序移到「已選擇欄位」，保存。「建立時間」「建立部門」不用移。「預約人帳號」只放「列表類型」就好（驗收時要在清單看它）；不放表單，因為預約人由看板填。</li>
   </ol>
   <div class="note"><p>預約<strong>不存地點、樓層</strong>：這兩個值屬於會議室，預約只記「哪一間會議室」。BFF 查詢時再從「會議室」帶出地點、樓層。和 Sheet 版「預約」只放會議室編號是同一個道理。</p></div>
 </section>
@@ -355,7 +360,7 @@ a.btn:hover { text-decoration: none; }
   </table>
   <div class="note"><p>密碼到階段三才會用到，寫在 <code>bff/.env</code> 的 <code>ECP_LOGIN_PASSWORD=</code>，和階段一的通行碼一樣。</p></div>
   <h2>做完了</h2>
-  <p>用 <code>/bff-verify</code> 選「建立 ECP 單元」驗收（Codex：貼上 <code>提示詞/驗收.md</code>），結果寫在 <code>驗收檢核表/3_建立ECP單元.md</code>。</p>
+  <p>用 <code>/bff-verify</code> 選「建立 ECP 單元」驗收（Codex：貼上 <code>提示詞/驗收.md</code>），結果寫在 <code>驗收檢核表/4_建立ECP單元.md</code>。</p>
   <p>下一步：<a href="stage3.html">階段三：改接 ECP</a>。</p>
 </section>
 

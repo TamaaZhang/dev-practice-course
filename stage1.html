@@ -184,15 +184,16 @@ a.btn:hover { text-decoration: none; }
 <section data-step data-min="2" data-title="概覽">
   <h1>概覽</h1>
   <div class="meta"></div>
-  <p>這個階段用 Google 試算表當資料來源，做出一個會議室預約看板。</p>
+  <p>這個階段用 Google 試算表當資料來源，做出一個要先登入才能用的會議室預約看板。</p>
   <table>
     <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
     <tr><td>準備 A～D</td><td>複製試算表範本、產生通行碼、部署 Apps Script、填 <code>bff/.env</code></td><td>你</td></tr>
     <tr><td>第一步：查詢</td><td>選日期、看那天的預約</td><td class="nw">AI 寫程式，你驗收</td></tr>
-    <tr><td>第二步：新增、修改、刪除</td><td>在看板上新增、修改、刪除預約</td><td class="nw">AI 寫程式，你驗收</td></tr>
+    <tr><td>第二步：登入</td><td>建立自己的測試帳號；看板要先登入才看得到預約</td><td class="nw">你建帳號，AI 寫程式，你驗收</td></tr>
+    <tr><td>第三步：新增、修改、刪除</td><td>在看板上新增、修改、刪除預約；預約人自動填登入的人</td><td class="nw">AI 寫程式，你驗收</td></tr>
     <tr><td>自我練習 <span class="optional">選做</span></td><td>自己建試算表；不用指令，自己請 AI 做 BFF</td><td>你</td></tr>
   </table>
-  <p>查詢和新增修改刪除分兩步做：先把查詢做好、驗收通過，再加上新增、修改、刪除。程式一次只多一點，比較看得懂，出錯也比較好找。</p>
+  <p>分三步做，每一步驗收通過再做下一步。程式一次只多一點，比較看得懂，出錯也比較好找。登入放在新增之前，因為新增預約時要記下「是誰訂的」。</p>
   <h2>需要</h2>
   <ul>
     <li>一個 Google 帳號（個人 Gmail 最保險；公司或學校帳號可能被管理者關掉 Apps Script）</li>
@@ -204,15 +205,15 @@ a.btn:hover { text-decoration: none; }
   <h1>A. 複製試算表範本</h1>
   <div class="meta"></div>
   <ol class="steps">
-    <li><a class="btn" href="https://docs.google.com/spreadsheets/d/1ewnKDc1AFazWhxQmTBU1NnVbiKHdaSWXEShDLY1Dj2U/copy" target="_blank" rel="noopener">打開範本並建立副本 ↗</a><br>
-      按「建立副本」。範本已經含有資料和 Apps Script，副本會放在你自己的雲端硬碟。
+    <li><a class="btn" href="https://docs.google.com/spreadsheets/d/1ciMWccAjAnJZ7HXv7RiK6LI4fWVtOvDRxtaOuAgCEMM/copy" target="_blank" rel="noopener">打開範本並建立副本 ↗</a><br>
+      按「建立副本」。範本已經含有「會議室」「預約」「使用者」三張工作表和 Apps Script，副本會放在你自己的雲端硬碟。
       <figure class="shot"><a href="img/stage1/a1.jpg" target="_blank" rel="noopener"><img src="img/stage1/a1.jpg" alt="複製文件頁面，紅框標出「建立副本」按鈕" loading="lazy" width="800"></a></figure></li>
     <li>確認 <span class="path">檔案 → 設定 → 時區</span> 是 <strong>(GMT+08:00) 台北</strong>。
       <figure class="shot"><a href="img/stage1/a3.jpg" target="_blank" rel="noopener"><img src="img/stage1/a3.jpg" alt="檔案選單，紅框標出最下方的「設定」" loading="lazy" width="800"></a></figure>
       <figure class="shot"><a href="img/stage1/a4.jpg" target="_blank" rel="noopener"><img src="img/stage1/a4.jpg" alt="試算表設定視窗，紅框標出時區 (GMT+08:00) 台北" loading="lazy" width="800"></a></figure></li>
     <li>確認「預約」的開始、結束時間顯示成日期時間（例如 <code>2026/11/24 9:00:00</code>）。如果顯示成小數，選取那兩欄，<span class="path">格式 → 數值 → 日期時間</span>。</li>
   </ol>
-  <div class="note"><p>範例預約用了 <code>=TODAY()</code> 公式，所以每天打開都會是「今天」和「明天」的預約，方便練習。想知道試算表和 Apps Script 是怎麼建出來的，可以做最後的「自我練習一」。</p></div>
+  <div class="note"><p>範例預約用了 <code>=TODAY()</code> 公式，所以每天打開都會是「今天」和「明天」的預約，方便練習。「預約人帳號」是空的：那是加登入之前的資料。「使用者」現在只有第一列，第二步再加你自己的帳號。想知道試算表和 Apps Script 是怎麼建出來的，可以做最後的「自我練習一」。</p></div>
 </section>
 
 <section data-step data-min="3" data-title="B. 產生通行碼">
@@ -249,7 +250,7 @@ a.btn:hover { text-decoration: none; }
     <li>按「部署」。第一次會要求授權，先按「授予存取權」：
       <figure class="shot"><a href="img/stage1/c3.jpg" target="_blank" rel="noopener"><img src="img/stage1/c3.jpg" alt="新增部署作業視窗，紅框標出「授予存取權」按鈕" loading="lazy" width="800"></a></figure>
       然後選你的帳號 → 看到「Google 尚未驗證這個應用程式」時按「進階」→「前往（不安全）」→「允許」。<br>
-      這是因為這支程式是你自己的，還沒送 Google 審核；它只會讀寫你這份試算表的「會議室」「預約」兩張工作表。</li>
+      這是因為這支程式是你自己的，還沒送 Google 審核；它只會讀寫你這份試算表的「會議室」「預約」「使用者」三張工作表。</li>
     <li>複製「網頁應用程式」網址（結尾是 <code>/exec</code>）。</li>
   </ol>
   <div class="note"><p>「所有人」的意思是：知道網址的人都能呼叫。所以才需要通行碼：沒有通行碼的呼叫，只會得到 <code>unauthorized</code>。</p></div>
@@ -303,32 +304,103 @@ a.btn:hover { text-decoration: none; }
   </table>
 </section>
 
-<section data-step data-min="15" data-title="第二步：請 AI 做新增、修改、刪除">
-  <h1>第二步：請 AI 做新增、修改、刪除</h1>
+<section data-step data-min="5" data-title="第二步：建立自己的測試帳號">
+  <h1>第二步：建立自己的測試帳號</h1>
   <div class="meta"></div>
-  <p>做出來的樣子：看板上方多一個「新增預約」表單；每一筆預約多「修改」「刪除」按鈕；時段和同一間會議室的其他預約重疊時，會擋下來。</p>
+  <p>看板帳號放在試算表的「使用者」工作表。密碼<strong>只存雜湊</strong>：一串從密碼算出來的亂碼，還原不回密碼。就算試算表外流，別人也拿不到你的密碼。</p>
+  <ol class="steps">
+    <li>自己編一個這門課專用的密碼（8 個字以上）。<strong>不要用公司或個人帳號的密碼。</strong></li>
+    <li>在<strong>你自己的終端機</strong>，到起始包的 <code>bff</code> 資料夾執行：
+      <div class="cp block"><code>npm run hash-password</code></div>
+      照提示輸入兩次密碼（打字時畫面不會顯示），最後會印出一行 <code>scrypt$</code> 開頭的雜湊。
+      <div class="warn"><p>不要請 AI 幫你執行：AI 執行的指令和你輸入的內容會留在對話紀錄裡。這支程式也會拒絕從 AI 傳入的密碼。</p></div>
+    </li>
+    <li>在試算表「使用者」工作表新增一列：
+      <table>
+        <tr><th>欄位</th><th>填什麼</th></tr>
+        <tr><td>帳號</td><td>英數字，例如 <code>alice</code></td></tr>
+        <tr><td>顯示名稱</td><td>看板上顯示的名字，例如 <code>王小明</code></td></tr>
+        <tr><td>密碼雜湊</td><td>剛剛印出的那一整行（從 <code>scrypt$</code> 開始到最後）</td></tr>
+      </table>
+      <figure class="shot"><a href="img/stage1/l1.jpg" target="_blank" rel="noopener"><img src="img/stage1/l1.jpg" alt="使用者工作表，紅框標出帳號、顯示名稱、密碼雜湊三欄和一列測試帳號" loading="lazy" width="800"></a><figcaption>密碼雜湊在圖中已遮住。</figcaption></figure></li>
+  </ol>
+  <table>
+    <tr><th>可以告訴 AI</th><th>不可以給 AI</th></tr>
+    <tr><td>帳號、顯示名稱</td><td>密碼、密碼雜湊</td></tr>
+  </table>
+  <div class="note"><p>雜湊不是密碼，但拿到雜湊的人可以慢慢猜你的密碼，所以一樣不要貼到對話裡或公開的地方。</p></div>
+</section>
+
+<section data-step data-min="15" data-title="第二步：請 AI 做登入">
+  <h1>第二步：請 AI 做登入</h1>
+  <div class="meta"></div>
+  <p>做出來的樣子：打開看板先看到登入畫面，登入後才看得到預約；右上角顯示你的名字和「登出」。</p>
+  <figure class="shot"><a href="img/stage1/l2.jpg" target="_blank" rel="noopener"><img src="img/stage1/l2.jpg" alt="登入畫面，紅框標出帳號和密碼欄位" loading="lazy" width="720"></a><figcaption>講師版的畫面。你的看板外觀可以不一樣，有帳號、密碼和登入按鈕就好。</figcaption></figure>
+  <ol class="steps">
+    <li>先停掉 BFF（在跑 <code>npm start</code> 的終端機按 Ctrl+C）。</li>
+    <li>在 Claude Code 輸入：<span class="cp"><code>/bff-login</code></span><br>
+      Codex 使用者：貼上 <code>提示詞/2_登入.md</code>。</li>
+    <li>AI 會先確認：查詢驗收通過了嗎、「使用者」工作表有你的帳號嗎，並問你的帳號和顯示名稱（可以回答）。<strong>它不會問密碼，你也不要給。</strong></li>
+    <li>AI 寫完後重新 <code>npm start</code>，打開網頁，用你的帳號密碼登入。Chrome 問要不要儲存密碼時，按「不用了」就好。</li>
+  </ol>
+  <h2>登入怎麼運作</h2>
+  <ul>
+    <li>BFF 用帳號到「使用者」查出雜湊，把你輸入的密碼算一次比對。比對在 BFF 做，前端和試算表都看不到密碼。</li>
+    <li>登入成功後，BFF 給瀏覽器一個 <strong>cookie</strong>（瀏覽器幫你記住的小紙條，之後每個請求都會自動帶上）。它設成 <code>HttpOnly</code>：網頁裡的 JavaScript 讀不到，就算網頁被塞了壞程式也偷不走。</li>
+    <li>同一個帳號連錯 5 次會鎖 15 分鐘，避免別人一直猜密碼。</li>
+    <li>登入狀態記在 BFF 記憶體裡，<strong>BFF 重開就要重新登入</strong>。這是課程版的已知限制，正式系統會存在資料庫。</li>
+  </ul>
+</section>
+
+<section data-step data-min="10" data-title="驗收：登入">
+  <h1>驗收：登入</h1>
+  <div class="meta"></div>
+  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「登入」，結果寫進 <code>驗收檢核表/2_登入.md</code>。帳號密碼由你自己在網頁輸入，不用告訴 AI。</p>
+  <h2>你會做的 8 件事</h2>
+  <table>
+    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><td>1</td><td>打開看板</td><td>只看到登入畫面，看不到預約</td></tr>
+    <tr><td>2</td><td>用打錯的密碼登入；再用不存在的帳號登入</td><td>兩次都是「帳號或密碼錯誤」（不讓人猜出哪些帳號存在）</td></tr>
+    <tr><td>3</td><td>用正確的帳號密碼登入，查今天</td><td>看到今天的預約；右上角是你的名字</td></tr>
+    <tr><td>4</td><td>重新整理網頁</td><td>還是登入狀態</td></tr>
+    <tr><td>5</td><td>F12 → Application → Cookies；再到 Console 輸入 <code>document.cookie</code></td><td>有 <code>sid</code>，<code>HttpOnly</code> 打勾；<code>document.cookie</code> 看不到它</td></tr>
+    <tr><td>6</td><td>打開教學面板看登入那次</td><td>密碼顯示 <code>••••••</code>；回應沒有密碼雜湊</td></tr>
+    <tr><td>7</td><td>按「登出」，再用 Console 送查詢（AI 會給你指令）</td><td>回到登入畫面；查詢得到 <code>AUTH-401</code></td></tr>
+    <tr><td>8</td><td>連續打錯 5 次，第 6 次用正確密碼</td><td>「登入失敗太多次，請 15 分鐘後再試」。做完重新 <code>npm start</code> 就解鎖</td></tr>
+  </table>
+</section>
+
+<section data-step data-min="15" data-title="第三步：請 AI 做新增、修改、刪除">
+  <h1>第三步：請 AI 做新增、修改、刪除</h1>
+  <div class="meta"></div>
+  <p>做出來的樣子：看板多一個「新增預約」表單；每一筆預約多「修改」「刪除」按鈕和「預約人」；時段和同一間會議室的其他預約重疊時，會擋下來。</p>
+  <figure class="shot"><a href="img/stage1/d1.jpg" target="_blank" rel="noopener"><img src="img/stage1/d1.jpg" alt="看板，紅框標出右上角登入的人和清單的預約人欄，新增的預約顯示預約人「講師」，舊資料顯示「—」" loading="lazy" width="800"></a><figcaption>講師版的畫面。新增的那筆預約人是登入的人，範例資料顯示「—」。</figcaption></figure>
   <ol class="steps">
     <li>先停掉 BFF（在跑 <code>npm start</code> 的終端機按 Ctrl+C）。</li>
     <li>在 Claude Code 輸入：<span class="cp"><code>/bff-sheet-crud</code></span><br>
-      Codex 使用者：貼上 <code>提示詞/2_增刪改.md</code>。</li>
-    <li>AI 會先確認：查詢驗收通過了嗎、Apps Script 是起始包那份 <code>Code.gs</code> 嗎。用範本的話都是「是」。</li>
-    <li>AI 會沿用查詢的程式，只加新的部分。寫完後重新 <code>npm start</code>，打開網頁。</li>
+      Codex 使用者：貼上 <code>提示詞/3_增刪改.md</code>。</li>
+    <li>AI 會先確認：查詢、登入驗收通過了嗎、Apps Script 是起始包那份 <code>Code.gs</code> 嗎。用範本的話都是「是」。</li>
+    <li>AI 會沿用前兩步的程式，只加新的部分。寫完後重新 <code>npm start</code>，打開網頁、登入。</li>
   </ol>
-  <div class="note"><p>每次新增要經過 Google 三次（查會議室、查同一天的預約、寫入），大約要等幾秒。送出時按鈕會先停用，避免連按送出兩次。</p></div>
+  <h2>預約人為什麼不讓前端填</h2>
+  <p>表單上<strong>沒有</strong>「預約人」欄位。新增時，BFF 從登入狀態知道你是誰，自己填進去。如果讓前端送，懂一點技術的人就能改成別人的名字。</p>
+  <p>試算表「預約」只存帳號（例如 <code>alice</code>），看板上顯示的名字是 BFF 另外去「使用者」查出來、合在一起給前端的。階段三換成 ECP 時，預約存在 ECP、名字還在 Sheet，BFF 一樣把兩邊合起來。</p>
+  <div class="note"><p>每次新增要經過 Google 好幾次（查會議室、查同一天的預約、寫入、查名字），大約要等幾秒。送出時按鈕會先停用，避免連按送出兩次。</p></div>
 </section>
 
 <section data-step data-min="10" data-title="驗收：新增、修改、刪除">
   <h1>驗收：新增、修改、刪除</h1>
   <div class="meta"></div>
-  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「新增修改刪除」，結果寫進 <code>驗收檢核表/2_增刪改.md</code>。每一項都<strong>同時看網頁和試算表</strong>。</p>
-  <h2>你會做的 5 件事</h2>
+  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「新增修改刪除」，結果寫進 <code>驗收檢核表/3_增刪改.md</code>。先登入，每一項都<strong>同時看網頁和試算表</strong>。</p>
+  <h2>你會做的 6 件事</h2>
   <table>
     <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
-    <tr><td>1</td><td>新增一筆今天 16:00–17:00 的預約</td><td>表格出現新的那筆；試算表多一列，編號是新的（例如 <code>B004</code>）</td></tr>
-    <tr><td>2</td><td>把那筆改成 17:00–18:00</td><td>表格和試算表的時間都變了</td></tr>
-    <tr><td>3</td><td>刪除那筆，確認視窗按「確定」</td><td>表格和試算表都不見了</td></tr>
-    <tr><td>4</td><td>在「九樓討論室」新增今天 09:30–10:30（和專案週會重疊）</td><td>「這個時段已經有人預約了」（<code>DATA-409</code>），試算表沒有多一列</td></tr>
-    <tr><td>5</td><td>新增一筆結束時間早於開始時間的預約</td><td>提示時間不正確（<code>DATA-422</code>），試算表沒有多一列</td></tr>
+    <tr><td>1</td><td>查今天，看範例預約的預約人</td><td>「—」（加登入之前的資料）</td></tr>
+    <tr><td>2</td><td>新增一筆今天 16:00–17:00 的預約</td><td>表格出現新的那筆，預約人是你的名字；試算表多一列，編號是新的（例如 <code>B004</code>），「預約人帳號」是你的帳號</td></tr>
+    <tr><td>3</td><td>把那筆改成 17:00–18:00</td><td>表格和試算表的時間都變了；預約人沒變</td></tr>
+    <tr><td>4</td><td>刪除那筆，確認視窗按「確定」</td><td>表格和試算表都不見了</td></tr>
+    <tr><td>5</td><td>在「九樓討論室」新增今天 09:30–10:30（和專案週會重疊）</td><td>「這個時段已經有人預約了」（<code>DATA-409</code>），試算表沒有多一列</td></tr>
+    <tr><td>6</td><td>新增一筆結束時間早於開始時間的預約</td><td>提示時間不正確（<code>DATA-422</code>），試算表沒有多一列</td></tr>
   </table>
 </section>
 
@@ -337,10 +409,12 @@ a.btn:hover { text-decoration: none; }
   <div class="meta"></div>
   <ul>
     <li><strong>保管密碼</strong>：通行碼由 BFF 保管（放在 <code>.env</code>），瀏覽器從頭到尾看不到。</li>
+    <li><strong>登入</strong>：密碼只存雜湊、比對在 BFF 做；登入後靠 HttpOnly cookie 認人。登入的人由 BFF 決定，前端不能冒充別人當預約人。</li>
+    <li><strong>合併兩邊的資料</strong>：預約只存帳號，顯示名稱由 BFF 從「使用者」查出來再合在一起。</li>
     <li><strong>白名單</strong>：前端只能問 BFF 規定好的問題，不能指定要讀哪張工作表。</li>
     <li><strong>整理資料</strong>：試算表的中文欄名，由 BFF 轉成前端好用的格式。</li>
     <li><strong>統一錯誤</strong>：不管哪裡出錯，前端都收到同一種格式的錯誤代碼（例如 <code>DATA-409</code>）。</li>
-    <li><strong>業務規則放在 BFF</strong>：主旨長度、時間、衝突檢查都在 BFF 的 service。下一階段換成 ECP 時，這些規則都不用重寫。</li>
+    <li><strong>業務規則放在 BFF</strong>：登入檢查、主旨長度、時間、衝突檢查都在 BFF 的 service。下一階段換成 ECP 時，這些規則都不用重寫。</li>
   </ul>
   <p>下一步：<a href="stage2.html">階段二：建立 ECP 單元</a>。想多練習的話，先做下面兩個自我練習。</p>
 </section>
@@ -355,6 +429,10 @@ a.btn:hover { text-decoration: none; }
     <tr><td><code>DATA-503</code>、<code>source_unavailable</code></td><td>網址貼錯、網路不通，或 Google 暫時沒回應（稍等再試）</td></tr>
     <tr><td><code>DATA-502</code>、<code>source_bad_response</code></td><td>工作表名稱或第一列欄位名稱和範例不同；或改了 Code.gs 沒部署新版本</td></tr>
     <tr><td>查得到會議室，預約卻是空的</td><td>試算表時區不是台北，或時間欄是文字不是日期時間</td></tr>
+    <tr><td>登入時一直「帳號或密碼錯誤」</td><td>帳號打錯；密碼雜湊沒有整行貼上（要從 <code>scrypt$</code> 開始到最後）；或「使用者」工作表名稱、欄名不對</td></tr>
+    <tr><td>「登入失敗太多次，請 15 分鐘後再試」</td><td>同一個帳號連錯 5 次會鎖 15 分鐘。等時間到，或重新 <code>npm start</code>（鎖定記在 BFF 記憶體裡）</td></tr>
+    <tr><td>重開 BFF 後要重新登入</td><td>正常：登入狀態記在 BFF 記憶體裡。登入 8 小時後也要重新登入</td></tr>
+    <tr><td><code>npm run hash-password</code> 說「請在自己的終端機直接執行」</td><td>你是請 AI 執行，或用管線傳入密碼。請自己打開終端機執行</td></tr>
   </table>
   <h2>改了 Apps Script 之後</h2>
   <p>改完儲存後，要 <span class="path">部署 → 管理部署作業 → 編輯（鉛筆）→ 版本：新版本 → 部署</span>。不這樣做的話，網址背後跑的還是舊版程式。網址不會變，<code>.env</code> 不用改。</p>
@@ -367,22 +445,26 @@ a.btn:hover { text-decoration: none; }
   <ol class="steps">
     <li>打開 <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> 建立空白試算表，命名為「會議室預約（練習）」。</li>
     <li><span class="path">檔案 → 匯入 → 上傳</span>，選起始包 <code>sheet/</code> 資料夾裡的 <code>會議室.csv</code>，匯入位置選<strong>「插入新工作表」</strong>。</li>
-    <li>同樣方法匯入 <code>預約.csv</code>。</li>
-    <li>刪掉原本空白的「工作表1」。確認下方的工作表名稱剛好是 <span class="cp"><code>會議室</code></span> 和 <span class="cp"><code>預約</code></span>（一個字都不能差）。</li>
+    <li>同樣方法匯入 <code>預約.csv</code>、<code>使用者.csv</code>。</li>
+    <li>刪掉原本空白的「工作表1」。確認下方的工作表名稱剛好是 <span class="cp"><code>會議室</code></span>、<span class="cp"><code>預約</code></span>、<span class="cp"><code>使用者</code></span>（一個字都不能差）。</li>
     <li>時區設成台北、「預約」的時間欄設成日期時間（和準備 A 一樣）。</li>
     <li><span class="path">擴充功能 → Apps Script</span>，刪掉編輯器裡原本的內容，把下面的程式整份貼上，按儲存（磁碟片圖示）：
       <div class="cp block pre"><code>// 會議室預約看板：給 BFF 呼叫的 API（講師提供，貼到 Apps Script 即可，整門課只要部署這一版）。
-// 只開放固定的幾個動作、只碰兩張工作表，而且要帶對通行碼才會動作。
-// 查詢只用到 rooms、bookings；新增、修改、刪除才用到 createBooking、updateBooking、deleteBooking。
+// 只開放固定的幾個動作、只碰三張工作表，而且要帶對通行碼才會動作。
+// 查詢用 rooms、bookings；登入用 findUser；顯示預約人用 userNames；新增、修改、刪除用 createBooking、updateBooking、deleteBooking。
 
-// 白名單：BFF 只能碰這兩張工作表，其他工作表（例如「員工」）一律碰不到。
-const SHEETS = { rooms: '會議室', bookings: '預約' };
+// 白名單：BFF 只能碰這三張工作表，其他工作表一律碰不到。
+const SHEETS = { rooms: '會議室', bookings: '預約', users: '使用者' };
 // 預約工作表的欄位順序（第一列的欄名要一模一樣）。
-const BOOKING_HEADERS = ['編號', '主旨', '會議室編號', '開始時間', '結束時間'];
+const BOOKING_HEADERS = ['編號', '主旨', '會議室編號', '開始時間', '結束時間', '預約人帳號'];
+// 使用者工作表的欄位順序。密碼雜湊由學員在自己的終端機用 npm run hash-password 產生，不是密碼本身。
+const USER_HEADERS = ['帳號', '顯示名稱', '密碼雜湊'];
 // 一次最多回傳的預約筆數，超過就標示 truncated: true。
 const MAX_ROWS = 100;
 // 日期時間格式：2026-11-24 09:00
 const DATETIME = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/;
+// 帳號只能是英數字和 . _ -，最多 32 個字。
+const ACCOUNT = /^[A-Za-z0-9._-]{1,32}$/;
 
 // BFF 用 POST 呼叫。通行碼放在本文（不放網址），因為網址容易被記錄下來。
 function doPost(e) {
@@ -400,6 +482,10 @@ function doPost(e) {
         return reply_({ ok: true, data: { records: readSheet_(SHEETS.rooms), truncated: false } });
       case 'bookings':
         return listBookings_(body);
+      case 'findUser':
+        return findUser_(body);
+      case 'userNames':
+        return userNames_(body);
       case 'createBooking':
       case 'updateBooking':
       case 'deleteBooking':
@@ -437,6 +523,38 @@ function listBookings_(body) {
   });
 }
 
+// ---------- 使用者 ----------
+// 不提供「列出所有使用者」：登入時只能用一個帳號查一列。
+
+// 登入用：用帳號查一列（含密碼雜湊，比對由 BFF 做）。找不到回 record: null。
+function findUser_(body) {
+  if (typeof body.account !== 'string' || !ACCOUNT.test(body.account)) {
+    return reply_({ ok: false, code: 'invalid_input' });
+  }
+  const record = readUsers_().filter(function (u) { return u['帳號'] === body.account; })[0] || null;
+  return reply_({ ok: true, data: { record: record } });
+}
+
+// 顯示預約人用：給一串帳號，只回帳號和顯示名稱，不回密碼雜湊。查不到的帳號就不回。
+function userNames_(body) {
+  const accounts = body.accounts;
+  if (!Array.isArray(accounts) || accounts.length &gt; MAX_ROWS) return reply_({ ok: false, code: 'invalid_input' });
+  for (let i = 0; i &lt; accounts.length; i++) {
+    if (typeof accounts[i] !== 'string' || !ACCOUNT.test(accounts[i])) return reply_({ ok: false, code: 'invalid_input' });
+  }
+  const records = readUsers_()
+    .filter(function (u) { return accounts.indexOf(u['帳號']) !== -1; })
+    .map(function (u) { return { '帳號': u['帳號'], '顯示名稱': u['顯示名稱'] }; });
+  return reply_({ ok: true, data: { records: records, truncated: false } });
+}
+
+function readUsers_() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.users);
+  if (!sheet) throw new Error('找不到工作表：' + SHEETS.users);
+  checkHeaders_(sheet, USER_HEADERS);
+  return readSheet_(SHEETS.users);
+}
+
 // ---------- 新增、修改、刪除 ----------
 // 業務規則（主旨長度、時段衝突）由 BFF 檢查；這裡只做「資料能不能安全寫進去」的基本檢查。
 
@@ -444,12 +562,17 @@ const WRITERS = {
   createBooking: function (body) {
     const input = checkInput_(body);
     if (input.error) return reply_({ ok: false, code: input.error });
+    // 預約人由 BFF 從登入狀態帶入，這裡再確認它是「使用者」工作表裡的帳號。
+    if (typeof body.booker !== 'string' || !ACCOUNT.test(body.booker)) return reply_({ ok: false, code: 'invalid_input' });
+    const known = readUsers_().some(function (u) { return u['帳號'] === body.booker; });
+    if (!known) return reply_({ ok: false, code: 'user_not_found' });
     const sheet = bookingSheet_();
     const id = nextId_(sheet);
-    sheet.appendRow([id, input.topic, input.roomId, input.start, input.end]);
+    sheet.appendRow([id, input.topic, input.roomId, input.start, input.end, body.booker]);
     return reply_({ ok: true, data: { record: findById_(sheet, id).record } });
   },
 
+  // 修改不動「預約人帳號」：誰訂的就是誰訂的。
   updateBooking: function (body) {
     const input = checkInput_(body);
     if (input.error) return reply_({ ok: false, code: input.error });
@@ -503,9 +626,14 @@ function checkInput_(body) {
 function bookingSheet_() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.bookings);
   if (!sheet) throw new Error('找不到工作表：' + SHEETS.bookings);
-  const headers = sheet.getRange(1, 1, 1, BOOKING_HEADERS.length).getValues()[0].map(function (h) { return String(h).trim(); });
-  if (headers.join() !== BOOKING_HEADERS.join()) throw new Error('預約工作表第一列的欄名和規定不同');
+  checkHeaders_(sheet, BOOKING_HEADERS);
   return sheet;
+}
+
+// 第一列的欄名要和規定的一模一樣，否則寫入的位置會錯。
+function checkHeaders_(sheet, expected) {
+  const headers = sheet.getRange(1, 1, 1, expected.length).getValues()[0].map(function (h) { return String(h).trim(); });
+  if (headers.join() !== expected.join()) throw new Error(sheet.getName() + ' 工作表第一列的欄名和規定不同');
 }
 
 // 新編號：B 加三位數，取目前最大的編號再加一（B003 → B004）。
@@ -565,12 +693,14 @@ function reply_(obj) {
 }</code></div>
     </li>
     <li>照準備 B、C 設定通行碼、部署。通行碼可以沿用原本那串。</li>
+    <li>把你的測試帳號那一列複製到這份的「使用者」。</li>
     <li>把 <code>bff/.env</code> 的 <code>SHEET_API_URL=</code> 換成這份的 <code>/exec</code> 網址，重新 <code>npm start</code>，看板會改讀這份試算表。</li>
   </ol>
   <h2>想一想</h2>
   <ul>
     <li><code>預約.csv</code> 裡的 <code>=TODAY()+TIME(9,0,0)</code> 是什麼意思？為什麼範例每天打開都是「今天」？</li>
-    <li>Apps Script 開頭的 <code>SHEETS</code> 只列了兩張工作表。如果試算表多一張「員工」，BFF 讀得到嗎？</li>
+    <li>Apps Script 開頭的 <code>SHEETS</code> 只列了三張工作表。如果試算表多一張「員工」，BFF 讀得到嗎？</li>
+    <li>Apps Script 只有「用一個帳號查一列」的 <code>findUser</code>，沒有「列出所有使用者」。為什麼故意不做？</li>
     <li>為什麼通行碼放在「指令碼屬性」，而不是直接寫在程式裡？</li>
   </ul>
 </section>
@@ -658,7 +788,7 @@ function reply_(obj) {
   <ul>
     <li>你的版本和課堂版（起始包的 <code>AGENTS.md</code>）比，少了哪些規則？</li>
     <li>如果第 ③ 段完全不講，AI 做出來的會有哪些問題？</li>
-    <li>做得順的話，用同樣的方法請 AI 加上新增、修改、刪除，記得講清楚衝突檢查的規則。</li>
+    <li>做得順的話，用同樣的方法請 AI 加上登入、新增、修改、刪除。登入要講清楚：密碼只存雜湊、cookie 設 HttpOnly、連錯要鎖、預約人由 BFF 填。</li>
   </ul>
 </section>
 
