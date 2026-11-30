@@ -8,8 +8,8 @@
     <tr><th>段落</th><th>做什麼</th><th class="nw">什麼時候用到</th></tr>
     <tr><td>A. 解壓縮</td><td>把學員起始包、本地 ECP 教材包放到電腦上</td><td class="nw">全部</td></tr>
     <tr><td>B. 安裝 Node.js</td><td>BFF 用它來執行</td><td class="nw">階段一起</td></tr>
-    <tr><td>C. 安裝 Claude Code</td><td>請 AI 寫程式</td><td class="nw">階段一起</td></tr>
-    <tr><td>D. 啟動本地 ECP</td><td>安裝 Docker Desktop，第一次啟動 ECP、登入</td><td class="nw">階段二起</td></tr>
+    <tr><td>C. 用 Claude Code 打開起始包</td><td>請 AI 寫程式</td><td class="nw">階段一起</td></tr>
+    <tr><td>D. 啟動本地 ECP</td><td>第一次啟動 ECP、登入</td><td class="nw">階段二起</td></tr>
     <tr><td>E. 確認</td><td>三件事都正常</td><td class="nw">上課前</td></tr>
   </table>
   <h2>需要</h2>
@@ -17,7 +17,7 @@
     <li>Windows 10／11（Mac 也可以，但本地 ECP 在 Mac 上還沒有實機測過）</li>
     <li>記憶體 8GB 以上、硬碟空間 5GB 以上</li>
     <li>可以安裝軟體的權限（公司電腦可能要請 IT 開）</li>
-    <li>Claude 付費帳號（Pro 以上）</li>
+    <li>已經安裝好 Claude Code（或 Codex）和 Docker Desktop</li>
   </ul>
 </section>
 
@@ -50,31 +50,23 @@
   <div class="note"><p>出現「無法辨識 node」或 command not found：通常是終端機在安裝前就開著。把它關掉重開；還是不行就重新開機。</p></div>
 </section>
 
-<section data-step data-min="5" data-title="C. 安裝 Claude Code">
-  <h1>C. 安裝 Claude Code</h1>
+<section data-step data-min="3" data-title="C. 用 Claude Code 打開起始包">
+  <h1>C. 用 Claude Code 打開起始包</h1>
   <div class="meta"></div>
   <ol class="steps">
-    <li>打開 <a href="https://claude.ai/download" target="_blank" rel="noopener">https://claude.ai/download</a>，下載並安裝 Claude 桌面 App。</li>
-    <li>打開 App，用你的 Claude 帳號登入。</li>
-    <li>切到 <strong>Code</strong> 分頁，選擇 A 解開的<strong>學員起始包</strong>資料夾。App 如果提示要安裝其他元件（例如 Git），照提示安裝。</li>
+    <li>打開 Claude 桌面 App，切到 <strong>Code</strong> 分頁，選擇 A 解開的<strong>學員起始包</strong>資料夾。</li>
     <li>在對話框輸入「這個資料夾是做什麼的？」。AI 能說出這是會議室預約看板的課程專案，就設定好了。</li>
   </ol>
-  <div class="note"><p>用 Codex 的人：照 Codex 的說明安裝，打開同一個學員起始包資料夾。之後每個步驟改成貼上 <code>提示詞/</code> 裡對應的檔案。</p></div>
+  <div class="note"><p>用 Codex 的人：在 Codex 打開同一個學員起始包資料夾。之後每個步驟改成貼上 <code>提示詞/</code> 裡對應的檔案。</p></div>
 </section>
 
 <section data-step data-min="15" data-title="D. 啟動本地 ECP">
   <h1>D. 啟動本地 ECP</h1>
   <div class="meta"></div>
   <p>本地 ECP 跑在 Docker 裡：不用安裝資料庫，也不會動到電腦上其他的程式。</p>
-  <h2>1. 安裝 Docker Desktop</h2>
+  <h2>第一次啟動 ECP</h2>
   <ol class="steps">
-    <li>打開 <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">https://www.docker.com/products/docker-desktop/</a>，下載並安裝 Docker Desktop（Mac 要選對晶片：Apple Silicon 或 Intel）。</li>
-    <li>Windows 安裝時如果要求安裝或更新 WSL，照提示做，完成後重新開機。</li>
-    <li>打開 Docker Desktop，等左下角顯示 <strong>Engine running</strong>。第一次打開會問要不要登入，可以跳過。</li>
-  </ol>
-  <h2>2. 第一次啟動 ECP</h2>
-  <ol class="steps">
-    <li>Docker Desktop 保持開著。</li>
+    <li>打開 Docker Desktop，等左下角顯示 <strong>Engine running</strong>，之後保持開著。</li>
     <li>Windows：打開 ECP 教材包資料夾，連按兩下 <code>啟動ECP.cmd</code>。<br>
       Mac：打開終端機，輸入 <code>cd </code>（後面有一個空白），把 ECP 教材包資料夾拖進終端機視窗，按 Enter，再輸入：
       <div class="cp block"><code>bash ecp.sh start</code></div></li>
