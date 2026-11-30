@@ -188,7 +188,7 @@ a.btn:hover { text-decoration: none; }
   <p><strong>登入不換</strong>：帳號還是放在 Google Sheet 的「使用者」，所以 Sheet 的設定要留著。預約人的帳號存在 ECP，名字從 Sheet 查，BFF 把兩邊合起來。</p>
   <table>
     <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
-    <tr><td>A. 加上 ECP 設定</td><td>在 <code>bff/.env</code> 加四行</td><td>你</td></tr>
+    <tr><td>加上 ECP 設定</td><td>在 <code>bff/.env</code> 加四行</td><td>你</td></tr>
     <tr><td>請 AI 改接 ECP</td><td>新增 ECP 轉接層、讓設定可以切換資料來源</td><td class="nw">AI 寫程式，你驗收</td></tr>
     <tr><td>驗收</td><td>同時看看板和 ECP 畫面，確認讀寫都正確</td><td>你</td></tr>
     <tr><td>看懂程式 <span class="optional">選做</span></td><td>請 AI 帶你看轉接層</td><td>你</td></tr>
@@ -228,8 +228,8 @@ a.btn:hover { text-decoration: none; }
   <div class="note"><p>排序、檢查輸入、衝突檢查本來就寫在 service，所以換成 ECP 一樣有效，不用重寫。</p></div>
 </section>
 
-<section data-step data-min="3" data-title="A. 在 bff/.env 加上 ECP 設定">
-  <h1>A. 在 <code>bff/.env</code> 加上 ECP 設定</h1>
+<section data-step data-min="3" data-title="在 bff/.env 加上 ECP 設定">
+  <h1>在 <code>bff/.env</code> 加上 ECP 設定</h1>
   <div class="meta"></div>
   <ol class="steps">
     <li>用記事本（Mac：文字編輯）打開 <code>bff/.env</code>，在最下面加上這四行：
@@ -243,7 +243,7 @@ ECP_LOGIN_PASSWORD='你的密碼'</code></div>
     <li>如果 <code>bff/.env</code> 裡已經有 <code>DATA_SOURCE=sheet</code> 或空的 <code>ECP_</code> 開頭的行（從 <code>.env.example</code> 複製來的），直接改那幾行，不要重複加。</li>
   </ol>
   <div class="warn"><p><strong>密碼錯約 3 次，ECP 會把帳號鎖 30 分鐘</strong>，鎖住期間連 ECP 網頁也登不進去。BFF 收到一次帳密錯誤就會停止連線；看到 <code>source_auth_failed</code> 時，先檢查 <code>bff/.env</code> 的密碼再重新 <code>npm start</code>，不要一直重試。</p></div>
-  <div class="note"><p>密碼和階段一的通行碼一樣只寫在 <code>bff/.env</code>（原因見階段一準備 D）；網址和帳號不是秘密，可以直接告訴 AI。起始包的 <code>bff/.env.example</code> 也有這幾行和說明，可以對照。</p></div>
+  <div class="note"><p>密碼和階段一的通行碼一樣只寫在 <code>bff/.env</code>（原因見階段一「填寫 bff/.env」）；網址和帳號不是秘密，可以直接告訴 AI。起始包的 <code>bff/.env.example</code> 也有這幾行和說明，可以對照。</p></div>
 </section>
 
 <section data-step data-min="15" data-title="請 AI 改接 ECP">

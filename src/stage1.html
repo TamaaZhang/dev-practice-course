@@ -6,7 +6,7 @@
   <p>這個階段用 Google 試算表當資料來源，做出一個要先登入才能用的會議室預約看板。</p>
   <table>
     <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
-    <tr><td>準備 A～D</td><td>複製試算表範本、產生通行碼、部署 Apps Script、填 <code>bff/.env</code></td><td>你</td></tr>
+    <tr><td>準備</td><td>複製試算表範本、產生通行碼、部署 Apps Script、填 <code>bff/.env</code></td><td>你</td></tr>
     <tr><td>第一步：查詢</td><td>選日期、看那天的預約</td><td class="nw">AI 寫程式，你驗收</td></tr>
     <tr><td>第二步：登入</td><td>建立自己的測試帳號；看板要先登入才看得到預約</td><td class="nw">你建帳號，AI 寫程式，你驗收</td></tr>
     <tr><td>第三步：新增、修改、刪除</td><td>在看板上新增、修改、刪除預約；預約人自動填登入的人</td><td class="nw">AI 寫程式，你驗收</td></tr>
@@ -20,8 +20,8 @@
   </ul>
 </section>
 
-<section data-step data-min="3" data-title="A. 複製試算表範本">
-  <h1>A. 複製試算表範本</h1>
+<section data-step data-min="3" data-title="複製試算表範本">
+  <h1>複製試算表範本</h1>
   <div class="meta"></div>
   <ol class="steps">
     <li><a class="btn" href="https://docs.google.com/spreadsheets/d/1ciMWccAjAnJZ7HXv7RiK6LI4fWVtOvDRxtaOuAgCEMM/copy" target="_blank" rel="noopener">打開範本並建立副本 ↗</a><br>
@@ -35,8 +35,8 @@
   <div class="note"><p>範例預約用了 <code>=TODAY()</code> 公式，所以每天打開都會是「今天」和「明天」的預約，方便練習。「預約人帳號」是空的：那是加登入之前的資料。「使用者」現在只有第一列，第二步再加你自己的帳號。想知道試算表和 Apps Script 是怎麼建出來的，可以做最後的「自我練習一」。</p></div>
 </section>
 
-<section data-step data-min="3" data-title="B. 產生通行碼">
-  <h1>B. 產生通行碼</h1>
+<section data-step data-min="3" data-title="產生通行碼">
+  <h1>產生通行碼</h1>
   <div class="meta"></div>
   <p>通行碼是 BFF 和 Apps Script 之間的「暗號」：BFF 呼叫時要帶上，Apps Script 對了才回資料。</p>
   <ol class="steps">
@@ -57,8 +57,8 @@
   </ol>
 </section>
 
-<section data-step data-min="5" data-title="C. 部署成網頁 API">
-  <h1>C. 部署成網頁 API</h1>
+<section data-step data-min="5" data-title="部署成網頁 API">
+  <h1>部署成網頁 API</h1>
   <div class="meta"></div>
   <ol class="steps">
     <li>Apps Script 右上角 <span class="path">部署 → 新增部署作業</span>。
@@ -75,8 +75,8 @@
   <div class="note"><p>「所有人」的意思是：知道網址的人都能呼叫。所以才需要通行碼：沒有通行碼的呼叫，只會得到 <code>unauthorized</code>。</p></div>
 </section>
 
-<section data-step data-min="3" data-title="D. 填寫 bff/.env">
-  <h1>D. 填寫 <code>bff/.env</code></h1>
+<section data-step data-min="3" data-title="填寫 bff/.env">
+  <h1>填寫 <code>bff/.env</code></h1>
   <div class="meta"></div>
   <ol class="steps">
     <li>把起始包的 <code>bff/.env.example</code> 複製一份，改名為 <code>bff/.env</code>（同一個資料夾）。</li>
@@ -102,7 +102,7 @@
     <li>用 Claude Code 打開起始包資料夾（桌面 App 的 Code 分頁 → 選擇這個資料夾）。</li>
     <li>輸入：<span class="cp"><code>/bff-sheet-query</code></span><br>
       Codex 使用者：把起始包 <code>提示詞/1_查詢.md</code> 的內容整份貼上。</li>
-    <li>AI 會先問你三件事：準備 A～D 做完了嗎、試算表有今天的預約嗎、Node 版本對嗎。都是就回答「是」。</li>
+    <li>AI 會先問你三件事：前面四段準備做完了嗎、試算表有今天的預約嗎、Node 版本對嗎。都是就回答「是」。</li>
     <li>AI 開始寫程式（時間依電腦和 AI 速度而定）。它每寫完一個檔案會說明那個檔案負責什麼，邊看邊問沒關係。</li>
     <li>AI 寫完會告訴你下一步：在 <code>bff</code> 資料夾執行 <code>npm start</code>，打開 <a href="http://localhost:4000" target="_blank" rel="noopener">http://localhost:4000</a>。</li>
   </ol>
@@ -266,11 +266,11 @@
     <li><span class="path">檔案 → 匯入 → 上傳</span>，選起始包 <code>sheet/</code> 資料夾裡的 <code>會議室.csv</code>，匯入位置選<strong>「插入新工作表」</strong>。</li>
     <li>同樣方法匯入 <code>預約.csv</code>、<code>使用者.csv</code>。</li>
     <li>刪掉原本空白的「工作表1」。確認下方的工作表名稱剛好是 <span class="cp"><code>會議室</code></span>、<span class="cp"><code>預約</code></span>、<span class="cp"><code>使用者</code></span>（一個字都不能差）。</li>
-    <li>時區設成台北、「預約」的時間欄設成日期時間（和準備 A 一樣）。</li>
+    <li>時區設成台北、「預約」的時間欄設成日期時間（和「複製試算表範本」一樣）。</li>
     <li><span class="path">擴充功能 → Apps Script</span>，刪掉編輯器裡原本的內容，把下面的程式整份貼上，按儲存（磁碟片圖示）：
       <div class="cp block pre"><code><!-- include-code: Code.gs --></code></div>
     </li>
-    <li>照準備 B、C 設定通行碼、部署。通行碼可以沿用原本那串。</li>
+    <li>照「產生通行碼」「部署成網頁 API」設定通行碼、部署。通行碼可以沿用原本那串。</li>
     <li>把你的測試帳號那一列複製到這份的「使用者」。</li>
     <li>把 <code>bff/.env</code> 的 <code>SHEET_API_URL=</code> 換成這份的 <code>/exec</code> 網址，重新 <code>npm start</code>，看板會改讀這份試算表。</li>
   </ol>
@@ -291,7 +291,7 @@
   <h2>1. 準備一個空資料夾</h2>
   <ol class="steps">
     <li>建一個新資料夾，例如 <code>my-bff</code>（不要放在起始包裡面，也不要複製 <code>AGENTS.md</code> 和 <code>.claude/</code>）。</li>
-    <li>在 <code>my-bff</code> 裡建 <code>.claude/settings.json</code>，內容如下。這會讓 Claude Code 不去讀取或修改 <code>.env</code>（原因見準備 D）：
+    <li>在 <code>my-bff</code> 裡建 <code>.claude/settings.json</code>，內容如下。這會讓 Claude Code 不去讀取或修改 <code>.env</code>（原因見「填寫 bff/.env」）：
       <div class="cp block"><code>{ "permissions": { "deny": ["Read(**/.env)", "Edit(**/.env)"] } }</code></div>
       Codex 沒有這個設定，用 Codex 的人要在提示詞裡明講「不要讀取 .env」。</li>
     <li>把起始包的 <code>bff/.env</code> 複製到 <code>my-bff/.env</code>。</li>
