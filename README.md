@@ -1,4 +1,4 @@
-# BFF 實作課：教學網站
+# 開發實作課：教學網站
 
 GitHub Pages 靜態網站，放學員看的操作說明。網址：<https://tamaazhang.github.io/bff-ecp-course/>
 
