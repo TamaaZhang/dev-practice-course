@@ -324,6 +324,27 @@ ECP_LOGIN_PASSWORD='你的密碼'</code></div>
   <p>最後還有一頁補充：<a href="stage4.html">軟體開發不只有寫程式</a>，看看寫程式以外還有哪些階段。</p>
 </section>
 
+<section data-step data-min="10" data-optional data-title="上傳到 GitHub">
+  <h1>上傳到 GitHub <span class="optional">選做</span></h1>
+  <div class="meta"></div>
+  <p>有 GitHub 帳號的人，可以把作品存到 GitHub，當作備份和作品集。不用懂 Git，照下面做就好。</p>
+  <ol class="steps">
+    <li>到 GitHub 建一個新的倉庫（New repository）：
+      <ul>
+        <li>選 <strong>Private</strong>（只有你看得到，之後想公開再改）。</li>
+        <li><strong>不要</strong>勾「Add a README file」，要一個空的倉庫。</li>
+      </ul>
+      建好後，複製網址（像 <code>https://github.com/你的帳號/倉庫名稱</code>）。</li>
+    <li>在 Claude Code 輸入 <span class="cp"><code>/bff-push</code></span>（Codex：貼上 <code>提示詞/上傳GitHub.md</code>）。AI 會問你 GitHub 帳號和倉庫網址，這些是公開資訊，可以直接說。</li>
+    <li>AI 會先跑檢查程式（<code>npm run check-upload</code>），通過才上傳。你只要確認一件事：「要上傳到這個網址嗎？」</li>
+    <li>跳出 GitHub 登入視窗時，<strong>自己</strong>登入、按授權。不要把 GitHub 密碼告訴 AI。</li>
+    <li>打開倉庫網址，看得到 <code>web/</code>、<code>bff/src/</code>，看不到 <code>.env</code>、<code>node_modules</code>、ECP 的任何檔案。</li>
+  </ol>
+  <h2>哪些會上傳、哪些不會</h2>
+  <p>只上傳白名單裡的檔案：你的前端、BFF 程式和測試、套件設定、說明文件。<code>.env</code>（秘密）、<code>node_modules</code>、講師的教材、ECP 的任何東西都不上傳。規則寫在起始包的 <code>上傳規則.md</code>，由檢查程式執行，所以每個人的結果都一樣，不會因為 AI 這次判斷鬆一點就把秘密傳出去。</p>
+  <p>之後改了程式想再上傳，再輸入一次 <code>/bff-push</code>，每次都會重新檢查。</p>
+</section>
+
 <section data-step data-min="0" data-title="常見問題">
   <h1>常見問題</h1>
   <div class="meta"></div>
@@ -341,6 +362,12 @@ ECP_LOGIN_PASSWORD='你的密碼'</code></div>
     <tr><td>看板顯示 <code>DATA-502</code></td><td>單元編碼或欄位名稱和 <code>ecpUnits.js</code> 不一樣。把 ECP 上實際的名稱告訴 AI</td></tr>
     <tr><td>新增時說會議室不正確（<code>DATA-422</code>）</td><td>階段一的 service 可能只接受 <code>R01</code> 這種編號。請 AI 照 <code>/bff-ecp</code> 的說明，改成「必須是查得到的會議室」</td></tr>
     <tr><td>看板新增成功，ECP 畫面沒看到</td><td>ECP 清單不會自動更新，按「重新整理」</td></tr>
+    <tr><td>ECP 網頁突然回到登入頁、顯示「會話逾時」</td><td>ECP 網頁自己的登入過期了，和看板無關。重新登入 ECP 就好</td></tr>
+    <tr><td>隔天接著做，不知道做到哪一步</td><td>跟 AI 說 <span class="cp"><code>請查看目前專案中的內容，告訴我應該如何開始</code></span>。AI 會讀程式判斷做到哪，告訴你下一個指令</td></tr>
+    <tr><td>落後了，或程式改壞了、回不去</td><td>不用重新開始。重新輸入那一步的指令：前一步沒做，AI 會請你先做；這一步做過或改壞了，AI 會檢查缺什麼，你同意後只補缺的。真的不行，再跟 AI 說「整個重做這一步」</td></tr>
+    <tr><td>AI 說用量到上限了</td><td>先讀自己已經完成的程式、做還沒做的驗收；等額度恢復，再輸入同一個指令接著做</td></tr>
+    <tr><td>上傳前的檢查說「不通過」</td><td>照它說的檔案和規則找講師。不要自己改檔名、刪規則或叫 AI 想辦法讓它通過</td></tr>
+    <tr><td>上傳時被拒絕（<code>rejected</code>）</td><td>GitHub 倉庫不是空的（建立時勾了 README）。重建一個空的倉庫，不要強制上傳</td></tr>
   </table>
 </section>
 
