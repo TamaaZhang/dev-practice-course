@@ -36,7 +36,7 @@ a.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 <body>
 <header class="topbar"><h1>開發實作課：會議室預約看板</h1></header>
 <main>
-  <p class="lead">程式由 AI 照規範寫，你負責看懂和驗收。先用 Google Sheet 當資料來源、加上登入，再把會議室和預約改接 ECP。照順序做：</p>
+  <p class="lead">程式由 AI 照規範寫，你負責看懂和驗收。先在 ECP 建好單元，再用 Google Sheet 當資料來源做出看板、加上登入，最後把會議室和預約改接 ECP。照順序做：</p>
   <div class="cards">
     <a class="card" href="stage0.html">
       <span class="num">0</span>
@@ -49,17 +49,17 @@ a.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     <a class="card" href="stage1.html">
       <span class="num">1</span>
       <div>
-        <div class="tag">階段一 · Google Sheet</div>
-        <div class="name">Sheet 版：查詢 → 登入 → 新增、修改、刪除</div>
-        <div class="desc">複製試算表範本、部署 Apps Script，建立自己的測試帳號，請 AI 依序做查詢、登入、新增修改刪除，每一段都自己驗收。</div>
+        <div class="tag">階段一 · 本地 ECP</div>
+        <div class="name">建立 ECP 單元</div>
+        <div class="desc">用 QS 建字典、兩個單元與欄位（含預約人帳號），手動建範例資料。不用寫程式。</div>
       </div>
     </a>
     <a class="card" href="stage2.html">
       <span class="num">2</span>
       <div>
-        <div class="tag">階段二 · 本地 ECP</div>
-        <div class="name">建立 ECP 單元</div>
-        <div class="desc">用 QS 建字典、兩個單元與欄位（含預約人帳號），手動建範例資料。不用寫程式。</div>
+        <div class="tag">階段二 · Google Sheet</div>
+        <div class="name">Sheet 版：查詢 → 登入 → 新增、修改、刪除</div>
+        <div class="desc">複製試算表範本、部署 Apps Script，建立自己的測試帳號，請 AI 依序做查詢、登入、新增修改刪除，每一段都自己驗收。</div>
       </div>
     </a>
     <a class="card" href="stage3.html">

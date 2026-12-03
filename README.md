@@ -4,10 +4,12 @@ GitHub Pages 靜態網站，放學員看的操作說明。網址：<https://tama
 
 | 檔案 | 內容 |
 |---|---|
-| `index.html` | 首頁：三個階段 |
-| `stage1.html` | 階段一：Sheet 版（準備 A～D、查詢、新增修改刪除、自我練習） |
-| `stage2.html` | 階段二：建立 ECP 單元 |
+| `index.html` | 首頁：課前準備、三個階段、補充 |
+| `stage0.html` | 課前準備 |
+| `stage1.html` | 階段一：建立 ECP 單元 |
+| `stage2.html` | 階段二：Sheet 版（準備、查詢、登入、新增修改刪除、自我練習） |
 | `stage3.html` | 階段三：改接 ECP |
+| `stage4.html` | 補充：軟體開發不只有寫程式 |
 
 ## 怎麼改
 
