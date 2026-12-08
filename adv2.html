@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>階段二：任務與審核</title>
+<style>
+/* 版面與配色參考 Google Codelabs。 */
+:root {
+  --page: #e8eaed; --drawer: #f8f9fa; --card: #ffffff; --text: #4e5256; --strong: #202124; --muted: #5f6368;
+  --line: #dadce0; --blue: #1a73e8; --blue-soft: #e8f0fe; --grey: #80868b; --green: #0f9d58;
+  --note-bg: #e6f4ea; --note-line: #137333; --warn-bg: #fce8e6; --warn-line: #c5221f;
+  --code-bg: #f1f3f4; --code-text: #37474f; --inline-code: #e8eaed;
+  --shadow: 0 1px 2px 0 rgba(60, 64, 67, .3), 0 2px 6px 2px rgba(60, 64, 67, .15);
+  --btn-shadow: 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12), 0 3px 1px -2px rgba(0, 0, 0, .2);
+  --sans: "Google Sans", Roboto, "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  --mono: "Roboto Mono", Consolas, "SF Mono", Menlo, monospace;
+  --top: 64px; --drawer-w: 256px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--page); color: var(--text); font: 14px/24px var(--sans); overflow: hidden; }
+a { color: var(--blue); font-weight: 500; text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+svg { display: block; fill: currentColor; }
+
+/* 頂部列 */
+.topbar { position: fixed; top: 0; left: 0; right: 0; height: var(--top); z-index: 20; display: flex; align-items: center; gap: 8px; padding: 0 24px 0 12px; background: var(--card); box-shadow: var(--shadow); color: #3c4043; }
+.icon-btn { all: unset; box-sizing: border-box; display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: #5f6368; }
+.icon-btn:hover { background: var(--page); text-decoration: none; }
+.icon-btn:focus-visible { outline: 2px solid var(--blue); }
+.icon-btn[hidden] { display: none; }
+#menu-toggle { display: none; }
+.lab-title { flex: 1; min-width: 0; margin: 0 0 0 4px; font-size: 20px; font-weight: 400; color: #3c4043; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.remaining { display: flex; align-items: center; gap: 6px; flex: none; font-size: 14px; color: #3c4043; }
+
+/* 左側步驟列表 */
+.drawer { position: fixed; top: var(--top); left: 0; bottom: 0; width: var(--drawer-w); z-index: 10; overflow-y: auto; background: var(--drawer); padding: 6px 12px 24px; }
+.drawer ol { list-style: none; margin: 0; padding: 0; }
+.drawer button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 55px; margin: 6px 0; padding: 3px 10px; cursor: pointer; background: var(--card); border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font: 14px/20px var(--sans); transition: box-shadow .2s; }
+.drawer button:hover { box-shadow: var(--shadow); }
+.drawer button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.drawer button.reached { color: #212121; }
+.drawer button[aria-current="step"] { border-color: var(--card); box-shadow: var(--shadow); font-weight: 600; color: #212121; }
+.drawer .num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--grey); color: #fff; font-size: 14px; font-weight: 400; }
+.drawer .reached .num { background: var(--blue); }
+.drawer .total { margin: 12px 4px 0; color: var(--muted); font-size: 13px; }
+
+/* 內容：每一步是一張卡片，切換時左右滑動 */
+.viewport { position: fixed; top: var(--top); left: var(--drawer-w); right: 0; bottom: 0; overflow: hidden; }
+section[data-step] { position: absolute; inset: 0; overflow-y: auto; padding: 32px 24px 112px; outline: none; }
+section[data-step][hidden] { display: none; }
+.card { max-width: 800px; margin: 0 auto; background: var(--card); border-radius: 4px; box-shadow: var(--shadow); padding: 24px 24px 32px; }
+.card h1 { margin: 0 0 30px; font-size: 28px; line-height: 1.3; font-weight: 400; color: var(--text); }
+.card h2 { margin: 28px 0 8px; font-size: 18px; font-weight: 500; color: var(--text); }
+.card h3 { margin: 22px 0 6px; font-size: 16px; font-weight: 500; color: var(--text); }
+.card .meta { display: none; }
+.card p, .card ul, .card ol { margin: 0 0 14px; }
+.card li { margin-bottom: 6px; }
+ol.steps > li { margin-bottom: 12px; }
+.path { font-weight: 600; color: var(--strong); }
+strong { color: var(--strong); font-weight: 600; }
+
+/* 表格撐滿卡片寬度；太寬時在外框裡左右捲動。 */
+.table-wrap { overflow-x: auto; margin: 10px 0 16px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code-bg); color: var(--strong); font-weight: 500; white-space: nowrap; }
+/* 欄位設定表：格子不換行，太寬就在表格內左右捲動。 */
+table.fields th, table.fields td, th.nw, td.nw { white-space: nowrap; }
+
+/* 行內程式碼 */
+code { font-family: var(--mono); font-size: 90%; font-weight: 500; color: var(--code-text); background: var(--inline-code); border-radius: 4px; padding: 1px 4px; }
+.cp { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+.copy-btn { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; color: #5f6368; }
+.copy-btn:hover { background: var(--page); color: var(--strong); }
+.copy-btn:focus-visible { outline: 2px solid var(--blue); }
+.copy-btn.done { color: var(--green); }
+
+/* 程式碼區塊：灰底、右上角複製圖示 */
+.cp.block { position: relative; display: block; white-space: normal; margin: 16px 0; background: var(--code-bg); }
+.cp.block code { display: block; padding: 8px 48px 8px 8px; background: none; border-radius: 0; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--code-text); white-space: pre-wrap; word-break: break-all; }
+.cp.block.pre code { white-space: pre; word-break: normal; overflow: auto; max-height: 420px; }
+.cp.block .copy-btn { position: absolute; top: 4px; right: 8px; width: 32px; height: 32px; background: var(--code-bg); }
+.cp.block .copy-btn:hover { background: var(--line); }
+
+/* 提示框 */
+.note, .warn { border: 1px solid; border-left-width: 4px; border-radius: 4px; padding: 15px 20px; margin: 16px 0; color: #212124; }
+.note { background: var(--note-bg); border-color: var(--note-line); }
+.warn { background: var(--warn-bg); border-color: var(--warn-line); }
+.note > :first-child, .warn > :first-child { margin-top: 0; }
+.note > :last-child, .warn > :last-child { margin-bottom: 0; }
+/* 步驟截圖：紅框是要按或要填的地方，點圖片開原尺寸。 */
+figure.shot { margin: 10px 0 14px; }
+figure.shot img { display: block; max-width: 100%; height: auto; border: 1px solid #dadce0; border-radius: 4px; }
+figure.shot figcaption { margin-top: 4px; font-size: 13px; color: #5f6368; }
+
+/* 補充頁的示意圖（inline SVG）；layout 預設 svg 填 currentColor，這裡每個元素都明確給顏色。 */
+figure.diagram { margin: 12px 0 16px; }
+figure.diagram svg { width: 100%; height: auto; max-width: 680px; font-family: var(--sans); }
+.diagram .node rect { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1.5; }
+.diagram .node .dev rect { fill: var(--blue); }
+.diagram .node .dev text { fill: #fff; }
+.diagram .round rect { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.diagram text { fill: var(--strong); text-anchor: middle; }
+.diagram .t { font-size: 17px; font-weight: 500; }
+.diagram .s { font-size: 13px; fill: var(--muted); }
+.diagram .center { font-size: 18px; fill: var(--muted); }
+.diagram .label { font-size: 15px; font-weight: 500; text-anchor: start; }
+.diagram .done { font-size: 16px; font-weight: 500; text-anchor: start; }
+.diagram .ok { font-size: 14px; fill: var(--note-line); }
+p.eg { background: var(--drawer); border-left: 3px solid var(--line); padding: 6px 12px; margin: 6px 0 14px; }
+details { border: 1px solid var(--line); border-radius: 4px; padding: 8px 14px; margin: 10px 0; }
+details > summary { cursor: pointer; font-weight: 500; color: var(--blue); }
+details[open] > summary { margin-bottom: 4px; }
+.optional { display: inline-block; font-size: 12px; line-height: 20px; font-weight: 500; color: var(--blue); background: var(--blue-soft); border-radius: 10px; padding: 0 8px; vertical-align: middle; }
+a.btn { display: inline-block; margin-bottom: 6px; padding: 6px 24px; border-radius: 4px; background: var(--blue); color: #fff; font-weight: 600; box-shadow: var(--btn-shadow); }
+a.btn:hover { text-decoration: none; }
+
+/* 固定在底部的上一步、下一步 */
+.fabs { position: fixed; left: var(--drawer-w); right: 0; bottom: 32px; z-index: 5; display: flex; padding: 0 80px; pointer-events: none; }
+.fab { all: unset; pointer-events: auto; box-sizing: border-box; display: inline-block; padding: 6px 24px; border-radius: 4px; cursor: pointer; font: 600 14px/24px var(--sans); box-shadow: var(--btn-shadow); }
+.fab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.fab.prev { background: var(--card); color: var(--blue); }
+.fab.next, .fab.done { background: var(--blue); color: #fff; margin-left: auto; }
+.fab.done { background: var(--green); }
+.fab.done:hover { text-decoration: none; }
+.fab[hidden] { display: none; }
+
+/* 大螢幕：卡片跟著變寬，字也大一點，不要只佔中間一小塊。 */
+@media (min-width: 1400px) {
+  :root { --drawer-w: 288px; }
+  body { font-size: 15px; line-height: 26px; }
+  .card { max-width: 1000px; padding: 32px 40px 40px; }
+}
+@media (min-width: 1800px) {
+  body { font-size: 16px; line-height: 28px; }
+  .card { max-width: 1160px; }
+  .drawer button { font-size: 15px; }
+}
+
+.scrim { display: none; }
+@media (max-width: 840px) {
+  #menu-toggle { display: grid; }
+  .topbar { padding-right: 12px; }
+  .drawer { width: 280px; transform: translateX(-100%); visibility: hidden; transition: transform .25s ease, visibility .25s; box-shadow: var(--shadow); z-index: 30; }
+  .drawer.open { transform: none; visibility: visible; }
+  .scrim.open { display: block; position: fixed; inset: var(--top) 0 0 0; z-index: 25; background: rgba(32, 33, 36, .4); }
+  .viewport, .fabs { left: 0; }
+  section[data-step] { padding: 0 0 88px; }
+  .card { border-radius: 0; box-shadow: none; padding: 20px 16px 24px; }
+  .card h1 { font-size: 24px; margin-bottom: 20px; }
+  .fabs { padding: 0 16px; bottom: 16px; }
+  .remaining .label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button type="button" class="icon-btn" id="menu-toggle" aria-label="所有步驟" aria-expanded="false" aria-controls="toc">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+  </button>
+  <a class="icon-btn" id="home" href="./" aria-label="回課程首頁" title="回課程首頁" hidden>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+  </a>
+  <h1 class="lab-title">階段二：任務與審核</h1>
+  <div class="remaining">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+    <span id="remaining"></span>
+  </div>
+</header>
+<nav class="drawer" id="toc" aria-label="步驟">
+  <ol id="toc-list"></ol>
+  <div class="total" id="total"></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="viewport">
+
+<section data-step data-min="5" data-title="概覽">
+  <h1>概覽</h1>
+  <div class="meta"></div>
+  <p>這個階段讓工作檯開始<strong>寫入</strong>：在專案裡建任務、送出審核，在「待辦」裡處理 ECP 工作流交給你的關卡，任務執行中可以回報進度、申請延時、申請關閉。</p>
+  <table>
+    <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
+    <tr><td>ECP 的任務流程</td><td>看懂一個任務從建立到關閉，經過哪些關卡、誰處理</td><td>你</td></tr>
+    <tr><td>請 AI 做任務與審核</td><td><code>/wb-tasks</code></td><td class="nw">AI 寫程式，你驗收</td></tr>
+    <tr><td>驗收</td><td>自己走完一個任務的一生；分派和審核用 administrator</td><td>你</td></tr>
+    <tr><td>看懂程式 <span class="optional">選做</span></td><td>請 AI 帶你看流程表和狀態檢查</td><td>你</td></tr>
+  </table>
+  <h2>開始前</h2>
+  <ul>
+    <li>階段一「登入與查詢」驗收通過。</li>
+    <li>知道 administrator 的密碼（要用它分派和審核）。</li>
+  </ul>
+</section>
+
+<section data-step data-min="15" data-title="ECP 的任務流程">
+  <h1>ECP 的任務流程</h1>
+  <div class="meta"></div>
+  <p>任務的狀態不是工作檯自己改的，是<strong>送進 ECP 的工作流</strong>，由流程的每一關決定下一個狀態。工作檯能做的是：送出、在待辦裡按這一關有的按鈕。</p>
+  <table>
+    <tr><th>#</th><th>誰</th><th>在哪裡做</th><th>做什麼</th><th class="nw">任務狀態</th></tr>
+    <tr><td>1</td><td>你</td><td>專案 → 建任務</td><td>填名稱、日期、預估工時</td><td class="nw">新增</td></tr>
+    <tr><td>2</td><td>你</td><td>任務詳情</td><td>按「送出審核」</td><td class="nw">審核中</td></tr>
+    <tr><td>3</td><td>administrator</td><td>待辦：任務分派</td><td>按「分派」</td><td class="nw">審核中</td></tr>
+    <tr><td>4</td><td>你（負責人）</td><td>待辦：執行審核</td><td>按「同意」＝接下這個任務</td><td class="nw">執行中</td></tr>
+    <tr><td>5</td><td>你</td><td>任務詳情</td><td>回報進度（不用審核，直接寫進 ECP）</td><td class="nw">執行中</td></tr>
+    <tr><td>6</td><td>你</td><td>任務詳情 → 申請延時</td><td>填新的完成日、還要幾小時、原因</td><td class="nw">延時申請中</td></tr>
+    <tr><td>7</td><td>administrator</td><td>待辦：延時審核</td><td>按「同意」</td><td class="nw">執行中，預計完成日延後</td></tr>
+    <tr><td>8</td><td>你</td><td>任務詳情 → 申請關閉</td><td>寫完成說明</td><td class="nw">關閉審核中</td></tr>
+    <tr><td>9</td><td>administrator</td><td>待辦：關閉審核</td><td>按「同意」</td><td class="nw">已關閉</td></tr>
+  </table>
+  <div class="note"><p>第 4 步常讓人意外：分派之後，「執行審核」回到<strong>負責人自己</strong>的待辦，負責人按同意才開始執行。這是 ECP 的流程設定，不是工作檯的 bug。</p></div>
+  <h2>administrator 在哪裡審核</h2>
+  <p>開一個<strong>無痕視窗</strong>（Chrome：Ctrl+Shift+N），打開同一個工作檯，用 administrator 登入，到「待辦」按按鈕。無痕視窗和一般視窗的登入互不影響，兩個身分可以同時開著。也可以在 ECP 網頁首頁的「待辦工作項」處理，結果一樣。</p>
+  <h2>每一關有哪些按鈕</h2>
+  <table>
+    <tr><th>單據</th><th>關卡</th><th>按鈕</th></tr>
+    <tr><td>任務</td><td>任務分派</td><td>分派</td></tr>
+    <tr><td>任務</td><td>執行審核</td><td>同意、退回、不同意</td></tr>
+    <tr><td>任務</td><td>返回修改</td><td>重新送出</td></tr>
+    <tr><td>任務</td><td>關閉審核</td><td>同意、退回</td></tr>
+    <tr><td>延時申請</td><td>審核、逾時延時審核</td><td>同意、不同意</td></tr>
+  </table>
+  <p>這張表取自 ECP 的工作流設定，寫在 BFF 的流程表裡。不在表上的關卡，工作檯只顯示、不給按，請到 ECP 網頁處理。ECP <strong>沒有「撤回」</strong>：送出後只能等審核人同意、退回或不同意。</p>
+</section>
+
+<section data-step data-min="50" data-title="請 AI 做任務與審核">
+  <h1>請 AI 做任務與審核</h1>
+  <div class="meta"></div>
+  <ol class="steps">
+    <li>先停掉 BFF（在跑 <code>npm start</code> 的終端機按 Ctrl+C）。</li>
+    <li>在 Claude Code 輸入：<span class="cp"><code>/wb-tasks</code></span></li>
+    <li>AI 會先確認階段一驗收過了、你知道 administrator 的密碼（<strong>不要告訴 AI 密碼</strong>，回答「知道」就好）。</li>
+    <li>AI 會在 BFF 加上：建任務、改任務、送審、處理待辦、回報進度、延時申請、關閉申請，以及每一步的狀態檢查；前端加上建任務表單、任務詳情對話框和待辦的按鈕。</li>
+    <li>寫完後 <span class="cp"><code>npm test</code></span> 全部通過，再 <span class="cp"><code>npm start</code></span>，重新登入。</li>
+  </ol>
+  <div class="warn"><p>這一步開始會<strong>真的寫進你的 ECP</strong>。送審後的任務在 ECP 刪不掉（只能走流程不同意），所以驗收時任務名稱取一個看得出是練習的名字。</p></div>
+</section>
+
+<section data-step data-min="60" data-title="驗收：任務與審核">
+  <h1>驗收：任務與審核</h1>
+  <div class="meta"></div>
+  <p>輸入 <span class="cp"><code>/wb-verify</code></span>，選「任務與審核」，結果寫進 <code>驗收檢核表/2_任務與審核.md</code>。一般視窗用你的帳號，無痕視窗用 administrator。</p>
+  <h2>建任務、送審</h2>
+  <table>
+    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><td>1</td><td>專案 → 測試專案，右邊填任務名稱、開始日、完成日、預估工時 8，按「建立任務」</td><td>任務詳情跳出來，狀態「新增」，負責人是你</td></tr>
+    <tr><td>2</td><td>故意把完成日填得比開始日早，再建一次</td><td>「日期範圍不對」，沒有建出任務</td></tr>
+    <tr><td>3</td><td>在第 1 項的任務按「送出審核」</td><td>狀態變「審核中」；修改表單不見了</td></tr>
+  </table>
+  <figure class="shot"><a href="img/adv/04-create-task.jpg" target="_blank" rel="noopener"><img src="img/adv/04-create-task.jpg" alt="建任務表單：任務名稱、開始日、完成日、預估工時、說明" loading="lazy" width="400"></a><figcaption>第 1 項：建任務表單。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/05-task-new.jpg" target="_blank" rel="noopener"><img src="img/adv/05-task-new.jpg" alt="新建的任務詳情：狀態新增，下方有修改後送出審核的表單" loading="lazy" width="800"></a><figcaption>第 1 項：建好的任務是「新增」，按「送出審核」才會進 ECP 的工作流。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/06-task-submitted.jpg" target="_blank" rel="noopener"><img src="img/adv/06-task-submitted.jpg" alt="送出審核後狀態變成審核中，下方出現已送出審核的提示" loading="lazy" width="800"></a><figcaption>第 3 項：送出後狀態是「審核中」。</figcaption></figure>
+  <h2>分派、接下任務</h2>
+  <table>
+    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><td>4</td><td>無痕視窗用 administrator 登入工作檯 → 待辦</td><td>你的任務在「任務分派」，只有「分派」一個按鈕</td></tr>
+    <tr><td>5</td><td>administrator 按「分派」</td><td>這筆從 administrator 的待辦消失</td></tr>
+    <tr><td>6</td><td>回你的視窗 → 待辦 → 重新整理</td><td>同一個任務在「執行審核」，按鈕是同意、退回、不同意；分頁上有待辦數字</td></tr>
+    <tr><td>7</td><td>意見填「收到，開始執行。」，按「同意」</td><td>待辦清空；「我的任務」裡這個任務變「執行中」</td></tr>
+  </table>
+  <figure class="shot"><a href="img/adv/06b-todo-accept.jpg" target="_blank" rel="noopener"><img src="img/adv/06b-todo-accept.jpg" alt="學員的待辦：執行審核這一關，有同意、退回、不同意三個按鈕和意見欄" loading="lazy" width="800"></a><figcaption>第 6 項：分派後，執行審核回到負責人自己。administrator 的待辦也長這樣，只是按鈕不同。</figcaption></figure>
+  <h2>進度、延時、關閉</h2>
+  <table>
+    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><td>8</td><td>打開任務，進度填 50，按「更新進度」</td><td>進度條 50%；關掉對話框、重新整理再打開還是 50%（進度存在 ECP）</td></tr>
+    <tr><td>9</td><td>進度填 150</td><td>瀏覽器擋下（最大 100）；就算繞過畫面直接送，BFF 也回「進度要是 0～100 的整數」</td></tr>
+    <tr><td>10</td><td>展開「來不及了：申請延時」，新的完成日填比原本晚的日期、還要 6 小時、寫原因，送出</td><td>狀態「延時申請中」；預計完成日<strong>還沒變</strong></td></tr>
+    <tr><td>11</td><td>administrator 在待辦同意「延時：任務名稱」</td><td>你的任務回到「執行中」，預計完成日變成新的日期</td></tr>
+    <tr><td>12</td><td>展開「做完了：申請關閉任務」，寫完成說明，送出</td><td>狀態「關閉審核中」</td></tr>
+    <tr><td>13</td><td>administrator 在待辦同意關閉</td><td>你的任務「已關閉」；「我的任務」裡排到最後面</td></tr>
+    <tr><td>14</td><td>對已關閉的任務再送一次關閉（請 AI 示範從 GraphQL 直接送）</td><td><code>DATA-409</code>、<code>wrong_status</code>：BFF 的狀態檢查擋下來</td></tr>
+  </table>
+  <figure class="shot"><a href="img/adv/09-progress.jpg" target="_blank" rel="noopener"><img src="img/adv/09-progress.jpg" alt="任務詳情：進度更新為 50%，下方有申請延時和申請關閉" loading="lazy" width="800"></a><figcaption>第 8 項：執行中的任務可以回報進度、申請延時、申請關閉。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/14-prolong-form.jpg" target="_blank" rel="noopener"><img src="img/adv/14-prolong-form.jpg" alt="申請延時表單：新的完成日、還需要幾小時、原因" loading="lazy" width="800"></a><figcaption>第 10 項：延時申請。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/15-prolong-pending.jpg" target="_blank" rel="noopener"><img src="img/adv/15-prolong-pending.jpg" alt="送出延時後狀態是延時申請中，預計完成日還是原本的日期" loading="lazy" width="800"></a><figcaption>第 10 項：審核同意前，預計完成日不會變。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/16-prolong-approved.jpg" target="_blank" rel="noopener"><img src="img/adv/16-prolong-approved.jpg" alt="延時同意後狀態回到執行中，預計完成日延後" loading="lazy" width="800"></a><figcaption>第 11 項：同意後預計完成日延後。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/18-close-pending.jpg" target="_blank" rel="noopener"><img src="img/adv/18-close-pending.jpg" alt="送出關閉申請後狀態是關閉審核中" loading="lazy" width="800"></a><figcaption>第 12 項：關閉也要審核。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/19-task-closed.jpg" target="_blank" rel="noopener"><img src="img/adv/19-task-closed.jpg" alt="任務狀態已關閉，只剩備註和附件" loading="lazy" width="800"></a><figcaption>第 13 項：已關閉的任務不能再報進度、延時或關閉。</figcaption></figure>
+  <div class="note"><p>第 10、11 項是這一步的重點：<strong>按下送出不等於生效</strong>。延時、關閉都要等工作流的審核人同意，ECP 才會真的改資料。工作檯畫面上的提示也是這樣寫的。</p></div>
+</section>
+
+<section data-step data-min="15" data-optional data-title="看懂程式">
+  <h1>看懂程式</h1>
+  <div class="meta"></div>
+  <ul>
+    <li><span class="cp"><code>待辦的按鈕是怎麼決定的？如果有人從 GraphQL 送一個這一關沒有的按鈕會怎樣？</code></span></li>
+    <li><span class="cp"><code>為什麼回報進度不能直接存任務的 FProgress 欄位？</code></span></li>
+    <li><span class="cp"><code>延時申請的負責人為什麼填「員工」，建任務的負責人填「職務」？</code></span></li>
+    <li><span class="cp"><code>建任務時，BFF 幫 ECP 補了哪些畫面上的必填欄位？為什麼要補？</code></span></li>
+    <li><span class="cp"><code>只有「新增」的任務能送審，這個規則寫在哪裡？前端和 BFF 都有檢查嗎？為什麼兩邊都要？</code></span></li>
+    <li><span class="cp"><code>BFF 說「權限由 ECP 決定」，那它自己還檢查了哪些東西？</code></span></li>
+  </ul>
+</section>
+
+<section data-step data-min="0" data-title="常見問題">
+  <h1>常見問題</h1>
+  <div class="meta"></div>
+  <table>
+    <tr><th>看到</th><th>原因</th></tr>
+    <tr><td>送出審核後，administrator 的待辦沒有這一筆</td><td>先按「重新整理」。還是沒有：到 ECP 網頁打開這個任務的「工作流」頁籤，看流程停在哪一關、交給誰</td></tr>
+    <tr><td>分派後，任務還是「審核中」</td><td>正常：還要負責人自己在待辦按「同意」（執行審核）</td></tr>
+    <tr><td>待辦有這一筆，但沒有按鈕，寫「這一關請到 ECP 處理」</td><td>這一關不在 BFF 的流程表上。到 ECP 網頁處理，或把關卡名稱告訴 AI 請它檢查流程表</td></tr>
+    <tr><td>「這個待辦已經不在你的清單裡」</td><td>別人（或另一個視窗）已經處理過了，畫面會自動重新整理</td></tr>
+    <tr><td>延時送出後卡在「延時申請中」，administrator 也沒有待辦</td><td>只有「執行中」的任務能申請延時；其他狀態送出後 ECP 流程會卡住。BFF 應該在送出前擋下，請 AI 檢查</td></tr>
+    <tr><td>延時同意後，計畫期間沒變</td><td>正常：ECP 改的是「預計完成」，計畫期間保留原本的</td></tr>
+    <tr><td>「流程的下一關找不到審核人」（<code>no_approver</code>）</td><td>ECP 的流程找不到要交給誰（例如審核人就是自己）。檢查你的員工和職務的「上層主管」是不是「系統管理員」（建帳號時預設就是）</td></tr>
+    <tr><td>「ECP 說你沒有這個權限」（<code>ecp_denied</code>）</td><td>你的身分職務在 ECP 沒有這個權限。權限要在 ECP 調整，不是改工作檯</td></tr>
+    <tr><td>送審後想刪掉練習的任務</td><td>ECP 不能刪已送審的任務。在執行審核那一關按「不同意」，任務就作廢了</td></tr>
+  </table>
+</section>
+
+</main>
+<div class="fabs">
+  <button type="button" class="fab prev" id="prev">上一步</button>
+  <button type="button" class="fab next" id="next">下一步</button>
+  <a class="fab done" id="done" href="./" hidden>完成</a>
+</div>
+
+<script>
+(function () {
+  const sections = Array.from(document.querySelectorAll('section[data-step]'));
+  const list = document.getElementById('toc-list');
+  const nav = document.getElementById('toc');
+  const scrim = document.getElementById('scrim');
+  const toggle = document.getElementById('menu-toggle');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const done = document.getElementById('done');
+  const remaining = document.getElementById('remaining');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const minutes = function (s) { return s.hasAttribute('data-optional') ? 0 : Number(s.dataset.min) || 0; };
+  let current = -1;
+  let finishSlide = null;
+
+  // 放在教學網站上才有首頁；學員直接打開檔案時不顯示首頁連結，「完成」也不顯示。
+  const onSite = location.protocol === 'https:' || location.protocol === 'http:';
+  document.getElementById('home').hidden = !onSite;
+
+  document.querySelectorAll('section[data-step] table').forEach(function (t) {
+    const wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    t.before(wrap);
+    wrap.append(t);
+  });
+
+  // 選做的自我練習（data-optional）不算進總時間。
+  const total = sections.reduce(function (sum, s) { return sum + minutes(s); }, 0);
+  const hasOptional = sections.some(function (s) { return s.hasAttribute('data-optional'); });
+  document.getElementById('total').textContent = '預計 ' + total + ' 分鐘' + (hasOptional ? '（不含自我練習）' : '');
+
+  const buttons = sections.map(function (s, i) {
+    // 每一步的內容包成一張卡片，標題前面加上步驟編號。
+    const card = document.createElement('div');
+    card.className = 'card';
+    while (s.firstChild) card.append(s.firstChild);
+    s.append(card);
+    s.tabIndex = -1;
+    s.hidden = true;
+    const h1 = card.querySelector('h1');
+    if (h1) h1.prepend((i + 1) + '. ');
+
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = i + 1;
+    const label = document.createElement('span');
+    label.textContent = s.dataset.title;
+    b.append(num, label);
+    b.addEventListener('click', function () { go(i); setMenu(false); });
+    li.append(b);
+    list.append(li);
+    return b;
+  });
+
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    scrim.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  scrim.addEventListener('click', function () { setMenu(false); });
+
+  // 換頁並把步驟寫進網址（#3），重新整理或分享連結時會停在同一步。
+  function go(i) {
+    if (i < 0 || i >= sections.length || i === current) return;
+    show(i, true);
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) { /* 有些預覽環境不能改網址，不影響換頁 */ }
+  }
+
+  function fromHash() {
+    const i = parseInt(location.hash.slice(1), 10) - 1;
+    return i >= 0 && i < sections.length ? i : 0;
+  }
+
+  function show(i, animate) {
+    if (finishSlide) finishSlide();
+    const from = sections[current];
+    const to = sections[i];
+    const dir = i > current ? 1 : -1;
+    to.hidden = false;
+    to.scrollTop = 0;
+    if (from && animate && !reduceMotion.matches) {
+      // 新的一步從旁邊滑進來，舊的一步滑出去（和 Google Codelabs 一樣）。
+      const ease = 'transform .5s cubic-bezier(.4, 0, .2, 1)';
+      to.style.transition = 'none';
+      to.style.transform = 'translate3d(' + (110 * dir) + '%, 0, 0)';
+      void to.offsetWidth;
+      to.style.transition = ease;
+      from.style.transition = ease;
+      to.style.transform = 'translate3d(0, 0, 0)';
+      from.style.transform = 'translate3d(' + (-110 * dir) + '%, 0, 0)';
+      const timer = setTimeout(function () { if (finishSlide) finishSlide(); }, 550);
+      finishSlide = function () {
+        clearTimeout(timer);
+        from.hidden = true;
+        from.style.transition = from.style.transform = '';
+        to.style.transition = to.style.transform = '';
+        finishSlide = null;
+      };
+    } else if (from) {
+      from.hidden = true;
+    }
+    current = i;
+    to.focus({ preventScroll: true });
+
+    let left = 0;
+    sections.forEach(function (s, j) { if (j >= i) left += minutes(s); });
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = '還剩 ';
+    remaining.replaceChildren(label, left + ' 分鐘');
+
+    buttons.forEach(function (b, j) {
+      if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      b.classList.toggle('reached', j <= i);
+    });
+    buttons[i].scrollIntoView({ block: 'nearest' });
+    const last = i === sections.length - 1;
+    prev.hidden = i === 0;
+    next.hidden = last;
+    done.hidden = !last || !onSite;
+    document.title = (i + 1) + '. ' + to.dataset.title + '｜階段二：任務與審核';
+  }
+
+  prev.addEventListener('click', function () { go(current - 1); });
+  next.addEventListener('click', function () { go(current + 1); });
+  window.addEventListener('hashchange', function () { go(fromHash()); });
+
+  // 鍵盤左右方向鍵換頁；焦點在輸入框或程式碼區塊（要左右捲動）時不換頁。
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const t = e.target;
+    if (t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Escape') setMenu(false);
+  });
+
+  // 複製按鈕：學員照抄的值一律用複製，避免打錯字。
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+  }
+  const copyIcon = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>';
+  const doneIcon = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
+  document.querySelectorAll('.cp').forEach(function (wrap) {
+    const text = wrap.querySelector('code').textContent;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'copy-btn';
+    b.innerHTML = copyIcon;
+    b.title = '複製';
+    b.setAttribute('aria-label', wrap.classList.contains('block') ? '複製程式碼' : '複製 ' + text);
+    b.addEventListener('click', function () {
+      copyText(text).then(function () {
+        b.innerHTML = doneIcon;
+        b.classList.add('done');
+        b.title = '已複製';
+      }, function () { b.title = '請手動選取'; });
+      setTimeout(function () { b.innerHTML = copyIcon; b.classList.remove('done'); b.title = '複製'; }, 1500);
+    });
+    wrap.append(b);
+  });
+
+  show(fromHash(), false);
+})();
+</script>
+</body>
+</html>

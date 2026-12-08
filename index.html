@@ -18,6 +18,8 @@ body { margin: 0; background: var(--page); color: var(--text); font: 14px/24px v
 .topbar h1 { margin: 0; font-size: 20px; font-weight: 400; color: #3c4043; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 main { max-width: 800px; margin: 0 auto; padding: 32px 24px 64px; }
 .lead { font-size: 16px; margin: 0 0 24px; }
+h2 { margin: 48px 0 8px; font-size: 22px; font-weight: 400; color: var(--strong); }
+h2:first-child { margin-top: 0; }
 .cards { display: grid; gap: 16px; }
 a.card { display: flex; gap: 16px; align-items: flex-start; padding: 20px 24px; background: var(--card); border-radius: 4px; box-shadow: var(--shadow); color: inherit; text-decoration: none; transition: box-shadow .2s; }
 a.card:hover { box-shadow: 0 1px 3px 0 rgba(60, 64, 67, .3), 0 4px 8px 3px rgba(60, 64, 67, .15); }
@@ -34,8 +36,9 @@ a.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 </style>
 </head>
 <body>
-<header class="topbar"><h1>從 AI 工具到效率系統：會議室預約看板</h1></header>
+<header class="topbar"><h1>從 AI 工具到效率系統</h1></header>
 <main>
+  <h2>初階：會議室預約看板</h2>
   <p class="lead">程式由 AI 照規範寫，你負責看懂和驗收。先在 ECP 建好單元，再用 Google Sheet 當資料來源做出看板、加上登入，最後把會議室、預約和登入改接 ECP。初階三堂、共 12 小時，照順序做：</p>
   <div class="cards">
     <a class="card" href="stage0.html">
@@ -76,6 +79,50 @@ a.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
         <div class="tag">補充 · 只用讀的</div>
         <div class="name">軟體開發不只有寫程式</div>
         <div class="desc">用一張圖認識軟體開發生命週期（SDLC）的六個階段，對照這門課做過的事。</div>
+      </div>
+    </a>
+  </div>
+  <h2>進階：個人工作檯</h2>
+  <p class="lead">用自己的 ECP 帳號登入一個 Web 版個人工作檯，處理自己的任務、審核、進度、備註、附件和工時，資料都寫回 ECP。程式由 AI 照規範寫，你負責看懂和驗收。進階共 12 小時，照順序做：</p>
+  <div class="cards">
+    <a class="card" href="adv0.html">
+      <span class="num">0</span>
+      <div>
+        <div class="tag">進階準備 · 第一堂開始</div>
+        <div class="name">帳號、專案與起始包</div>
+        <div class="desc">確認 ECP 裡有你的學員帳號（有職務）和測試專案，打開進階起始包。這一次 BFF 不保管任何密碼。</div>
+      </div>
+    </a>
+    <a class="card" href="adv1.html">
+      <span class="num">1</span>
+      <div>
+        <div class="tag">階段一 · 第一堂</div>
+        <div class="name">登入與查詢</div>
+        <div class="desc">用自己的 ECP 帳號登入工作檯，看自己看得到的專案、里程碑、任務和待辦。看得到什麼，由 ECP 的權限決定。</div>
+      </div>
+    </a>
+    <a class="card" href="adv2.html">
+      <span class="num">2</span>
+      <div>
+        <div class="tag">階段二 · 第二堂</div>
+        <div class="name">任務與審核</div>
+        <div class="desc">建任務、送出審核，在待辦裡分派和同意，回報進度、申請延時、申請關閉。狀態全部由 ECP 的工作流決定。</div>
+      </div>
+    </a>
+    <a class="card" href="adv3.html">
+      <span class="num">3</span>
+      <div>
+        <div class="tag">階段三 · 第三堂</div>
+        <div class="name">備註、附件、工時</div>
+        <div class="desc">在任務上寫備註、放附件，每天報工時；最後跑一次完整流程，在 ECP 網頁對照同一筆資料。</div>
+      </div>
+    </a>
+    <a class="card" href="adv4.html">
+      <span class="num">4</span>
+      <div>
+        <div class="tag">延伸 · 有時間再做</div>
+        <div class="name">打卡與加班</div>
+        <div class="desc">打上下班卡、忘了打的預補卡；申請加班、打加班卡。換一個 ECP 模組，練習先看懂 ECP 怎麼做，再請 AI 照著做。</div>
       </div>
     </a>
   </div>
