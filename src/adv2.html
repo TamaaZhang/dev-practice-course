@@ -1,0 +1,136 @@
+<!-- title: 階段二：任務與審核 -->
+
+<section data-step data-min="5" data-title="概覽">
+  <h1>概覽</h1>
+  <div class="meta"></div>
+  <p>這個階段讓工作檯開始<strong>寫入</strong>：在專案裡建任務、送出審核，在「待辦」裡處理 ECP 工作流交給你的關卡，任務執行中可以回報進度、申請延時、申請關閉。</p>
+  <table>
+    <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
+    <tr><td>ECP 的任務流程</td><td>看懂一個任務從建立到關閉，經過哪些關卡、誰處理</td><td>你</td></tr>
+    <tr><td>請 AI 做任務與審核</td><td><code>/wb-tasks</code></td><td class="nw">AI 寫程式，你驗收</td></tr>
+    <tr><td>驗收</td><td>自己走完一個任務的一生；分派和審核用 administrator</td><td>你</td></tr>
+    <tr><td>看懂程式 <span class="optional">選做</span></td><td>請 AI 帶你看流程表和狀態檢查</td><td>你</td></tr>
+  </table>
+  <h2>開始前</h2>
+  <ul>
+    <li>階段一「登入與查詢」驗收通過。</li>
+    <li>知道 administrator 的密碼（要用它分派和審核）。</li>
+  </ul>
+</section>
+
+<section data-step data-min="15" data-title="ECP 的任務流程">
+  <h1>ECP 的任務流程</h1>
+  <div class="meta"></div>
+  <p>任務的狀態不是工作檯自己改的，是<strong>送進 ECP 的工作流</strong>，由流程的每一關決定下一個狀態。工作檯能做的是：送出、在待辦裡按這一關有的按鈕。</p>
+  <table>
+    <tr><th>#</th><th>誰</th><th>在哪裡做</th><th>做什麼</th><th class="nw">任務狀態</th></tr>
+    <tr><td>1</td><td>你</td><td>專案 → 建任務</td><td>填名稱、日期、預估工時</td><td class="nw">新增</td></tr>
+    <tr><td>2</td><td>你</td><td>任務詳情</td><td>按「送出審核」</td><td class="nw">審核中</td></tr>
+    <tr><td>3</td><td>administrator</td><td>待辦：任務分派</td><td>按「分派」</td><td class="nw">審核中</td></tr>
+    <tr><td>4</td><td>你（負責人）</td><td>待辦：執行審核</td><td>按「同意」＝接下這個任務</td><td class="nw">執行中</td></tr>
+    <tr><td>5</td><td>你</td><td>任務詳情</td><td>回報進度（不用審核，直接寫進 ECP）</td><td class="nw">執行中</td></tr>
+    <tr><td>6</td><td>你</td><td>任務詳情 → 申請延時</td><td>填新的完成日、還要幾小時、原因</td><td class="nw">延時申請中</td></tr>
+    <tr><td>7</td><td>administrator</td><td>待辦：延時審核</td><td>按「同意」</td><td class="nw">執行中，預計完成日延後</td></tr>
+    <tr><td>8</td><td>你</td><td>任務詳情 → 申請關閉</td><td>寫完成說明</td><td class="nw">關閉審核中</td></tr>
+    <tr><td>9</td><td>administrator</td><td>待辦：關閉審核</td><td>按「同意」</td><td class="nw">已關閉</td></tr>
+  </table>
+  <div class="note"><p>第 4 步常讓人意外：分派之後，「執行審核」回到<strong>負責人自己</strong>的待辦，負責人按同意才開始執行。這是 ECP 的流程設定，不是工作檯的 bug。</p></div>
+  <h2>administrator 在哪裡審核</h2>
+  <p>開一個<strong>無痕視窗</strong>（Chrome：Ctrl+Shift+N），打開同一個工作檯，用 administrator 登入，到「待辦」按按鈕。無痕視窗和一般視窗的登入互不影響，兩個身分可以同時開著。也可以在 ECP 網頁首頁的「待辦工作項」處理，結果一樣。</p>
+  <h2>每一關有哪些按鈕</h2>
+  <table>
+    <tr><th>單據</th><th>關卡</th><th>按鈕</th></tr>
+    <tr><td>任務</td><td>任務分派</td><td>分派</td></tr>
+    <tr><td>任務</td><td>執行審核</td><td>同意、退回、不同意</td></tr>
+    <tr><td>任務</td><td>返回修改</td><td>重新送出</td></tr>
+    <tr><td>任務</td><td>關閉審核</td><td>同意、退回</td></tr>
+    <tr><td>延時申請</td><td>審核、逾時延時審核</td><td>同意、不同意</td></tr>
+  </table>
+  <p>這張表取自 ECP 的工作流設定，寫在 BFF 的流程表裡。不在表上的關卡，工作檯只顯示、不給按，請到 ECP 網頁處理。ECP <strong>沒有「撤回」</strong>：送出後只能等審核人同意、退回或不同意。</p>
+</section>
+
+<section data-step data-min="50" data-title="請 AI 做任務與審核">
+  <h1>請 AI 做任務與審核</h1>
+  <div class="meta"></div>
+  <ol class="steps">
+    <li>先停掉 BFF（在跑 <code>npm start</code> 的終端機按 Ctrl+C）。</li>
+    <li>在 Claude Code 輸入：<span class="cp"><code>/wb-tasks</code></span></li>
+    <li>AI 會先確認階段一驗收過了、你知道 administrator 的密碼（<strong>不要告訴 AI 密碼</strong>，回答「知道」就好）。</li>
+    <li>AI 會在 BFF 加上：建任務、改任務、送審、處理待辦、回報進度、延時申請、關閉申請，以及每一步的狀態檢查；前端加上建任務表單、任務詳情對話框和待辦的按鈕。</li>
+    <li>寫完後 <span class="cp"><code>npm test</code></span> 全部通過，再 <span class="cp"><code>npm start</code></span>，重新登入。</li>
+  </ol>
+  <div class="warn"><p>這一步開始會<strong>真的寫進你的 ECP</strong>。送審後的任務在 ECP 刪不掉（只能走流程不同意），所以驗收時任務名稱取一個看得出是練習的名字。</p></div>
+</section>
+
+<section data-step data-min="60" data-title="驗收：任務與審核">
+  <h1>驗收：任務與審核</h1>
+  <div class="meta"></div>
+  <p>輸入 <span class="cp"><code>/wb-verify</code></span>，選「任務與審核」，結果寫進 <code>驗收檢核表/2_任務與審核.md</code>。一般視窗用你的帳號，無痕視窗用 administrator。</p>
+  <h2>建任務、送審</h2>
+  <table>
+    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><td>1</td><td>專案 → 測試專案，右邊填任務名稱、開始日、完成日、預估工時 8，按「建立任務」</td><td>任務詳情跳出來，狀態「新增」，負責人是你</td></tr>
+    <tr><td>2</td><td>故意把完成日填得比開始日早，再建一次</td><td>「日期範圍不對」，沒有建出任務</td></tr>
+    <tr><td>3</td><td>在第 1 項的任務按「送出審核」</td><td>狀態變「審核中」；修改表單不見了</td></tr>
+  </table>
+  <figure class="shot"><a href="img/adv/04-create-task.jpg" target="_blank" rel="noopener"><img src="img/adv/04-create-task.jpg" alt="建任務表單：任務名稱、開始日、完成日、預估工時、說明" loading="lazy" width="400"></a><figcaption>第 1 項：建任務表單。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/05-task-new.jpg" target="_blank" rel="noopener"><img src="img/adv/05-task-new.jpg" alt="新建的任務詳情：狀態新增，下方有修改後送出審核的表單" loading="lazy" width="800"></a><figcaption>第 1 項：建好的任務是「新增」，按「送出審核」才會進 ECP 的工作流。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/06-task-submitted.jpg" target="_blank" rel="noopener"><img src="img/adv/06-task-submitted.jpg" alt="送出審核後狀態變成審核中，下方出現已送出審核的提示" loading="lazy" width="800"></a><figcaption>第 3 項：送出後狀態是「審核中」。</figcaption></figure>
+  <h2>分派、接下任務</h2>
+  <table>
+    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><td>4</td><td>無痕視窗用 administrator 登入工作檯 → 待辦</td><td>你的任務在「任務分派」，只有「分派」一個按鈕</td></tr>
+    <tr><td>5</td><td>administrator 按「分派」</td><td>這筆從 administrator 的待辦消失</td></tr>
+    <tr><td>6</td><td>回你的視窗 → 待辦 → 重新整理</td><td>同一個任務在「執行審核」，按鈕是同意、退回、不同意；分頁上有待辦數字</td></tr>
+    <tr><td>7</td><td>意見填「收到，開始執行。」，按「同意」</td><td>待辦清空；「我的任務」裡這個任務變「執行中」</td></tr>
+  </table>
+  <figure class="shot"><a href="img/adv/06b-todo-accept.jpg" target="_blank" rel="noopener"><img src="img/adv/06b-todo-accept.jpg" alt="學員的待辦：執行審核這一關，有同意、退回、不同意三個按鈕和意見欄" loading="lazy" width="800"></a><figcaption>第 6 項：分派後，執行審核回到負責人自己。administrator 的待辦也長這樣，只是按鈕不同。</figcaption></figure>
+  <h2>進度、延時、關閉</h2>
+  <table>
+    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><td>8</td><td>打開任務，進度填 50，按「更新進度」</td><td>進度條 50%；關掉對話框、重新整理再打開還是 50%（進度存在 ECP）</td></tr>
+    <tr><td>9</td><td>進度填 150</td><td>瀏覽器擋下（最大 100）；就算繞過畫面直接送，BFF 也回「進度要是 0～100 的整數」</td></tr>
+    <tr><td>10</td><td>展開「來不及了：申請延時」，新的完成日填比原本晚的日期、還要 6 小時、寫原因，送出</td><td>狀態「延時申請中」；預計完成日<strong>還沒變</strong></td></tr>
+    <tr><td>11</td><td>administrator 在待辦同意「延時：任務名稱」</td><td>你的任務回到「執行中」，預計完成日變成新的日期</td></tr>
+    <tr><td>12</td><td>展開「做完了：申請關閉任務」，寫完成說明，送出</td><td>狀態「關閉審核中」</td></tr>
+    <tr><td>13</td><td>administrator 在待辦同意關閉</td><td>你的任務「已關閉」；「我的任務」裡排到最後面</td></tr>
+    <tr><td>14</td><td>對已關閉的任務再送一次關閉（請 AI 示範從 GraphQL 直接送）</td><td><code>DATA-409</code>、<code>wrong_status</code>：BFF 的狀態檢查擋下來</td></tr>
+  </table>
+  <figure class="shot"><a href="img/adv/09-progress.jpg" target="_blank" rel="noopener"><img src="img/adv/09-progress.jpg" alt="任務詳情：進度更新為 50%，下方有申請延時和申請關閉" loading="lazy" width="800"></a><figcaption>第 8 項：執行中的任務可以回報進度、申請延時、申請關閉。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/14-prolong-form.jpg" target="_blank" rel="noopener"><img src="img/adv/14-prolong-form.jpg" alt="申請延時表單：新的完成日、還需要幾小時、原因" loading="lazy" width="800"></a><figcaption>第 10 項：延時申請。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/15-prolong-pending.jpg" target="_blank" rel="noopener"><img src="img/adv/15-prolong-pending.jpg" alt="送出延時後狀態是延時申請中，預計完成日還是原本的日期" loading="lazy" width="800"></a><figcaption>第 10 項：審核同意前，預計完成日不會變。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/16-prolong-approved.jpg" target="_blank" rel="noopener"><img src="img/adv/16-prolong-approved.jpg" alt="延時同意後狀態回到執行中，預計完成日延後" loading="lazy" width="800"></a><figcaption>第 11 項：同意後預計完成日延後。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/18-close-pending.jpg" target="_blank" rel="noopener"><img src="img/adv/18-close-pending.jpg" alt="送出關閉申請後狀態是關閉審核中" loading="lazy" width="800"></a><figcaption>第 12 項：關閉也要審核。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/19-task-closed.jpg" target="_blank" rel="noopener"><img src="img/adv/19-task-closed.jpg" alt="任務狀態已關閉，只剩備註和附件" loading="lazy" width="800"></a><figcaption>第 13 項：已關閉的任務不能再報進度、延時或關閉。</figcaption></figure>
+  <div class="note"><p>第 10、11 項是這一步的重點：<strong>按下送出不等於生效</strong>。延時、關閉都要等工作流的審核人同意，ECP 才會真的改資料。工作檯畫面上的提示也是這樣寫的。</p></div>
+</section>
+
+<section data-step data-min="15" data-optional data-title="看懂程式">
+  <h1>看懂程式</h1>
+  <div class="meta"></div>
+  <ul>
+    <li><span class="cp"><code>待辦的按鈕是怎麼決定的？如果有人從 GraphQL 送一個這一關沒有的按鈕會怎樣？</code></span></li>
+    <li><span class="cp"><code>為什麼回報進度不能直接存任務的 FProgress 欄位？</code></span></li>
+    <li><span class="cp"><code>延時申請的負責人為什麼填「員工」，建任務的負責人填「職務」？</code></span></li>
+    <li><span class="cp"><code>建任務時，BFF 幫 ECP 補了哪些畫面上的必填欄位？為什麼要補？</code></span></li>
+    <li><span class="cp"><code>只有「新增」的任務能送審，這個規則寫在哪裡？前端和 BFF 都有檢查嗎？為什麼兩邊都要？</code></span></li>
+    <li><span class="cp"><code>BFF 說「權限由 ECP 決定」，那它自己還檢查了哪些東西？</code></span></li>
+  </ul>
+</section>
+
+<section data-step data-min="0" data-title="常見問題">
+  <h1>常見問題</h1>
+  <div class="meta"></div>
+  <table>
+    <tr><th>看到</th><th>原因</th></tr>
+    <tr><td>送出審核後，administrator 的待辦沒有這一筆</td><td>先按「重新整理」。還是沒有：到 ECP 網頁打開這個任務的「工作流」頁籤，看流程停在哪一關、交給誰</td></tr>
+    <tr><td>分派後，任務還是「審核中」</td><td>正常：還要負責人自己在待辦按「同意」（執行審核）</td></tr>
+    <tr><td>待辦有這一筆，但沒有按鈕，寫「這一關請到 ECP 處理」</td><td>這一關不在 BFF 的流程表上。到 ECP 網頁處理，或把關卡名稱告訴 AI 請它檢查流程表</td></tr>
+    <tr><td>「這個待辦已經不在你的清單裡」</td><td>別人（或另一個視窗）已經處理過了，畫面會自動重新整理</td></tr>
+    <tr><td>延時送出後卡在「延時申請中」，administrator 也沒有待辦</td><td>只有「執行中」的任務能申請延時；其他狀態送出後 ECP 流程會卡住。BFF 應該在送出前擋下，請 AI 檢查</td></tr>
+    <tr><td>延時同意後，計畫期間沒變</td><td>正常：ECP 改的是「預計完成」，計畫期間保留原本的</td></tr>
+    <tr><td>「流程的下一關找不到審核人」（<code>no_approver</code>）</td><td>ECP 的流程找不到要交給誰（例如審核人就是自己）。檢查你的員工和職務的「上層主管」是不是「系統管理員」（建帳號時預設就是）</td></tr>
+    <tr><td>「ECP 說你沒有這個權限」（<code>ecp_denied</code>）</td><td>你的身分職務在 ECP 沒有這個權限。權限要在 ECP 調整，不是改工作檯</td></tr>
+    <tr><td>送審後想刪掉練習的任務</td><td>ECP 不能刪已送審的任務。在執行審核那一關按「不同意」，任務就作廢了</td></tr>
+  </table>
+</section>
