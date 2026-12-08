@@ -30,9 +30,11 @@
   </ol>
   <table>
     <tr><th></th><th>初階（會議室看板）</th><th>進階（個人工作檯）</th></tr>
-    <tr><td>BFF 用誰的身分讀寫 ECP</td><td>administrator（服務帳號，密碼在 <code>bff/.env</code>）</td><td>登入者自己</td></tr>
-    <tr><td>誰決定你看得到哪些資料</td><td>BFF（白名單、只查固定單元）</td><td>ECP（依你的身分、職務）；BFF 仍然只開放固定的單元和欄位</td></tr>
-    <tr><td><code>bff/.env</code> 有沒有密碼</td><td>有（服務帳號）</td><td>沒有</td></tr>
+    <tr><td>BFF 用誰的身分讀寫 ECP</td><td>登入者自己（階段三起）</td><td>一樣，登入者自己</td></tr>
+    <tr><td>讀寫哪些資料</td><td>自己在 QS 建的兩個單元</td><td>ECP 內建的專案、任務、審核流程、打卡</td></tr>
+    <tr><td>誰決定你看得到哪些資料</td><td>ECP：你在「預設角色」勾的權限；BFF 只開放兩個單元</td><td>ECP：專案授權、你的職務；BFF 仍然只開放固定的單元和欄位</td></tr>
+    <tr><td>BFF 要知道你的哪些身分</td><td>職務的編號和名稱（顯示預約人）</td><td>職務、部門、名字（建任務、報工時要填）</td></tr>
+    <tr><td><code>bff/.env</code> 有沒有密碼</td><td>沒有</td><td>沒有</td></tr>
     <tr><td>BFF 重開</td><td>要重新登入看板</td><td>一樣要重新登入（登入狀態在記憶體）</td></tr>
   </table>
   <div class="note"><p>學員帳號沒有權限查 ECP 的「帳號」「使用者」清單，所以 BFF 不能用查詢的方式找自己是誰，要直接問 ECP「目前登入者資訊」。這是試跑時真的踩到的坑。</p></div>
