@@ -4,7 +4,7 @@
   <h1>概覽</h1>
   <div class="meta"></div>
   <p>進階課程要做一個 <strong>Web 版個人工作檯</strong>：你用<strong>自己的 ECP 帳號</strong>登入，處理自己的任務、待辦審核、進度、備註、附件和工時。每一筆資料都寫回 ECP，在 ECP 網頁裡也看得到同一筆。</p>
-  <p>和初階最大的不同：初階的 BFF 用 <code>administrator</code>（服務帳號）讀寫資料；進階的 BFF <strong>用你自己的登入去呼叫 ECP</strong>，所以你看得到什麼、能做什麼，全部由 ECP 依你的身分、職務決定。BFF 不另外做一套權限。</p>
+  <p>和初階階段三一樣，BFF <strong>用你自己的登入去呼叫 ECP</strong>，所以你看得到什麼、能做什麼，全部由 ECP 依你的身分、職務決定，BFF 不另外做一套權限。不同的是：初階的會議室和預約是你自己建的單元，權限是你在「預設角色」勾的；進階用 ECP 內建的專案、任務和審核流程，看得到哪些專案、能不能審核，要看專案授權和你的職務。</p>
   <figure class="diagram">
     <svg viewBox="0 0 680 120" role="img" aria-label="瀏覽器只跟 BFF 說話；BFF 用登入者自己的 ECP 身分呼叫 ECP">
       <g class="node"><rect x="10" y="30" width="170" height="60" rx="6"/><text class="t" x="95" y="58">瀏覽器</text><text class="s" x="95" y="78">web/（個人工作檯）</text></g>
@@ -77,5 +77,5 @@
     </li>
     <li>在 <code>bff</code> 資料夾執行 <span class="cp"><code>npm install</code></span>。</li>
   </ol>
-  <div class="note"><p>為什麼 <code>.env</code> 裡沒有密碼？初階的 BFF 用 administrator 讀寫，所以要保管它的密碼；進階的 BFF 用登入者自己的登入，BFF 自己不需要任何帳號。</p></div>
+  <div class="note"><p>為什麼 <code>.env</code> 裡沒有密碼？和初階階段三一樣，BFF 用登入者自己的登入呼叫 ECP，自己不需要任何帳號。</p></div>
 </section>
