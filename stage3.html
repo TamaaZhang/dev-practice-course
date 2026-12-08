@@ -188,7 +188,7 @@ a.btn:hover { text-decoration: none; }
   <p><strong>登入也換成 ECP</strong>：你會在 ECP 建一個<strong>自己的帳號</strong>，看板改用這個帳號登入。BFF 把帳號密碼交給 ECP 檢查，自己不存任何密碼。預約人存的是你的 ECP 帳號，名字也從 ECP 查，BFF 把兩邊合起來。</p>
   <table>
     <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
-    <tr><td>建自己的 ECP 帳號</td><td>在 ECP 新增員工和登入帳號，設好密碼</td><td>你</td></tr>
+    <tr><td>建自己的 ECP 帳號</td><td>在 ECP 新增員工、建立帳號、設好密碼</td><td>你</td></tr>
     <tr><td>加上 ECP 設定</td><td>在 <code>bff/.env</code> 加四行</td><td>你</td></tr>
     <tr><td>請 AI 改接 ECP</td><td>新增 ECP 轉接層（資料和登入）、讓設定可以切換資料來源</td><td class="nw">AI 寫程式，你驗收</td></tr>
     <tr><td>驗收</td><td>用自己的 ECP 帳號登入，同時看看板和 ECP 畫面，確認讀寫都正確</td><td>你</td></tr>
@@ -238,9 +238,10 @@ a.btn:hover { text-decoration: none; }
   <p>看板要改用 ECP 帳號登入，所以先在你的 ECP 建一個<strong>自己的帳號</strong>。ECP 的帳號一定要有「身份」（例如員工），沒有身份 ECP 會拒絕登入，所以要從「員工」開始建。</p>
   <ol class="steps">
     <li>用 <code>administrator</code> 登入 ECP（<a href="http://127.0.0.1:22821/aipower/" target="_blank" rel="noopener">http://127.0.0.1:22821/aipower/</a>）。</li>
-    <li>左側選單 <span class="path">系統管理 → 基礎設定 → 組織架構 → 員工</span>，按「新增」。</li>
-    <li>「名稱」填你的名字（看板右上角和預約人會顯示它），其他必填欄位照畫面填，按「保存」。</li>
-    <li>在員工表單上方工具列按「帳號」→「新建帳號」。「登入名稱」用英文小寫和數字，例如 <code>wang01</code>（只能有英數字和 <code>.</code> <code>_</code> <code>-</code>，看板才收）。照畫面設定密碼，按「確定」，回到員工表單再按「保存」。</li>
+    <li>左側選單 <span class="path">系統管理 → 基礎設定 → 組織架構 → 部門</span>，打開「集團」，點左邊的「員工」，按「新增」。（直接開「員工」那一頁沒有「新增」按鈕。）</li>
+    <li>「備註姓名」填你的名字（看板右上角和預約人會顯示它），其他紅字欄位（語言、性別、行動電話、電子信箱）照畫面填，按「保存」；問「是否繼續新增」選「取消」。</li>
+    <li>在員工表單上方工具列按「帳號」→「建立帳號」。名稱、信箱、電話會自動帶入，只要填「登入名」：用英文小寫和數字，例如 <code>wang01</code>（只能有英數字和 <code>.</code> <code>_</code> <code>-</code>，看板才收），按「保存」。ECP 會自動把「員工」身份掛到這個帳號。</li>
+    <li>左側選單 <span class="path">系統管理 → 基礎設定 → 帳號管理 → 帳號</span>，打開你的帳號，按「設定密碼」，新密碼輸入兩次，按「確定」。</li>
     <li>登出 administrator，用新的登入名稱和密碼登入 ECP 一次。如果 ECP 要你改密碼，就照畫面改好。能看到 ECP 首頁，帳號就建好了。</li>
   </ol>
   <div class="warn"><p>這個密碼和其他密碼一樣是<strong>秘密</strong>：只在 ECP 和看板的登入畫面輸入，不要寫進任何檔案，也不要貼給 AI。登入名稱不是秘密，可以告訴 AI。</p></div>
@@ -375,7 +376,7 @@ ECP_LOGIN_PASSWORD='你的密碼'</code></div>
     <tr><th>看到</th><th>原因</th></tr>
     <tr><td><code>npm start</code> 拒絕啟動，說缺 ECP 設定</td><td><code>bff/.env</code> 少了某一行，或密碼後面是空的。照錯誤訊息補上</td></tr>
     <tr><td>終端機還是印出「會議室和預約：Google Sheet」</td><td><code>DATA_SOURCE</code> 不是 <code>ecp</code>，或改完沒有重新 <code>npm start</code></td></tr>
-    <tr><td>用自己的 ECP 帳號登不進看板（帳號或密碼錯誤）</td><td>先用同一組帳密登入 ECP 網頁看看：ECP 也登不進去，就是密碼錯，或帳號沒有身份（要從「員工」建立帳號）。ECP 登得進去、看板登不進去：登入名稱有英數字和 <code>.</code> <code>_</code> <code>-</code> 以外的字，或 BFF 還在 Sheet 模式</td></tr>
+    <tr><td>用自己的 ECP 帳號登不進看板（帳號或密碼錯誤）</td><td>先用同一組帳密登入 ECP 網頁看看：ECP 也登不進去，就是密碼錯，或帳號沒有身份（要從員工表單的「帳號 → 建立帳號」建）。ECP 登得進去、看板登不進去：登入名稱有英數字和 <code>.</code> <code>_</code> <code>-</code> 以外的字，或 BFF 還在 Sheet 模式</td></tr>
     <tr><td>還在用 Sheet 的看板帳號登入</td><td>改接 ECP 後要用自己的 ECP 帳號。Sheet 的看板帳號只在 <code>DATA_SOURCE=sheet</code> 時能用</td></tr>
     <tr><td>看板說登入失敗太多次、暫時鎖住（<code>AUTH-429</code>）</td><td>同一個帳號連錯 5 次，BFF 鎖 15 分鐘，這是在保護你的 ECP 帳號不被 ECP 鎖住。等 15 分鐘再試，不要一直重試</td></tr>
     <tr><td>新增的預約，ECP 清單看不到「預約人帳號」</td><td>「預約人帳號」沒放進「列表類型」；或 ECP 沒有 <code>FBookerAccount</code> 欄位（看板的預約人會是「—」）</td></tr>
