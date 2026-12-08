@@ -210,7 +210,7 @@ a.btn:hover { text-decoration: none; }
     <li>把兩個壓縮檔都解壓縮到這個資料夾（Windows：在壓縮檔上按右鍵 →「解壓縮全部」；Mac：連按兩下）：
       <table>
         <tr><th>壓縮檔</th><th>解開後</th><th>用途</th></tr>
-        <tr><td>學員起始包</td><td>裡面有 <code>AGENTS.md</code>、<code>bff</code>、<code>web</code>、<code>提示詞</code> 等</td><td>你的專案，AI 在這裡寫程式</td></tr>
+        <tr><td>學員起始包</td><td>裡面有兩個資料夾：<code>初階</code>（這門課用）、<code>進階</code>（進階課才用，先不用打開）</td><td>你的專案，AI 在這裡寫程式</td></tr>
         <tr><td>本地 ECP 教材包</td><td>裡面有 <code>啟動ECP.cmd</code>、<code>初始密碼.txt</code>、<code>ecp-teaching-images.tar</code> 等</td><td>在自己電腦上跑一套 ECP</td></tr>
       </table>
     </li>
@@ -235,10 +235,10 @@ a.btn:hover { text-decoration: none; }
   <h1>用 Claude Code 打開起始包</h1>
   <div class="meta"></div>
   <ol class="steps">
-    <li>打開 Claude 桌面 App，切到 <strong>Code</strong> 分頁，選擇剛剛解開的<strong>學員起始包</strong>資料夾。</li>
+    <li>打開 Claude 桌面 App，切到 <strong>Code</strong> 分頁，選擇剛剛解開的<strong>學員起始包裡的 <code>初階</code></strong> 資料夾（例如 <code>C:\bff-course\學員起始包\初階</code>）。不要選外面那層 <code>學員起始包</code>：AI 會看不到課程的規範和步驟指令。</li>
     <li>在對話框輸入<span class="cp"><code>請查看目前專案中的內容，告訴我應該如何開始</code></span>。AI 能說出這是會議室預約看板的課程專案，並告訴你從階段一開始，就設定好了。</li>
   </ol>
-  <div class="note"><p>用 Codex 的人：在 Codex 打開同一個學員起始包資料夾。之後每個步驟改成貼上 <code>提示詞/</code> 裡對應的檔案。</p></div>
+  <div class="note"><p>用 Codex 的人：在 Codex 打開同一個 <code>初階</code> 資料夾。之後每個步驟改成貼上 <code>提示詞/</code> 裡對應的檔案。</p></div>
 </section>
 
 <section data-step data-min="15" data-title="啟動本地 ECP">
@@ -273,7 +273,7 @@ a.btn:hover { text-decoration: none; }
   <table>
     <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
     <tr><td>1</td><td>終端機輸入 <code>node --version</code></td><td><code>v22.9.0</code> 或更大</td></tr>
-    <tr><td>2</td><td>Claude 桌面 App → Code 分頁，打開學員起始包</td><td>AI 能回答你的問題</td></tr>
+    <tr><td>2</td><td>Claude 桌面 App → Code 分頁，打開學員起始包的 <code>初階</code> 資料夾</td><td>AI 能回答你的問題</td></tr>
     <tr><td>3</td><td>啟動 ECP，打開 <code>http://127.0.0.1:22821/aipower/</code></td><td>能用 <code>administrator</code> 登入</td></tr>
   </table>
   <p>都正常就可以開始 <a href="stage1.html">階段一：建立 ECP 單元</a>。</p>

@@ -197,7 +197,7 @@ a.btn:hover { text-decoration: none; }
   </figure>
   <table>
     <tr><th>頁面</th><th>做什麼</th><th class="nw">建議時間</th></tr>
-    <tr><td>進階準備（這一頁）</td><td>把初階建的帳號加進測試專案；打開進階起始包</td><td class="nw">第一堂開始</td></tr>
+    <tr><td>進階準備（這一頁）</td><td>把初階建的帳號加進測試專案；打開起始包的 <code>進階</code> 資料夾</td><td class="nw">第一堂開始</td></tr>
     <tr><td>階段一：登入與查詢</td><td>用自己的 ECP 帳號登入工作檯；看專案、里程碑、我的任務、待辦</td><td class="nw">第一堂</td></tr>
     <tr><td>階段二：任務與審核</td><td>建任務、送審、在待辦裡分派和同意、回報進度、延時、關閉</td><td class="nw">第二堂</td></tr>
     <tr><td>階段三：備註、附件、工時</td><td>任務的備註和附件、每天報工時；最後跑一次完整流程，在 ECP 對照</td><td class="nw">第三堂</td></tr>
@@ -251,8 +251,8 @@ a.btn:hover { text-decoration: none; }
   <h1>打開進階起始包</h1>
   <div class="meta"></div>
   <ol class="steps">
-    <li>把進階起始包解壓縮到課程資料夾，例如 <code>C:\bff-course\workbench</code>（和初階的起始包分開放）。</li>
-    <li>用 Claude Code 打開這個資料夾。輸入 <span class="cp"><code>/</code></span>，清單裡看得到 <code>wb-login</code>、<code>wb-tasks</code>、<code>wb-files-time</code>、<code>wb-clock</code>、<code>wb-verify</code> 五個步驟指令（<code>wb-clock</code> 是延伸題，有時間再做）。</li>
+    <li>進階起始包已經在初階拿到的<strong>學員起始包</strong>裡：<code>進階</code> 資料夾（例如 <code>C:\bff-course\學員起始包\進階</code>），不用再下載。講師發了更新版的話，解壓縮後用新的 <code>進階</code> 資料夾。</li>
+    <li>用 Claude Code 打開這個 <code>進階</code> 資料夾（不是外面那層 <code>學員起始包</code>，也不是 <code>初階</code>）。輸入 <span class="cp"><code>/</code></span>，清單裡看得到 <code>wb-login</code>、<code>wb-tasks</code>、<code>wb-files-time</code>、<code>wb-clock</code>、<code>wb-verify</code> 五個步驟指令（<code>wb-clock</code> 是延伸題，有時間再做）。</li>
     <li>在 <code>bff</code> 資料夾把 <code>.env.example</code> 複製成 <code>.env</code>。進階只要一行設定，<strong>沒有任何密碼</strong>：
       <div class="cp block pre"><code>ECP_BASE_URL=http://127.0.0.1:22821/aipower</code></div>
     </li>
