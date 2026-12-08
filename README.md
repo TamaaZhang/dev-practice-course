@@ -1,4 +1,4 @@
-# 開發實作課：教學網站
+# 從 AI 工具到效率系統：教學網站（初階）
 
 GitHub Pages 靜態網站，放學員看的操作說明。網址：<https://tamaazhang.github.io/dev-practice-course/>
 
