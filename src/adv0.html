@@ -3,13 +3,13 @@
 <section data-step data-min="5" data-title="概覽">
   <h1>概覽</h1>
   <div class="meta"></div>
-  <p>進階課程要做一個 <strong>Web 版個人工作檯</strong>：你用<strong>自己的 ECP 帳號</strong>登入，處理自己的任務、待辦審核、進度、備註、附件和工時。每一筆資料都寫回 ECP，在 ECP 網頁裡也看得到同一筆。</p>
-  <p>和初階階段三一樣，BFF <strong>用你自己的登入去呼叫 ECP</strong>，所以你看得到什麼、能做什麼，全部由 ECP 依你的身分、職務決定，BFF 不另外做一套權限。不同的是：初階的會議室和預約是你自己建的單元，權限是你在「預設角色」勾的；進階用 ECP 內建的專案、任務和審核流程，看得到哪些專案、能不能審核，要看專案授權和你的職務。</p>
+  <p>進階課程要做一個 <strong>Web 版個人工作檯</strong>：你用<strong>自己的 QS 帳號</strong>登入，處理自己的任務、待辦審核、進度、備註、附件和工時。每一筆資料都寫回 QS，在 QS 網頁裡也看得到同一筆。</p>
+  <p>和初階階段三一樣，BFF <strong>用你自己的登入去呼叫 QS</strong>，所以你看得到什麼、能做什麼，全部由 QS 依你的身分、職務決定，BFF 不另外做一套權限。不同的是：初階的會議室和預約是你自己建的單元，權限是你在「預設角色」勾的；進階用 QS 內建的專案、任務和審核流程，看得到哪些專案、能不能審核，要看專案授權和你的職務。</p>
   <figure class="diagram">
-    <svg viewBox="0 0 680 120" role="img" aria-label="瀏覽器只跟 BFF 說話；BFF 用登入者自己的 ECP 身分呼叫 ECP">
+    <svg viewBox="0 0 680 120" role="img" aria-label="瀏覽器只跟 BFF 說話；BFF 用登入者自己的 QS 身分呼叫 QS">
       <g class="node"><rect x="10" y="30" width="170" height="60" rx="6"/><text class="t" x="95" y="58">瀏覽器</text><text class="s" x="95" y="78">web/（個人工作檯）</text></g>
       <g class="node"><rect x="255" y="30" width="170" height="60" rx="6"/><text class="t" x="340" y="58">BFF</text><text class="s" x="340" y="78">bff/（GraphQL）</text></g>
-      <g class="node"><rect x="500" y="30" width="170" height="60" rx="6"/><text class="t" x="585" y="58">ECP</text><text class="s" x="585" y="78">你的身分、職務、權限</text></g>
+      <g class="node"><rect x="500" y="30" width="170" height="60" rx="6"/><text class="t" x="585" y="58">QS</text><text class="s" x="585" y="78">你的身分、職務、權限</text></g>
       <text class="s" x="217" y="22">GraphQL</text><path d="M180 60 H255" stroke="#1a73e8" stroke-width="2" fill="none"/>
       <text class="s" x="462" y="22">用你的登入</text><path d="M425 60 H500" stroke="#1a73e8" stroke-width="2" fill="none"/>
     </svg>
@@ -17,14 +17,14 @@
   <table>
     <tr><th>頁面</th><th>做什麼</th><th class="nw">建議時間</th></tr>
     <tr><td>進階準備（這一頁）</td><td>把初階建的帳號加進測試專案；打開起始包的 <code>進階</code> 資料夾</td><td class="nw">第一堂開始</td></tr>
-    <tr><td>階段一：登入與查詢</td><td>用自己的 ECP 帳號登入工作檯；看專案、里程碑、我的任務、待辦</td><td class="nw">第一堂</td></tr>
+    <tr><td>階段一：登入與查詢</td><td>用自己的 QS 帳號登入工作檯；看專案、里程碑、我的任務、待辦</td><td class="nw">第一堂</td></tr>
     <tr><td>階段二：任務與審核</td><td>建任務、送審、在待辦裡分派和同意、回報進度、延時、關閉</td><td class="nw">第二堂</td></tr>
-    <tr><td>階段三：備註、附件、工時</td><td>任務的備註和附件、每天報工時；最後跑一次完整流程，在 ECP 對照</td><td class="nw">第三堂</td></tr>
+    <tr><td>階段三：備註、附件、工時</td><td>任務的備註和附件、每天報工時；最後跑一次完整流程，在 QS 對照</td><td class="nw">第三堂</td></tr>
   </table>
   <h2>開始前</h2>
   <ul>
-    <li>初階課程做完：本地 ECP 能啟動，你會用 Claude Code 的步驟指令和 <code>/bff-verify</code> 驗收。</li>
-    <li>知道本地 ECP 的 <code>administrator</code> 密碼（教材包的 <code>初始密碼.txt</code>，或你改過的新密碼）。</li>
+    <li>初階課程做完：本地 QS 能啟動，你會用 Claude Code 的步驟指令和 <code>/bff-verify</code> 驗收。</li>
+    <li>知道本地 QS 的 <code>administrator</code> 密碼（教材包的 <code>初始密碼.txt</code>，或你改過的新密碼）。</li>
   </ul>
 </section>
 
@@ -33,11 +33,11 @@
   <div class="meta"></div>
   <table>
     <tr><th>事情</th><th>誰負責</th><th>在這門課的哪裡</th></tr>
-    <tr><td>你是誰</td><td>ECP</td><td>登入後問 ECP「目前登入的是誰」，拿到你的職務和部門</td></tr>
-    <tr><td>你看得到哪些專案、任務</td><td>ECP</td><td>ECP 的查詢只回你有權限的資料。看不到某個專案，是 ECP 的權限設定，不是工作檯的 bug</td></tr>
-    <tr><td>誰來審核、按哪些按鈕</td><td>ECP 的工作流</td><td>送審、分派、同意、退回都是 ECP 工作流的關卡，工作檯只轉達</td></tr>
+    <tr><td>你是誰</td><td>QS</td><td>登入後問 QS「目前登入的是誰」，拿到你的職務和部門</td></tr>
+    <tr><td>你看得到哪些專案、任務</td><td>QS</td><td>QS 的查詢只回你有權限的資料。看不到某個專案，是 QS 的權限設定，不是工作檯的 bug</td></tr>
+    <tr><td>誰來審核、按哪些按鈕</td><td>QS 的工作流</td><td>送審、分派、同意、退回都是 QS 工作流的關卡，工作檯只轉達</td></tr>
     <tr><td>輸入對不對、流程順序對不對</td><td>BFF</td><td>日期、時數、長度；「只有新增的任務能送審」這類規則</td></tr>
-    <tr><td>密碼</td><td>沒有人存</td><td>你的密碼只在登入那一次轉給 ECP；BFF 只記住 ECP 給的登入憑證，瀏覽器只拿到一個隨機號碼牌</td></tr>
+    <tr><td>密碼</td><td>沒有人存</td><td>你的密碼只在登入那一次轉給 QS；BFF 只記住 QS 給的登入憑證，瀏覽器只拿到一個隨機號碼牌</td></tr>
   </table>
   <div class="note"><p>這就是「權限由平台掌控」：同一套工作檯，換一個人登入，看到的資料和能按的按鈕就不一樣，程式一行都不用改。</p></div>
 </section>
@@ -45,25 +45,25 @@
 <section data-step data-min="15" data-title="帳號與測試專案">
   <h1>帳號與測試專案</h1>
   <div class="meta"></div>
-  <p>工作檯要用一個<strong>有職務的 ECP 帳號</strong>登入，而且這個帳號要看得到<strong>測試專案</strong>。任務、工時都掛在「職務」上，只有員工身分、沒有職務的帳號登得進 ECP，但登不進工作檯。</p>
-  <p>初階和進階用<strong>同一個 ECP、同一個帳號</strong>：就是你在初階<a href="https://tamaazhang.github.io/dev-practice-course/stage3.html" target="_blank" rel="noopener">階段三「在 ECP 建自己的帳號」</a>建的那個（員工＋職務＋帳號）。教材包的 ECP 也已經準備好 <code>administrator</code>（審核用）、測試專案「測試專案-個人工作檯」、打卡與請假模組和打卡設定。這一頁只剩一件事：<strong>把你的職務加進測試專案的授權</strong>。</p>
+  <p>工作檯要用一個<strong>有職務的 QS 帳號</strong>登入，而且這個帳號要看得到<strong>測試專案</strong>。任務、工時都掛在「職務」上，只有員工身分、沒有職務的帳號登得進 QS，但登不進工作檯。</p>
+  <p>初階和進階用<strong>同一個 QS、同一個帳號</strong>：就是你在初階<a href="https://tamaazhang.github.io/dev-practice-course/stage3.html" target="_blank" rel="noopener">階段三「在 QS 建自己的帳號」</a>建的那個（員工＋職務＋帳號）。教材包的 QS 也已經準備好 <code>administrator</code>（審核用）、測試專案「測試專案-個人工作檯」、打卡與請假模組和打卡設定。這一頁只剩一件事：<strong>把你的職務加進測試專案的授權</strong>。</p>
   <ol class="steps">
-    <li>用 <code>administrator</code> 登入 ECP 網頁（<code>http://127.0.0.1:22821/aipower/</code>）。</li>
+    <li>用 <code>administrator</code> 登入 QS 網頁（<code>http://127.0.0.1:22821/aipower/</code>）。</li>
     <li>客戶關係管理 → 服務 → 專案 → 專案 → 勾「測試專案-個人工作檯」→ 打開 → 左邊<strong>「授權」</strong>→ 新增 ▾ → <strong>職務</strong> → 勾你的職務（例如「王小明 (學員)」）→ 確定 → 在那一列勾<strong>「查看」「修改」</strong>→ 保存。
       <figure class="shot"><a href="img/adv/44-account-project-auth.jpg" target="_blank" rel="noopener"><img src="img/adv/44-account-project-auth.jpg" alt="專案：測試專案-個人工作檯的授權頁，清單有一列：類型職務、名稱「測試學員三 (學員)」，查看和修改打勾" loading="lazy" width="800"></a><figcaption>專案視窗左邊的「授權」：誰看得到、改得到這個專案，由這裡決定。加好職務、勾查看和修改，按保存。</figcaption></figure>
     </li>
-    <li>登出 administrator，用你自己的帳號登入 ECP 網頁，打開「客戶關係管理 → 服務 → 專案 → 專案」，看得到這個專案就完成。</li>
+    <li>登出 administrator，用你自己的帳號登入 QS 網頁，打開「客戶關係管理 → 服務 → 專案 → 專案」，看得到這個專案就完成。</li>
   </ol>
   <div class="note"><p>選職務時清單裡找不到「你的名字 (學員)」？表示初階建帳號時沒有建職務（舊版步驟只建員工）。照初階階段三的新步驟<strong>重建一個帳號</strong>（員工、職務、帳號都新建，登入名換一個），再回來做第 2 步。</p></div>
   <h2>做完應該是這樣</h2>
   <table>
     <tr><th>#</th><th>項目</th><th>怎麼確認</th></tr>
-    <tr><td>1</td><td>你的 ECP 帳號身分是<strong>職務</strong>（例如「王小明 (學員)」），屬於「集團」部門</td><td>用這個帳號登入 ECP 網頁，右上角是你的名字</td></tr>
+    <tr><td>1</td><td>你的 QS 帳號身分是<strong>職務</strong>（例如「王小明 (學員)」），屬於「集團」部門</td><td>用這個帳號登入 QS 網頁，右上角是你的名字</td></tr>
     <tr><td>2</td><td>看得到測試專案「測試專案-個人工作檯」（執行中），可以在裡面建任務</td><td>上面第 3 步</td></tr>
     <tr><td>3</td><td>知道 <code>administrator</code> 的密碼</td><td>任務的「分派」、延時和關閉的「審核」要用 administrator 處理</td></tr>
   </table>
-  <div class="warn"><p>你的 ECP 密碼和 administrator 密碼都是<strong>秘密</strong>：只在 ECP 網頁和工作檯的登入畫面自己輸入，不要寫進任何檔案，也不要貼給 AI。登入名稱（例如 <code>student01</code>）不是秘密，可以告訴 AI。</p></div>
-  <div class="note"><p>ECP 密碼連錯 10 次會把帳號鎖 30 分鐘。被鎖了就執行 ECP 資料夾的 <code>解鎖ECP帳號.cmd</code>（Mac：<code>bash ecp.sh unlock</code>）。</p></div>
+  <div class="warn"><p>你的 QS 密碼和 administrator 密碼都是<strong>秘密</strong>：只在 QS 網頁和工作檯的登入畫面自己輸入，不要寫進任何檔案，也不要貼給 AI。登入名稱（例如 <code>student01</code>）不是秘密，可以告訴 AI。</p></div>
+  <div class="note"><p>QS 密碼連錯 10 次會把帳號鎖 30 分鐘。被鎖了就執行 QS 資料夾的 <code>解鎖QS帳號.cmd</code>（Mac：<code>bash qs.sh unlock</code>）。</p></div>
 </section>
 
 <section data-step data-min="10" data-title="打開進階起始包">
@@ -73,9 +73,9 @@
     <li>進階起始包已經在初階拿到的<strong>學員起始包</strong>裡：<code>進階</code> 資料夾（例如 <code>C:\bff-course\學員起始包\進階</code>），不用再下載。講師發了更新版的話，解壓縮後用新的 <code>進階</code> 資料夾。</li>
     <li>用 Claude Code 打開這個 <code>進階</code> 資料夾（不是外面那層 <code>學員起始包</code>，也不是 <code>初階</code>）。輸入 <span class="cp"><code>/</code></span>，清單裡看得到 <code>wb-login</code>、<code>wb-tasks</code>、<code>wb-files-time</code>、<code>wb-clock</code>、<code>wb-verify</code> 五個步驟指令（<code>wb-clock</code> 是延伸題，有時間再做）。</li>
     <li>在 <code>bff</code> 資料夾把 <code>.env.example</code> 複製成 <code>.env</code>。進階只要一行設定，<strong>沒有任何密碼</strong>：
-      <div class="cp block pre"><code>ECP_BASE_URL=http://127.0.0.1:22821/aipower</code></div>
+      <div class="cp block pre"><code>QS_BASE_URL=http://127.0.0.1:22821/aipower</code></div>
     </li>
     <li>在 <code>bff</code> 資料夾執行 <span class="cp"><code>npm install</code></span>。</li>
   </ol>
-  <div class="note"><p>為什麼 <code>.env</code> 裡沒有密碼？和初階階段三一樣，BFF 用登入者自己的登入呼叫 ECP，自己不需要任何帳號。</p></div>
+  <div class="note"><p>為什麼 <code>.env</code> 裡沒有密碼？和初階階段三一樣，BFF 用登入者自己的登入呼叫 QS，自己不需要任何帳號。</p></div>
 </section>

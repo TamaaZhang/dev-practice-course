@@ -184,12 +184,12 @@ a.btn:hover { text-decoration: none; }
 <section data-step data-min="5" data-title="概覽">
   <h1>概覽</h1>
   <div class="meta"></div>
-  <p>最後一個階段補上每天會用到的三件事：在任務上<strong>寫備註</strong>、<strong>放附件</strong>，以及<strong>報工時</strong>。做完之後，從頭跑一次完整流程，在 ECP 網頁對照每一筆資料。</p>
+  <p>最後一個階段補上每天會用到的三件事：在任務上<strong>寫備註</strong>、<strong>放附件</strong>，以及<strong>報工時</strong>。做完之後，從頭跑一次完整流程，在 QS 網頁對照每一筆資料。</p>
   <table>
     <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
-    <tr><td>這些資料在 ECP 放哪裡</td><td>備註、附件掛在任務上；工時是「一人一天一張日誌」</td><td>你</td></tr>
+    <tr><td>這些資料在 QS 放哪裡</td><td>備註、附件掛在任務上；工時是「一人一天一張日誌」</td><td>你</td></tr>
     <tr><td>請 AI 做備註、附件、工時</td><td><code>/wb-files-time</code></td><td class="nw">AI 寫程式，你驗收</td></tr>
-    <tr><td>驗收</td><td>備註、附件、工時，在 ECP 對照</td><td>你</td></tr>
+    <tr><td>驗收</td><td>備註、附件、工時，在 QS 對照</td><td>你</td></tr>
     <tr><td>完整流程</td><td>從登入到關閉，一次走完</td><td>你</td></tr>
     <tr><td>看懂程式 <span class="optional">選做</span></td><td>請 AI 帶你看上傳下載和工時合計</td><td>你</td></tr>
   </table>
@@ -199,16 +199,16 @@ a.btn:hover { text-decoration: none; }
   </ul>
 </section>
 
-<section data-step data-min="10" data-title="這些資料在 ECP 放哪裡">
-  <h1>這些資料在 ECP 放哪裡</h1>
+<section data-step data-min="10" data-title="這些資料在 QS 放哪裡">
+  <h1>這些資料在 QS 放哪裡</h1>
   <div class="meta"></div>
   <table>
-    <tr><th>資料</th><th>ECP 怎麼放</th><th>BFF 要多做的事</th></tr>
-    <tr><td>備註</td><td>通用的「備註」單元，用「單元＋資料編號」掛在任務上</td><td>查的時候要告訴 ECP 是哪個頁面在查（頁面代碼），否則查不到</td></tr>
-    <tr><td>附件</td><td>通用的「附件」單元，一樣掛在任務上；檔案本身存在 ECP</td><td>上傳要用檔案上傳的格式；下載前先確認這個附件真的掛在這個任務下</td></tr>
-    <tr><td>工時</td><td>每人每天一張「工時日誌」，每一筆工作是日誌下的一筆「明細」</td><td>那一天還沒有日誌就先建一張；ECP 不會自己更新「當日實際工時」，BFF 加總後寫回去</td></tr>
+    <tr><th>資料</th><th>QS 怎麼放</th><th>BFF 要多做的事</th></tr>
+    <tr><td>備註</td><td>通用的「備註」單元，用「單元＋資料編號」掛在任務上</td><td>查的時候要告訴 QS 是哪個頁面在查（頁面代碼），否則查不到</td></tr>
+    <tr><td>附件</td><td>通用的「附件」單元，一樣掛在任務上；檔案本身存在 QS</td><td>上傳要用檔案上傳的格式；下載前先確認這個附件真的掛在這個任務下</td></tr>
+    <tr><td>工時</td><td>每人每天一張「工時日誌」，每一筆工作是日誌下的一筆「明細」</td><td>那一天還沒有日誌就先建一張；QS 不會自己更新「當日實際工時」，BFF 加總後寫回去</td></tr>
   </table>
-  <div class="note"><p>工作檯的「我報的工時」是 BFF 把你在這個任務的工時明細加起來。用 API 新增工時明細時，ECP 任務上的「實際時數」不會跟著更新，所以工作檯不用那個欄位。這類「ECP 畫面會做、API 不會做」的事，課程裡會一直遇到。</p></div>
+  <div class="note"><p>工作檯的「我報的工時」是 BFF 把你在這個任務的工時明細加起來。用 API 新增工時明細時，QS 任務上的「實際時數」不會跟著更新，所以工作檯不用那個欄位。這類「QS 畫面會做、API 不會做」的事，課程裡會一直遇到。</p></div>
   <h2>附件的安全</h2>
   <ul>
     <li>只收 10MB 以內、副檔名在白名單（pdf、圖片、txt、csv、Office 文件、zip）的檔案，前端和 BFF 都檢查。</li>
@@ -241,7 +241,7 @@ a.btn:hover { text-decoration: none; }
     <tr><td>3</td><td>選 <code>會議紀錄.txt</code>，按「上傳」</td><td>「已上傳。」附件清單出現檔名、大小、上傳人</td></tr>
     <tr><td>4</td><td>按「下載」，打開下載的檔案</td><td>檔名和內容都和原本一樣（中文檔名也一樣）</td></tr>
     <tr><td>5</td><td>選一個 <code>.exe</code> 或改副檔名的檔案上傳</td><td>「檔案不能用」，沒有上傳</td></tr>
-    <tr><td>6</td><td>點「工時」，選任務、類別、時數 3、寫做了什麼，按「報 今天 的工時」</td><td>「工時已寫入 ECP。」這一天合計 3 小時，清單多一筆</td></tr>
+    <tr><td>6</td><td>點「工時」，選任務、類別、時數 3、寫做了什麼，按「報 今天 的工時」</td><td>「工時已寫入 QS。」這一天合計 3 小時，清單多一筆</td></tr>
     <tr><td>7</td><td>再報一筆 22 小時</td><td>「這一天加起來會超過 24 小時」，沒有寫入</td></tr>
     <tr><td>8</td><td>日期換成昨天，報 1 小時；再刪掉它</td><td>昨天合計 1 → 0；今天的不受影響</td></tr>
     <tr><td>9</td><td>回到任務詳情</td><td>「我報的工時」是 3 小時</td></tr>
@@ -252,10 +252,10 @@ a.btn:hover { text-decoration: none; }
   <figure class="shot"><a href="img/adv/13-time-done.jpg" target="_blank" rel="noopener"><img src="img/adv/13-time-done.jpg" alt="工時頁：這一天的清單多了剛報的產品研發 3 小時，合計跟著更新" loading="lazy" width="800"></a><figcaption>第 6 項：報完後的清單和合計。截圖這天之前還報過另一個任務 3 小時，所以合計是 6；你只報一筆就是 3。</figcaption></figure>
 </section>
 
-<section data-step data-min="40" data-title="完整流程與 ECP 對照">
-  <h1>完整流程與 ECP 對照</h1>
+<section data-step data-min="40" data-title="完整流程與 QS 對照">
+  <h1>完整流程與 QS 對照</h1>
   <div class="meta"></div>
-  <p>用一個新的任務，從頭走一次。一般視窗是你，無痕視窗是 administrator，旁邊再開 ECP 網頁（用你的帳號）對照。</p>
+  <p>用一個新的任務，從頭走一次。一般視窗是你，無痕視窗是 administrator，旁邊再開 QS 網頁（用你的帳號）對照。</p>
   <ol class="steps">
     <li>登入 → 專案 → 建任務 → 送出審核。</li>
     <li>administrator：待辦 → 分派。你：待辦 → 同意（接下任務）。</li>
@@ -265,33 +265,33 @@ a.btn:hover { text-decoration: none; }
     <li>打開工作檯最下面「教學用：最近的 GraphQL 請求與回應」，找到剛才的 <code>RequestProlong</code>、<code>ActOnTodo</code>，看前端送了什麼、BFF 回了什麼。</li>
   </ol>
   <figure class="shot"><a href="img/adv/20-my-tasks-closed.jpg" target="_blank" rel="noopener"><img src="img/adv/20-my-tasks-closed.jpg" alt="我的任務：剛關閉的任務排在已關閉的那一組" loading="lazy" width="800"></a><figcaption>走完之後，任務在「我的任務」排到已關閉的那一組。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/21-graphql-log.jpg" target="_blank" rel="noopener"><img src="img/adv/21-graphql-log.jpg" alt="教學用 GraphQL 紀錄面板：每一筆請求的 operationName、query、變數和回應" loading="lazy" width="800"></a><figcaption>GraphQL 紀錄：前端只跟 BFF 說話，看不到任何 ECP 的單元或 F 開頭欄位。</figcaption></figure>
-  <h2>在 ECP 網頁對照</h2>
-  <p>ECP 網頁的首頁「即時提醒」會告訴你流程完成了。到 <span class="path">辦公自動化 → 工作管理 → 任務 → 任務</span>，雙擊剛才的任務，左邊依序點「附件」「備註」「工時日誌明細」：</p>
+  <figure class="shot"><a href="img/adv/21-graphql-log.jpg" target="_blank" rel="noopener"><img src="img/adv/21-graphql-log.jpg" alt="教學用 GraphQL 紀錄面板：每一筆請求的 operationName、query、變數和回應" loading="lazy" width="800"></a><figcaption>GraphQL 紀錄：前端只跟 BFF 說話，看不到任何 QS 的單元或 F 開頭欄位。</figcaption></figure>
+  <h2>在 QS 網頁對照</h2>
+  <p>QS 網頁的首頁「即時提醒」會告訴你流程完成了。到 <span class="path">辦公自動化 → 工作管理 → 任務 → 任務</span>，雙擊剛才的任務，左邊依序點「附件」「備註」「工時日誌明細」：</p>
   <table>
-    <tr><th>工作檯</th><th>ECP 網頁</th></tr>
+    <tr><th>工作檯</th><th>QS 網頁</th></tr>
     <tr><td>任務狀態「已關閉」、預計完成日</td><td>任務列表的「狀態」「預計結束時間」</td></tr>
     <tr><td>備註</td><td>任務的「備註」</td></tr>
     <tr><td>附件</td><td>任務的「附件」，上傳人是你</td></tr>
     <tr><td>工時</td><td>任務的「工時日誌明細」</td></tr>
     <tr><td>延時申請</td><td>任務的「延時申請-任務」</td></tr>
   </table>
-  <figure class="shot"><a href="img/adv/22-ecp-home.jpg" target="_blank" rel="noopener"><img src="img/adv/22-ecp-home.jpg" alt="ECP 首頁右下角的即時提醒：送出的流程已經完成" loading="lazy" width="800"></a><figcaption>ECP 首頁的即時提醒：工作檯送出的任務、延時流程都完成了。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/24-ecp-task-grid.jpg" target="_blank" rel="noopener"><img src="img/adv/24-ecp-task-grid.jpg" alt="ECP 任務列表：同一個任務，狀態已關閉，預計結束時間是延時後的日期" loading="lazy" width="800"></a><figcaption>ECP 任務列表裡的同一筆：已關閉，預計結束時間是延時後的日期。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/26-ecp-task-attachment.jpg" target="_blank" rel="noopener"><img src="img/adv/26-ecp-task-attachment.jpg" alt="ECP 任務的附件頁：工作檯上傳的會議紀錄.txt" loading="lazy" width="800"></a><figcaption>ECP 任務的「附件」：工作檯上傳的檔案。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/27-ecp-task-note.jpg" target="_blank" rel="noopener"><img src="img/adv/27-ecp-task-note.jpg" alt="ECP 任務的備註頁：工作檯寫的備註" loading="lazy" width="800"></a><figcaption>ECP 任務的「備註」。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/28-ecp-task-time.jpg" target="_blank" rel="noopener"><img src="img/adv/28-ecp-task-time.jpg" alt="ECP 任務的工時日誌明細：工作檯報的 3 小時" loading="lazy" width="800"></a><figcaption>ECP 任務的「工時日誌明細」：工作檯報的工時。</figcaption></figure>
-  <div class="note"><p>ECP 任務表單上的「實際時數」不會因為工作檯報工時而變；這是 API 和 ECP 畫面的差別，工作檯用自己加總的「我報的工時」。</p></div>
+  <figure class="shot"><a href="img/adv/22-qs-home.jpg" target="_blank" rel="noopener"><img src="img/adv/22-qs-home.jpg" alt="QS 首頁右下角的即時提醒：送出的流程已經完成" loading="lazy" width="800"></a><figcaption>QS 首頁的即時提醒：工作檯送出的任務、延時流程都完成了。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/24-qs-task-grid.jpg" target="_blank" rel="noopener"><img src="img/adv/24-qs-task-grid.jpg" alt="QS 任務列表：同一個任務，狀態已關閉，預計結束時間是延時後的日期" loading="lazy" width="800"></a><figcaption>QS 任務列表裡的同一筆：已關閉，預計結束時間是延時後的日期。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/26-qs-task-attachment.jpg" target="_blank" rel="noopener"><img src="img/adv/26-qs-task-attachment.jpg" alt="QS 任務的附件頁：工作檯上傳的會議紀錄.txt" loading="lazy" width="800"></a><figcaption>QS 任務的「附件」：工作檯上傳的檔案。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/27-qs-task-note.jpg" target="_blank" rel="noopener"><img src="img/adv/27-qs-task-note.jpg" alt="QS 任務的備註頁：工作檯寫的備註" loading="lazy" width="800"></a><figcaption>QS 任務的「備註」。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/28-qs-task-time.jpg" target="_blank" rel="noopener"><img src="img/adv/28-qs-task-time.jpg" alt="QS 任務的工時日誌明細：工作檯報的 3 小時" loading="lazy" width="800"></a><figcaption>QS 任務的「工時日誌明細」：工作檯報的工時。</figcaption></figure>
+  <div class="note"><p>QS 任務表單上的「實際時數」不會因為工作檯報工時而變；這是 API 和 QS 畫面的差別，工作檯用自己加總的「我報的工時」。</p></div>
 </section>
 
 <section data-step data-min="15" data-optional data-title="看懂程式">
   <h1>看懂程式</h1>
   <div class="meta"></div>
   <ul>
-    <li><span class="cp"><code>上傳附件時，檔案從瀏覽器到 ECP 經過哪些檢查？</code></span></li>
+    <li><span class="cp"><code>上傳附件時，檔案從瀏覽器到 QS 經過哪些檢查？</code></span></li>
     <li><span class="cp"><code>下載附件前，BFF 為什麼要先查這個任務的附件清單？少了這一步會有什麼風險？</code></span></li>
     <li><span class="cp"><code>報工時時，如果那一天還沒有工時日誌會怎樣？「一天不超過 24 小時」在哪裡檢查？</code></span></li>
-    <li><span class="cp"><code>為什麼「當日實際工時」要 BFF 自己加總寫回 ECP？</code></span></li>
+    <li><span class="cp"><code>為什麼「當日實際工時」要 BFF 自己加總寫回 QS？</code></span></li>
     <li><span class="cp"><code>上傳、下載不走 GraphQL，那它們怎麼防 CSRF？</code></span></li>
   </ul>
 </section>
@@ -299,15 +299,15 @@ a.btn:hover { text-decoration: none; }
 <section data-step data-min="10" data-title="做完了">
   <h1>做完了</h1>
   <div class="meta"></div>
-  <p>你做出了一個用自己 ECP 帳號登入的個人工作檯：任務、審核、進度、延時、關閉、備註、附件、工時都寫回 ECP，在 ECP 網頁看得到同一筆。</p>
+  <p>你做出了一個用自己 QS 帳號登入的個人工作檯：任務、審核、進度、延時、關閉、備註、附件、工時都寫回 QS，在 QS 網頁看得到同一筆。</p>
   <h2>回顧 BFF 做了哪些事</h2>
   <table>
     <tr><th>BFF 的工作</th><th>在進階課的哪裡</th></tr>
-    <tr><td>登入</td><td>帳密轉給 ECP，BFF 只記 ECP 的登入憑證；瀏覽器只拿到 HttpOnly 的號碼牌</td></tr>
-    <tr><td>用登入者的身分呼叫</td><td>看得到什麼、能做什麼由 ECP 決定，BFF 不另做權限</td></tr>
-    <tr><td>白名單</td><td>只呼叫固定的 ECP 單元、方法、欄位；待辦只能按這一關有的按鈕</td></tr>
+    <tr><td>登入</td><td>帳密轉給 QS，BFF 只記 QS 的登入憑證；瀏覽器只拿到 HttpOnly 的號碼牌</td></tr>
+    <tr><td>用登入者的身分呼叫</td><td>看得到什麼、能做什麼由 QS 決定，BFF 不另做權限</td></tr>
+    <tr><td>白名單</td><td>只呼叫固定的 QS 單元、方法、欄位；待辦只能按這一關有的按鈕</td></tr>
     <tr><td>檢查輸入和流程</td><td>日期、時數、長度、檔案；「只有新增能送審」「只有執行中能延時、關閉」</td></tr>
-    <tr><td>補 ECP 畫面才做的事</td><td>建任務的必填欄位、當日工時合計、我報的工時</td></tr>
+    <tr><td>補 QS 畫面才做的事</td><td>建任務的必填欄位、當日工時合計、我報的工時</td></tr>
     <tr><td>整理資料</td><td>F 開頭欄位、簡體狀態都換成前端好懂的名稱和繁體</td></tr>
     <tr><td>統一錯誤</td><td>前端只看到 <code>AUTH-401</code>、<code>DATA-409</code> 這類代碼和追蹤編號，中文訊息由前端決定</td></tr>
   </table>
@@ -318,14 +318,14 @@ a.btn:hover { text-decoration: none; }
   <div class="meta"></div>
   <table>
     <tr><th>看到</th><th>原因</th></tr>
-    <tr><td>備註新增成功，但清單是空的</td><td>查備註時沒有帶頁面代碼（<code>Qs-PageCode: Ecp.Task.Note</code>）或沒有帶任務編號，ECP 回空清單、不報錯</td></tr>
+    <tr><td>備註新增成功，但清單是空的</td><td>查備註時沒有帶頁面代碼（<code>Qs-PageCode: Ecp.Task.Note</code>）或沒有帶任務編號，QS 回空清單、不報錯</td></tr>
     <tr><td>上傳時說「檔案不能用」</td><td>超過 10MB、空檔，或副檔名不在白名單</td></tr>
     <tr><td>下載的檔名變成 <code>download</code></td><td>瀏覽器沒讀到中文檔名。BFF 的下載回應要同時給 <code>filename</code> 和 <code>filename*=UTF-8''…</code></td></tr>
     <tr><td>報工時的任務選單是空的</td><td>只有執行中、延時申請中的任務能報工時。照階段二讓一個任務進入執行中</td></tr>
     <tr><td>「不能填未來的日期」</td><td>正常：工時只能報今天和以前</td></tr>
-    <tr><td>ECP 工時日誌的「當日實際工時」和工作檯不一樣</td><td>有人在 ECP 網頁直接改了明細。在工作檯打開那一天，BFF 會重新加總寫回</td></tr>
-    <tr><td>ECP 任務表單的「實際時數」是空的或 0</td><td>正常：用 API 報工時不會更新這個欄位。看工作檯的「我報的工時」或 ECP 的「工時日誌明細」</td></tr>
-    <tr><td>ECP 的工時日曆、統計圖看不到工作檯報的工時</td><td>工作檯沒有填起訖時間，日曆和統計圖只顯示有起訖時間的工時；「工時日誌列表」看得到</td></tr>
+    <tr><td>QS 工時日誌的「當日實際工時」和工作檯不一樣</td><td>有人在 QS 網頁直接改了明細。在工作檯打開那一天，BFF 會重新加總寫回</td></tr>
+    <tr><td>QS 任務表單的「實際時數」是空的或 0</td><td>正常：用 API 報工時不會更新這個欄位。看工作檯的「我報的工時」或 QS 的「工時日誌明細」</td></tr>
+    <tr><td>QS 的工時日曆、統計圖看不到工作檯報的工時</td><td>工作檯沒有填起訖時間，日曆和統計圖只顯示有起訖時間的工時；「工時日誌列表」看得到</td></tr>
   </table>
 </section>
 

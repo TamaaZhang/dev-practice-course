@@ -1,186 +1,246 @@
-<!-- title: 階段一：建立 ECP 單元 -->
+<!-- title: 階段一：Sheet 版 -->
 
 <section data-step data-min="2" data-title="概覽">
   <h1>概覽</h1>
   <div class="meta"></div>
-  <p>做完這份說明，你的本地 ECP 會有兩個單元（「會議室」「會議室預約」），以及和 Google Sheet 一樣的範例資料。階段三的 BFF 會改從這兩個單元讀寫會議室和預約。登入用的「使用者」<strong>不搬</strong>，一直留在 Google Sheet。</p>
-  <p><strong>不用寫程式</strong>，全部在 ECP 畫面上用 QS（快速設定）完成。</p>
-  <h2>你會做的事</h2>
+  <p>這個階段用 Google 試算表當資料來源，做出一個要先登入才能用的會議室預約看板。</p>
+  <table>
+    <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
+    <tr><td>準備</td><td>複製試算表範本、產生通行碼、部署 Apps Script、填 <code>bff/.env</code></td><td>你</td></tr>
+    <tr><td>第一步：查詢</td><td>選日期、看那天的預約</td><td class="nw">AI 寫程式，你驗收</td></tr>
+    <tr><td>第二步：登入</td><td>建立自己的測試帳號；看板要先登入才看得到預約</td><td class="nw">你建帳號，AI 寫程式，你驗收</td></tr>
+    <tr><td>第三步：新增、修改、刪除</td><td>在看板上新增、修改、刪除預約；預約人自動填登入的人</td><td class="nw">AI 寫程式，你驗收</td></tr>
+    <tr><td>自我練習 <span class="optional">選做</span></td><td>自己建試算表；不用指令，自己請 AI 做 BFF</td><td>你</td></tr>
+  </table>
+  <p>分三步做，每一步驗收通過再做下一步。程式一次只多一點，比較看得懂，出錯也比較好找。登入放在新增之前，因為新增預約時要記下「是誰訂的」。</p>
+  <h2>需要</h2>
   <ul>
-    <li>建一個字典（下拉選單的選項）</li>
-    <li>建兩個單元，並設定它們的欄位（「會議室預約」要有「建立人」）</li>
-    <li>手動建 2 間會議室、2 筆預約</li>
+    <li>一個 Google 帳號（個人 Gmail 最保險；公司或學校帳號可能被管理者關掉 Apps Script）</li>
+    <li>做完 <a href="stage0.html">課前準備</a>：Node.js 22.9 以上、學員起始包、Claude Code（或 Codex）</li>
   </ul>
-  <h2>開始前</h2>
-  <ol class="steps">
-    <li>本地 ECP 已啟動（Windows 雙擊 <code>啟動ECP.cmd</code>；Mac 執行 <code>bash ecp.sh start</code>）。</li>
-    <li>瀏覽器打開 <span class="cp"><code>http://127.0.0.1:22821/aipower/</code></span>，用 <span class="cp"><code>administrator</code></span> 登入（密碼在 <code>初始密碼.txt</code>）。</li>
-  </ol>
-  <div class="note"><p>ECP 沒辦法直接匯入 Excel，所以資料要手動建。只要建一兩筆就好，之後的資料由你做好的看板新增。</p></div>
 </section>
 
-<section data-step data-min="2" data-title="為什麼要照表填">
-  <h1>為什麼要照表填</h1>
+<section data-step data-min="3" data-title="複製試算表範本">
+  <h1>複製試算表範本</h1>
   <div class="meta"></div>
-  <p>BFF 是照「單元編碼」和「資料庫欄位」的名稱讀寫資料，<strong>名稱錯一個字就讀不到</strong>。</p>
-  <div class="warn"><p>有「複製」按鈕的值，請按按鈕複製再貼上，<strong>不要自己打</strong>（大小寫也要一樣）。中文標題可以自己改，不影響 BFF。</p></div>
-  <h2>Sheet 和 ECP 的對照</h2>
-  <p>階段二會先用 Google Sheet 做同一個看板，階段三再換成這裡建的 ECP 單元。兩邊是這樣對照的：</p>
+  <ol class="steps">
+    <li><a class="btn" href="https://docs.google.com/spreadsheets/d/1ciMWccAjAnJZ7HXv7RiK6LI4fWVtOvDRxtaOuAgCEMM/copy" target="_blank" rel="noopener">打開範本並建立副本 ↗</a><br>
+      按「建立副本」。範本已經含有「會議室」「預約」「使用者」三張工作表和 Apps Script，副本會放在你自己的雲端硬碟。
+      <figure class="shot"><a href="img/stage2/a1.jpg" target="_blank" rel="noopener"><img src="img/stage2/a1.jpg" alt="複製文件頁面，紅框標出「建立副本」按鈕" loading="lazy" width="507"></a></figure></li>
+    <li>確認 <span class="path">檔案 → 設定 → 時區</span> 是 <strong>(GMT+08:00) 台北</strong>。
+      <figure class="shot"><a href="img/stage2/a3.jpg" target="_blank" rel="noopener"><img src="img/stage2/a3.jpg" alt="檔案選單，紅框標出最下方的「設定」" loading="lazy" width="800"></a></figure>
+      <figure class="shot"><a href="img/stage2/a4.jpg" target="_blank" rel="noopener"><img src="img/stage2/a4.jpg" alt="試算表設定視窗，紅框標出時區 (GMT+08:00) 台北" loading="lazy" width="933"></a></figure></li>
+    <li>確認「預約」的開始、結束時間顯示成日期時間（例如 <code>2026/11/24 9:00:00</code>）。如果顯示成小數，選取那兩欄，<span class="path">格式 → 數值 → 日期時間</span>。</li>
+  </ol>
+  <div class="note"><p>範例預約用了 <code>=TODAY()</code> 公式，所以每天打開都會是「今天」和「明天」的預約，方便練習。「預約人帳號」是空的：那是加登入之前的資料。「使用者」現在只有第一列，第二步再加你自己的帳號。想知道試算表和 Apps Script 是怎麼建出來的，可以做最後的「自我練習一」。</p></div>
+</section>
+
+<section data-step data-min="3" data-title="產生通行碼">
+  <h1>產生通行碼</h1>
+  <div class="meta"></div>
+  <p>通行碼是 BFF 和 Apps Script 之間的「暗號」：BFF 呼叫時要帶上，Apps Script 對了才回資料。</p>
+  <ol class="steps">
+    <li>在<strong>你自己的終端機</strong>（Windows：PowerShell；Mac：終端機）執行下面這行，會印出一長串亂數，這就是你的通行碼：
+      <div class="cp block"><code>node -e "console.log(crypto.randomUUID() + crypto.randomUUID())"</code></div>
+      <div class="warn"><p>不要請 AI 幫你執行這行：AI 執行的指令，輸出會留在對話紀錄裡。</p></div>
+    </li>
+    <li>在試算表選 <span class="path">擴充功能 → Apps Script</span>。
+      <figure class="shot"><a href="img/stage2/b1.jpg" target="_blank" rel="noopener"><img src="img/stage2/b1.jpg" alt="擴充功能選單，紅框標出 Apps Script" loading="lazy" width="800"></a></figure></li>
+    <li>Apps Script 左側按「專案設定」（齒輪）→ 最下方「指令碼屬性」→「新增指令碼屬性」：
+      <figure class="shot"><a href="img/stage2/b2.jpg" target="_blank" rel="noopener"><img src="img/stage2/b2.jpg" alt="Apps Script 左側選單，紅框標出「專案設定」" loading="lazy" width="800"></a></figure>
+      <table>
+        <tr><th>屬性</th><td><span class="cp"><code>BFF_TOKEN</code></span></td></tr>
+        <tr><th>值</th><td>剛剛那串通行碼</td></tr>
+      </table>
+      按「儲存指令碼屬性」。
+      <figure class="shot"><a href="img/stage2/b3.jpg" target="_blank" rel="noopener"><img src="img/stage2/b3.jpg" alt="指令碼屬性，紅框標出屬性 BFF_TOKEN、值的欄位和「儲存指令碼屬性」按鈕" loading="lazy" width="533"></a><figcaption>圖中的值只是示意，請貼你自己的通行碼。</figcaption></figure></li>
+  </ol>
+</section>
+
+<section data-step data-min="5" data-title="部署成網頁 API">
+  <h1>部署成網頁 API</h1>
+  <div class="meta"></div>
+  <ol class="steps">
+    <li>Apps Script 右上角 <span class="path">部署 → 新增部署作業</span>。
+      <figure class="shot"><a href="img/stage2/c1.jpg" target="_blank" rel="noopener"><img src="img/stage2/c1.jpg" alt="部署選單，紅框標出「新增部署作業」" loading="lazy" width="1067"></a></figure></li>
+    <li>左邊齒輪選「網頁應用程式」。</li>
+    <li>執行身分：<strong>我</strong>；誰可以存取：<strong>所有人</strong>。
+      <figure class="shot"><a href="img/stage2/c2.jpg" target="_blank" rel="noopener"><img src="img/stage2/c2.jpg" alt="新增部署作業視窗，紅框標出網頁應用程式、執行身分「我」、誰可以存取「所有人」" loading="lazy" width="907"></a><figcaption>「我」後面會顯示你的 Gmail，圖中已遮住。</figcaption></figure></li>
+    <li>按「部署」。第一次會要求授權，先按「授予存取權」：
+      <figure class="shot"><a href="img/stage2/c3.jpg" target="_blank" rel="noopener"><img src="img/stage2/c3.jpg" alt="新增部署作業視窗，紅框標出「授予存取權」按鈕" loading="lazy" width="907"></a></figure>
+      然後選你的帳號 → 看到「Google 尚未驗證這個應用程式」時按「進階」→「前往（不安全）」→「允許」。<br>
+      這是因為這支程式是你自己的，還沒送 Google 審核；它只會讀寫你這份試算表的「會議室」「預約」「使用者」三張工作表。</li>
+    <li>複製「網頁應用程式」網址（結尾是 <code>/exec</code>）。</li>
+  </ol>
+  <div class="note"><p>「所有人」的意思是：知道網址的人都能呼叫。所以才需要通行碼：沒有通行碼的呼叫，只會得到 <code>unauthorized</code>。</p></div>
+</section>
+
+<section data-step data-min="3" data-title="填寫 bff/.env">
+  <h1>填寫 <code>bff/.env</code></h1>
+  <div class="meta"></div>
+  <ol class="steps">
+    <li>把起始包的 <code>bff/.env.example</code> 複製一份，改名為 <code>bff/.env</code>（同一個資料夾）。</li>
+    <li>填入（等號後面直接接值，不用加引號）：
+      <table>
+        <tr><th>這一行</th><th>填什麼</th></tr>
+        <tr><td><span class="cp"><code>SHEET_API_URL=</code></span></td><td>剛剛的 <code>/exec</code> 網址</td></tr>
+        <tr><td><span class="cp"><code>SHEET_API_TOKEN=</code></span></td><td>你的通行碼</td></tr>
+      </table>
+    </li>
+    <li>存檔。</li>
+  </ol>
+  <h2>為什麼通行碼放在 <code>.env</code></h2>
+  <p>通行碼放在 <code>.env</code>，是為了不寫進程式碼、不跟著程式上傳到 git，也不留在對話紀錄裡（對話內容會送到雲端）。以後在公司接正式系統的密碼，也是這樣處理。</p>
+  <p>程式執行時才從 <code>.env</code> 取得通行碼，所以 AI 寫程式不需要知道它；起始包也已經請 AI 不要讀 <code>.env</code>。網址、工作表名稱、欄位名稱不是秘密，直接告訴 AI 沒關係。</p>
+</section>
+
+<section data-step data-min="15" data-title="第一步：請 AI 做查詢">
+  <h1>第一步：請 AI 做查詢</h1>
+  <div class="meta"></div>
+  <p>做出來的樣子：在網頁選一個日期、按「查詢」，看到那天所有會議室預約，依開始時間排序。</p>
+  <ol class="steps">
+    <li>用 Claude Code 打開起始包資料夾（桌面 App 的 Code 分頁 → 選擇這個資料夾）。</li>
+    <li>輸入：<span class="cp"><code>/bff-sheet-query</code></span><br>
+      Codex 使用者：把起始包 <code>提示詞/1_查詢.md</code> 的內容整份貼上。</li>
+    <li>AI 會先問你三件事：前面四段準備做完了嗎、試算表有今天的預約嗎、Node 版本對嗎。都是就回答「是」。</li>
+    <li>AI 開始寫程式（時間依電腦和 AI 速度而定）。它每寫完一個檔案會說明那個檔案負責什麼，邊看邊問沒關係。</li>
+    <li>AI 寫完會告訴你下一步：在 <code>bff</code> 資料夾執行 <code>npm start</code>，打開 <a href="http://localhost:4000" target="_blank" rel="noopener">http://localhost:4000</a>。</li>
+  </ol>
+</section>
+
+<section data-step data-min="10" data-title="驗收：查詢">
+  <h1>驗收：查詢</h1>
+  <div class="meta"></div>
+  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「查詢」（Codex：貼上 <code>提示詞/驗收.md</code>）。AI 會一次給你一個動作，你自己操作、回報結果，再把結果寫進起始包的 <code>驗收檢核表/1_查詢.md</code>。</p>
+  <h2>你會做的 5 件事</h2>
   <table>
-    <tr><th>你在 Sheet 看到的</th><th>在 ECP 對應的</th></tr>
-    <tr><td>一個工作表（「會議室」「預約」）</td><td>一個單元（<code>Demo.MeetingRoom</code>、<code>Demo.MeetingRoomApply</code>）</td></tr>
-    <tr><td>第一列的欄名（「主旨」「開始時間」…）</td><td>欄位的「資料庫欄位」（<code>FName</code>、<code>FNormalMeetingStartDateTime</code>…）</td></tr>
-    <tr><td>一列資料</td><td>一筆資料，ECP 自動給一個 <code>FId</code> 當編號</td></tr>
-    <tr><td>會議室編號 <code>R01</code></td><td>「實體框」直接選會議室，存的是會議室的 <code>FId</code></td></tr>
-    <tr><td>「預約人帳號」（<code>alice</code>）</td><td>「建立人」<code>FCreateUserId</code>：ECP 自動記下是誰建的這筆。階段三看板改用你自己的 ECP 帳號讀寫後，建立人就是你</td></tr>
-    <tr><td>「使用者」工作表</td><td>ECP 內建的帳號（員工、帳號）。階段三會建一個自己的 ECP 帳號，看板改用它登入，也用它讀寫資料</td></tr>
+    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><td>1</td><td>查今天</td><td>「專案週會」「客戶簡報」，依開始時間排序</td></tr>
+    <tr><td>2</td><td>查明天</td><td>「新人訓練」</td></tr>
+    <tr><td>3</td><td>查一個沒有預約的日期</td><td>「這天沒有預約」</td></tr>
+    <tr><td>4</td><td>在試算表「預約」加一列今天的預約，回網頁再查</td><td>新的那筆出現，不用重啟 BFF</td></tr>
+    <tr><td>5</td><td>用瀏覽器開發者工具送一個錯的日期（AI 會給你指令）</td><td><code>DATA-422</code>、<code>invalid_date</code>，而且有 <code>requestId</code></td></tr>
   </table>
 </section>
 
-<section data-step data-min="5" data-title="建字典「會議室地點」">
-  <h1>建字典「會議室地點」</h1>
+<section data-step data-min="5" data-title="第二步：建立自己的測試帳號">
+  <h1>第二步：建立自己的測試帳號</h1>
   <div class="meta"></div>
-  <p>字典就是下拉選單的選項：資料庫存英文代碼，畫面顯示中文。</p>
+  <p>看板帳號放在試算表的「使用者」工作表。密碼<strong>只存雜湊</strong>：一串從密碼算出來的亂碼，還原不回密碼。就算試算表外流，別人也拿不到你的密碼。</p>
   <ol class="steps">
-    <li>左側選單 <span class="path">系統管理 → 基礎設定 → 其它 → 字典設定</span>。
-      <figure class="shot"><a href="img/stage1/d1.jpg" target="_blank" rel="noopener"><img src="img/stage1/d1.jpg" alt="系統管理的基礎設定選單，紅框標出「其它」底下的「字典設定」" loading="lazy" width="667"></a></figure></li>
-    <li>按「新增」，名稱填 <span class="cp"><code>會議室地點</code></span>，按「保存」。
-      <figure class="shot"><a href="img/stage1/d3.jpg" target="_blank" rel="noopener"><img src="img/stage1/d3.jpg" alt="字典新增視窗，紅框標出名稱「會議室地點」和「保存」按鈕" loading="lazy" width="841"></a></figure></li>
-    <li>左側點「字典項」，按「新增」兩次，填兩個字典項：
-      <table>
-        <tr><th>值（存進資料庫）</th><th>顯示文字</th></tr>
-        <tr><td><span class="cp"><code>Taipei</code></span></td><td>台北</td></tr>
-        <tr><td><span class="cp"><code>OtherSite</code></span></td><td>其他據點</td></tr>
-      </table>
-      <figure class="shot"><a href="img/stage1/d4.jpg" target="_blank" rel="noopener"><img src="img/stage1/d4.jpg" alt="字典項清單，紅框標出左側「字典項」、「新增」按鈕和兩筆字典項" loading="lazy" width="1067"></a></figure>
-    </li>
-    <li>按「保存」。</li>
-  </ol>
-</section>
-
-<section data-step data-min="8" data-title="建單元「會議室」">
-  <h1>建單元「會議室」</h1>
-  <div class="meta"></div>
-  <ol class="steps">
-    <li><span class="path">系統管理 → 進階設定 → 單元設定</span>，按「新增」旁的箭頭，選<strong>實體單元（基於關聯式資料庫）</strong>。
-      <figure class="shot"><a href="img/stage1/u2.jpg" target="_blank" rel="noopener"><img src="img/stage1/u2.jpg" alt="單元設定清單，紅框標出「新增」和選單裡的「實體單元（基於關聯式資料庫）」" loading="lazy" width="1067"></a></figure></li>
-    <li>基本資料：
-      <table>
-        <tr><th>項目</th><th>值</th></tr>
-        <tr><td>名稱</td><td>會議室</td></tr>
-        <tr><td>編碼</td><td><span class="cp"><code>Demo.MeetingRoom</code></span></td></tr>
-        <tr><td>所屬模組</td><td>通用功能</td></tr>
-        <tr><td>資料表</td><td><span class="cp"><code>TpDemoMeetingRoom</code></span></td></tr>
-        <tr><td>支援項目</td><td>全部不勾</td></tr>
-      </table>
-      <figure class="shot"><a href="img/stage1/u3.jpg" target="_blank" rel="noopener"><img src="img/stage1/u3.jpg" alt="會議室單元的表單，紅框標出名稱、編碼、所屬模組、資料表" loading="lazy" width="837"></a></figure>
-    </li>
-    <li>按「保存」後，左側點「欄位設定」。單元已經有一個預設的名稱欄位 <code>FName</code>，點兩下打開，把標題改成「會議室名稱」，保存。
-      <figure class="shot"><a href="img/stage1/u5.jpg" target="_blank" rel="noopener"><img src="img/stage1/u5.jpg" alt="FName 欄位視窗，紅框標出標題「會議室名稱」" loading="lazy" width="837"></a></figure>
-      再按「新增」加兩個欄位：
-      <table class="fields">
-        <tr><th>標題</th><th>資料庫欄位</th><th>類型</th><th>長度</th><th>字典</th><th>必填</th><th>支援查詢</th></tr>
-        <tr><td>會議室名稱</td><td><code>FName</code>（預設已有）</td><td>文字方塊</td><td>預設</td><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><td>地點</td><td><span class="cp"><code>FMeetingRoomLocation</code></span></td><td>只選下拉清單</td><td>32</td><td>會議室地點</td><td>✓</td><td>✓</td></tr>
-        <tr><td>樓層</td><td><span class="cp"><code>FMeetingRoomFloor</code></span></td><td>文字方塊</td><td>32</td><td>—</td><td></td><td>✓</td></tr>
-      </table>
-      <figure class="shot"><a href="img/stage1/u6.jpg" target="_blank" rel="noopener"><img src="img/stage1/u6.jpg" alt="新增「地點」欄位，紅框標出標題、資料庫欄位、類型「只選下拉清單」、必填、字典「會議室地點」" loading="lazy" width="837"></a><figcaption>「支援查詢」預設已勾，保存後會問「是否繼續新增」，按「確定」就能接著加下一個。</figcaption></figure>
-      做完欄位清單會像這樣：
-      <figure class="shot"><a href="img/stage1/u7.jpg" target="_blank" rel="noopener"><img src="img/stage1/u7.jpg" alt="會議室的欄位清單，紅框標出 FMeetingRoomFloor、FMeetingRoomLocation、FName 三個欄位" loading="lazy" width="1067"></a></figure>
-    </li>
-    <li><strong>把新欄位放到畫面上</strong>：新增的欄位不會自動出現在新增畫面和清單。
+    <li>自己想一個這門課專用的<strong>新密碼</strong>（8 個字以上），之後登入看板就用它，請記住。<strong>不要用公司或個人帳號的密碼。</strong></li>
+    <li>在<strong>你自己的終端機</strong>，到起始包的 <code>bff</code> 資料夾執行：
+      <div class="cp block"><code>npm run hash-password</code></div>
+      畫面會分兩步問你，打字時只會顯示 <code>*</code>：
       <ol>
-        <li>左側「表單類型」→ 點兩下「預設」→ 左邊點「基本資訊」→ 在「未選擇欄位」選「地點」「樓層」→ 按 <strong>→</strong> 移到「已選擇欄位」→「保存」。</li>
-        <li>左側「列表類型」→ 點兩下那一筆 → 一樣把「地點」「樓層」移到右邊 →「保存」。</li>
+        <li>「第 1 步｜輸入你要設定的新密碼」：輸入剛剛想好的密碼，按 Enter。</li>
+        <li>「第 2 步｜再輸入一次同一個密碼」：再輸入一次確認沒打錯，按 Enter。</li>
       </ol>
-      <figure class="shot"><a href="img/stage1/f1.jpg" target="_blank" rel="noopener"><img src="img/stage1/f1.jpg" alt="表單類型視窗，紅框標出已選擇欄位裡的會議室名稱、地點、樓層，以及移動箭頭" loading="lazy" width="515"></a></figure>
+      兩次一樣，就會印出一行 <code>scrypt$</code> 開頭的雜湊；太短或兩次不一樣，會請你從第 1 步重新輸入。
+      <div class="warn"><p>不要請 AI 幫你執行：AI 執行的指令和你輸入的內容會留在對話紀錄裡。這支程式也會拒絕從 AI 傳入的密碼。</p></div>
     </li>
-  </ol>
-</section>
-
-<section data-step data-min="10" data-title="建單元「會議室預約」">
-  <h1>建單元「會議室預約」</h1>
-  <div class="meta"></div>
-  <ol class="steps">
-    <li>「單元設定」再按「新增」→「實體單元（基於關聯式資料庫）」。</li>
-    <li>基本資料：
+    <li>在試算表「使用者」工作表新增一列：
       <table>
-        <tr><th>項目</th><th>值</th></tr>
-        <tr><td>名稱</td><td>會議室預約</td></tr>
-        <tr><td>編碼</td><td><span class="cp"><code>Demo.MeetingRoomApply</code></span></td></tr>
-        <tr><td>所屬模組</td><td>通用功能</td></tr>
-        <tr><td>資料表</td><td><span class="cp"><code>TpDemoMeetingRoomApply</code></span></td></tr>
-        <tr><td>支援項目</td><td>只勾「記錄建立資訊」（會自動記下建立部門、建立時間，以及下一步加的建立人）</td></tr>
+        <tr><th>欄位</th><th>填什麼</th></tr>
+        <tr><td>帳號</td><td>英數字，例如 <code>alice</code></td></tr>
+        <tr><td>顯示名稱</td><td>看板上顯示的名字，例如 <code>王小明</code></td></tr>
+        <tr><td>密碼雜湊</td><td>剛剛印出的那一整行（從 <code>scrypt$</code> 開始到最後）</td></tr>
       </table>
-      <figure class="shot"><a href="img/stage1/a1.jpg" target="_blank" rel="noopener"><img src="img/stage1/a1.jpg" alt="會議室預約單元的表單，紅框標出名稱、編碼、記錄建立資訊、資料表" loading="lazy" width="837"></a></figure>
-      不勾「支援工作流」：預約新增後直接生效，不用簽核。
-    </li>
-    <li>保存後到「欄位設定」：除了 <code>FId</code>、<code>FName</code>，還會看到「記錄建立資訊」自動加的「建立部門」「建立時間」，不用動。預設的名稱欄位 <code>FName</code> 標題改成「會議主旨」，再新增四個欄位，和一個「建立人」：
-      <table class="fields">
-        <tr><th>標題</th><th>資料庫欄位</th><th>類型</th><th>字典／實體</th><th>必填</th><th>支援查詢</th></tr>
-        <tr><td>會議主旨</td><td><code>FName</code>（預設已有）</td><td>文字方塊</td><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><td>會議室</td><td><span class="cp"><code>FMeetingRoomId</code></span></td><td>實體框</td><td>會議室（<code>Demo.MeetingRoom</code>）</td><td>✓</td><td>✓</td></tr>
-        <tr><td>開始時間</td><td><span class="cp"><code>FNormalMeetingStartDateTime</code></span></td><td>日期時間框</td><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><td>結束時間</td><td><span class="cp"><code>FNormalMeetingEndDateTime</code></span></td><td>日期時間框</td><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><td>建立人</td><td><span class="cp"><code>FCreateUserId</code></span></td><td>實體框，勾「唯讀」</td><td>員工與職務（<code>Qs.User</code>）</td><td>—</td><td>✓</td></tr>
-      </table>
-      <figure class="shot"><a href="img/stage1/a3.jpg" target="_blank" rel="noopener"><img src="img/stage1/a3.jpg" alt="新增「會議室」欄位，紅框標出類型「實體框」和下方實體資訊的實體單元「會議室」" loading="lazy" width="837"></a><figcaption>選「實體框」後，往下捲到「實體資訊」，實體單元選「會議室」。</figcaption></figure>
-      <figure class="shot"><a href="img/stage1/a4.jpg" target="_blank" rel="noopener"><img src="img/stage1/a4.jpg" alt="新增「結束時間」欄位，紅框標出類型「日期時間框」和必填" loading="lazy" width="837"></a></figure>
-      做完欄位清單會像這樣：
-      <figure class="shot"><a href="img/stage1/a5.jpg" target="_blank" rel="noopener"><img src="img/stage1/a5.jpg" alt="會議室預約的欄位清單，紅框標出 FMeetingRoomId、FNormalMeetingEndDateTime、FNormalMeetingStartDateTime" loading="lazy" width="1067"></a><figcaption>這張圖還沒有 <code>FCreateUserId</code>，你的清單會多它一列。</figcaption></figure>
-      「建立人」的資料庫欄位一定要叫 <code>FCreateUserId</code>：配上「記錄建立資訊」，ECP 才會在每次新增時自動填入「是誰建的」，不用任何人寫。實體單元按右邊的圓圈，搜尋 <code>Qs.User</code>，點兩下「員工與職務」。勾「唯讀」，不勾必填。
-      <figure class="shot"><a href="img/stage1/a6.jpg" target="_blank" rel="noopener"><img src="img/stage1/a6.jpg" alt="新增欄位視窗：標題「建立人」、資料庫欄位 FCreateUserId、類型「實體框」、勾了唯讀、實體單元「員工與職務」，右上角是保存按鈕" loading="lazy" width="800"></a></figure>
-    </li>
-    <li><strong>把新欄位放到畫面上</strong>：和「會議室」一樣，在「表單類型」（基本資訊）和「列表類型」把「會議室」「開始時間」「結束時間」依序移到「已選擇欄位」，保存。「建立時間」「建立部門」不用移。「建立人」只放「列表類型」就好（驗收時要在清單看它）；不放表單，因為它由 ECP 自動填。</li>
+      <figure class="shot"><a href="img/stage2/l1.jpg" target="_blank" rel="noopener"><img src="img/stage2/l1.jpg" alt="使用者工作表，紅框標出帳號、顯示名稱、密碼雜湊三欄和一列測試帳號" loading="lazy" width="800"></a><figcaption>密碼雜湊在圖中已遮住。</figcaption></figure></li>
   </ol>
-  <div class="note"><p>預約<strong>不存地點、樓層</strong>：這兩個值屬於會議室，預約只記「哪一間會議室」。BFF 查詢時再從「會議室」帶出地點、樓層。和 Sheet 版「預約」只放會議室編號是同一個道理。</p></div>
+  <table>
+    <tr><th>可以告訴 AI</th><th>不可以給 AI</th></tr>
+    <tr><td>帳號、顯示名稱</td><td>密碼、密碼雜湊</td></tr>
+  </table>
+  <div class="note"><p>雜湊不是密碼，但拿到雜湊的人可以慢慢猜你的密碼，所以一樣不要貼到對話裡或公開的地方。</p></div>
 </section>
 
-<section data-step data-min="5" data-title="手動建範例資料">
-  <h1>手動建範例資料</h1>
+<section data-step data-min="15" data-title="第二步：請 AI 做登入">
+  <h1>第二步：請 AI 做登入</h1>
   <div class="meta"></div>
-  <p>和 Google Sheet 的範例一樣，方便你在階段三比對：換了資料來源，看板顯示的結果要相同。</p>
-  <h2>會議室</h2>
-  <p>單元沒有放在功能表，直接用網址打開清單（要先登入 ECP），按「新增」，填好按「保存」：</p>
-  <p><span class="cp"><code>http://127.0.0.1:22821/aipower/Demo.MeetingRoom.List.page</code></span></p>
-  <table>
-    <tr><th>會議室名稱</th><th>地點</th><th>樓層</th></tr>
-    <tr><td>九樓討論室</td><td>台北</td><td>9樓</td></tr>
-    <tr><td>十樓大會議室</td><td>台北</td><td>10樓</td></tr>
-  </table>
-  <figure class="shot"><a href="img/stage1/r1.jpg" target="_blank" rel="noopener"><img src="img/stage1/r1.jpg" alt="會議室新增畫面，紅框標出會議室名稱、地點、樓層" loading="lazy" width="720"></a></figure>
-  <figure class="shot"><a href="img/stage1/r2.jpg" target="_blank" rel="noopener"><img src="img/stage1/r2.jpg" alt="會議室清單，紅框標出九樓討論室和十樓大會議室兩筆" loading="lazy" width="1067"></a></figure>
-  <h2>會議室預約</h2>
-  <p>一樣用網址打開，按「新增」，日期填<strong>今天</strong>：</p>
-  <p><span class="cp"><code>http://127.0.0.1:22821/aipower/Demo.MeetingRoomApply.List.page</code></span></p>
-  <table>
-    <tr><th>會議主旨</th><th>會議室</th><th>開始</th><th>結束</th></tr>
-    <tr><td>專案週會</td><td>九樓討論室</td><td>今天 09:00</td><td>今天 10:00</td></tr>
-    <tr><td>客戶簡報</td><td>十樓大會議室</td><td>今天 14:00</td><td>今天 15:30</td></tr>
-  </table>
+  <p>做出來的樣子：打開看板先看到登入畫面，登入後才看得到預約；右上角顯示你的名字和「登出」。</p>
+  <figure class="shot"><a href="img/stage2/l2.jpg" target="_blank" rel="noopener"><img src="img/stage2/l2.jpg" alt="登入畫面，紅框標出帳號和密碼欄位" loading="lazy" width="720"></a><figcaption>講師版的畫面。你的看板外觀可以不一樣，有帳號、密碼和登入按鈕就好。</figcaption></figure>
+  <ol class="steps">
+    <li>先停掉 BFF（在跑 <code>npm start</code> 的終端機按 Ctrl+C）。</li>
+    <li>在 Claude Code 輸入：<span class="cp"><code>/bff-login</code></span><br>
+      Codex 使用者：貼上 <code>提示詞/2_登入.md</code>。</li>
+    <li>AI 會先確認：查詢驗收通過了嗎、「使用者」工作表有你的帳號嗎，並問你的帳號和顯示名稱（可以回答）。<strong>它不會問密碼，你也不要給。</strong></li>
+    <li>AI 寫完後重新 <code>npm start</code>，打開網頁，用你的帳號密碼登入。Chrome 問要不要儲存密碼時，按「不用了」就好。</li>
+  </ol>
+  <h2>登入怎麼運作</h2>
   <ul>
-    <li>「會議室」：打名稱的一部分（例如「九樓」），按 ↓ 再點跳出的會議室。</li>
-    <li>開始、結束時間：可以直接打 <code>2026-11-25 09:00</code> 這種格式（換成今天的日期）。</li>
+    <li>BFF 用帳號到「使用者」查出雜湊，把你輸入的密碼算一次比對。比對在 BFF 做，前端和試算表都看不到密碼。</li>
+    <li>登入成功後，BFF 給瀏覽器一個 <strong>cookie</strong>（瀏覽器幫你記住的小紙條，之後每個請求都會自動帶上）。它設成 <code>HttpOnly</code>：網頁裡的 JavaScript 讀不到，就算網頁被塞了壞程式也偷不走。</li>
+    <li>同一個帳號連錯 5 次會鎖 15 分鐘，避免別人一直猜密碼。</li>
+    <li>登入狀態記在 BFF 記憶體裡，<strong>BFF 重開就要重新登入</strong>。這是課程版的已知限制，正式系統會存在資料庫。</li>
   </ul>
-  <figure class="shot"><a href="img/stage1/b1.jpg" target="_blank" rel="noopener"><img src="img/stage1/b1.jpg" alt="會議室預約新增畫面，紅框標出會議主旨、會議室、開始時間、結束時間" loading="lazy" width="720"></a></figure>
-  <figure class="shot"><a href="img/stage1/b2.jpg" target="_blank" rel="noopener"><img src="img/stage1/b2.jpg" alt="會議室預約清單，紅框標出客戶簡報和專案週會兩筆" loading="lazy" width="1067"></a></figure>
-  <div class="note"><p>ECP 的資料不會像 Sheet 的 <code>=TODAY()</code> 每天自動變成今天。之後練習時，看板查<strong>建資料的那一天</strong>就看得到。</p></div>
 </section>
 
-<section data-step data-min="1" data-title="記下要給 BFF 的設定">
-  <h1>記下要給 BFF 的設定</h1>
+<section data-step data-min="10" data-title="驗收：登入">
+  <h1>驗收：登入</h1>
   <div class="meta"></div>
-  <p>這些是<strong>公開資訊</strong>，階段三可以直接在對話裡告訴 AI：</p>
+  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「登入」，結果寫進 <code>驗收檢核表/2_登入.md</code>。帳號密碼由你自己在網頁輸入，不用告訴 AI。</p>
+  <h2>你會做的 8 件事</h2>
   <table>
-    <tr><th>項目</th><th>值</th></tr>
-    <tr><td>ECP 網址</td><td><span class="cp"><code>http://127.0.0.1:22821/aipower</code></span></td></tr>
-    <tr><td>會議室單元編碼</td><td><span class="cp"><code>Demo.MeetingRoom</code></span></td></tr>
-    <tr><td>預約單元編碼</td><td><span class="cp"><code>Demo.MeetingRoomApply</code></span></td></tr>
+    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><td>1</td><td>打開看板</td><td>只看到登入畫面，看不到預約</td></tr>
+    <tr><td>2</td><td>用打錯的密碼登入；再用不存在的帳號登入</td><td>兩次都是「帳號或密碼錯誤」（不讓人猜出哪些帳號存在）</td></tr>
+    <tr><td>3</td><td>用正確的帳號密碼登入，查今天</td><td>看到今天的預約；右上角是你的名字</td></tr>
+    <tr><td>4</td><td>重新整理網頁</td><td>還是登入狀態</td></tr>
+    <tr><td>5</td><td>F12 → Application → Cookies；再到 Console 輸入 <code>document.cookie</code></td><td>有 <code>sid</code>，<code>HttpOnly</code> 打勾；<code>document.cookie</code> 看不到它</td></tr>
+    <tr><td>6</td><td>打開教學面板看登入那次</td><td>密碼顯示 <code>••••••</code>；回應沒有密碼雜湊</td></tr>
+    <tr><td>7</td><td>按「登出」，再用 Console 送查詢（AI 會給你指令）</td><td>回到登入畫面；查詢得到 <code>AUTH-401</code></td></tr>
+    <tr><td>8</td><td>連續打錯 5 次，第 6 次用正確密碼</td><td>「登入失敗太多次，請 15 分鐘後再試」。做完重新 <code>npm start</code> 就解鎖</td></tr>
   </table>
-  <div class="note"><p>BFF 不需要 administrator 的密碼：階段三看板改用你自己建的 ECP 帳號登入，讀寫也都用那個帳號。administrator 只用來在 ECP 網頁做設定。</p></div>
-  <h2>做完了</h2>
-  <p>用 <code>/bff-verify</code> 選「建立 ECP 單元」驗收（Codex：貼上 <code>提示詞/驗收.md</code>），結果寫在 <code>驗收檢核表/1_建立ECP單元.md</code>。</p>
-  <p>下一步：<a href="stage2.html">階段二：Sheet 版</a>。</p>
+</section>
+
+<section data-step data-min="15" data-title="第三步：請 AI 做新增、修改、刪除">
+  <h1>第三步：請 AI 做新增、修改、刪除</h1>
+  <div class="meta"></div>
+  <p>做出來的樣子：看板多一個「新增預約」表單；每一筆預約多「修改」「刪除」按鈕和「預約人」；時段和同一間會議室的其他預約重疊時，會擋下來。</p>
+  <figure class="shot"><a href="img/stage2/d1.jpg" target="_blank" rel="noopener"><img src="img/stage2/d1.jpg" alt="看板，紅框標出右上角登入的人和清單的預約人欄，新增的預約顯示預約人「講師」，舊資料顯示「—」" loading="lazy" width="800"></a><figcaption>講師版的畫面。新增的那筆預約人是登入的人，範例資料顯示「—」。</figcaption></figure>
+  <ol class="steps">
+    <li>先停掉 BFF（在跑 <code>npm start</code> 的終端機按 Ctrl+C）。</li>
+    <li>在 Claude Code 輸入：<span class="cp"><code>/bff-sheet-crud</code></span><br>
+      Codex 使用者：貼上 <code>提示詞/3_增刪改.md</code>。</li>
+    <li>AI 會先確認：查詢、登入驗收通過了嗎、Apps Script 是起始包那份 <code>Code.gs</code> 嗎。用範本的話都是「是」。</li>
+    <li>AI 會沿用前兩步的程式，只加新的部分。寫完後重新 <code>npm start</code>，打開網頁、登入。</li>
+  </ol>
+  <h2>預約人為什麼不讓前端填</h2>
+  <p>表單上<strong>沒有</strong>「預約人」欄位。新增時，BFF 從登入狀態知道你是誰，自己填進去。如果讓前端送，懂一點技術的人就能改成別人的名字。</p>
+  <p>試算表「預約」只存帳號（例如 <code>alice</code>），看板上顯示的名字是 BFF 另外去「使用者」查出來、合在一起給前端的。階段三換成 QS 時，預約存在 QS 的「會議室預約」、名字改從 QS 的員工查，BFF 一樣把兩邊合起來。</p>
+  <div class="note"><p>每次新增要經過 Google 好幾次（查會議室、查同一天的預約、寫入、查名字），大約要等幾秒。送出時按鈕會先停用，避免連按送出兩次。</p></div>
+</section>
+
+<section data-step data-min="10" data-title="驗收：新增、修改、刪除">
+  <h1>驗收：新增、修改、刪除</h1>
+  <div class="meta"></div>
+  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「新增修改刪除」，結果寫進 <code>驗收檢核表/3_增刪改.md</code>。先登入，每一項都<strong>同時看網頁和試算表</strong>。</p>
+  <h2>你會做的 6 件事</h2>
+  <table>
+    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><td>1</td><td>查今天，看範例預約的預約人</td><td>「—」（加登入之前的資料）</td></tr>
+    <tr><td>2</td><td>新增一筆今天 16:00–17:00 的預約</td><td>表格出現新的那筆，預約人是你的名字；試算表多一列，編號是新的（例如 <code>B004</code>），「預約人帳號」是你的帳號</td></tr>
+    <tr><td>3</td><td>把那筆改成 17:00–18:00</td><td>表格和試算表的時間都變了；預約人沒變</td></tr>
+    <tr><td>4</td><td>刪除那筆，確認視窗按「確定」</td><td>表格和試算表都不見了</td></tr>
+    <tr><td>5</td><td>在「九樓討論室」新增今天 09:30–10:30（和專案週會重疊）</td><td>「這個時段已經有人預約了」（<code>DATA-409</code>），試算表沒有多一列</td></tr>
+    <tr><td>6</td><td>新增一筆結束時間早於開始時間的預約</td><td>提示時間不正確（<code>DATA-422</code>），試算表沒有多一列</td></tr>
+  </table>
+</section>
+
+<section data-step data-min="2" data-title="這個階段學到什麼">
+  <h1>這個階段學到什麼</h1>
+  <div class="meta"></div>
+  <ul>
+    <li><strong>保管密碼</strong>：通行碼由 BFF 保管（放在 <code>.env</code>），瀏覽器從頭到尾看不到。</li>
+    <li><strong>登入</strong>：密碼只存雜湊、比對在 BFF 做；登入後靠 HttpOnly cookie 認人。登入的人由 BFF 決定，前端不能冒充別人當預約人。</li>
+    <li><strong>合併兩邊的資料</strong>：預約只存帳號，顯示名稱由 BFF 從「使用者」查出來再合在一起。</li>
+    <li><strong>白名單</strong>：前端只能問 BFF 規定好的問題，不能指定要讀哪張工作表。</li>
+    <li><strong>整理資料</strong>：試算表的中文欄名，由 BFF 轉成前端好用的格式。</li>
+    <li><strong>統一錯誤</strong>：不管哪裡出錯，前端都收到同一種格式的錯誤代碼（例如 <code>DATA-409</code>）。</li>
+    <li><strong>業務規則放在 BFF</strong>：登入檢查、主旨長度、時間、衝突檢查都在 BFF 的 service。階段三換成 QS 時，這些規則都不用重寫。</li>
+  </ul>
+  <p>下一步：<a href="stage2.html">階段二：認識 QS、建立單元</a>。想多練習的話，先做下面兩個自我練習。</p>
 </section>
 
 <section data-step data-min="0" data-title="常見問題">
@@ -188,11 +248,133 @@
   <div class="meta"></div>
   <table>
     <tr><th>看到</th><th>原因</th></tr>
-    <tr><td>新增預約時「會議室」選不到東西</td><td>還沒在「會議室」建資料，或實體框沒有選 <code>Demo.MeetingRoom</code></td></tr>
-    <tr><td>新增畫面或清單只看到名稱一個欄位</td><td>新欄位還沒放進「表單類型」「列表類型」的「已選擇欄位」</td></tr>
-    <tr><td>「地點」下拉是空的</td><td>字典沒有字典項，或欄位沒有選「會議室地點」字典</td></tr>
-    <tr><td>編碼或資料庫欄位打錯了</td><td>改成表格上的名稱；改不了就刪掉單元重建。或者階段三告訴 AI 你實際用的名稱</td></tr>
-    <tr><td>想全部重來</td><td><code>重設ECP.cmd</code>（Mac：<code>bash ecp.sh reset</code>），<strong>ECP 裡的資料會全部刪除</strong></td></tr>
+    <tr><td>BFF 不肯啟動，列出缺少的設定</td><td><code>bff/.env</code> 沒建、檔名打錯，或少填一行</td></tr>
+    <tr><td><code>DATA-503</code>、<code>source_auth_failed</code></td><td><code>.env</code> 的通行碼和指令碼屬性不一樣；或「誰可以存取」不是「所有人」</td></tr>
+    <tr><td><code>DATA-503</code>、<code>source_unavailable</code></td><td>網址貼錯、網路不通，或 Google 暫時沒回應（稍等再試）</td></tr>
+    <tr><td><code>DATA-502</code>、<code>source_bad_response</code></td><td>工作表名稱或第一列欄位名稱和範例不同；或改了 Code.gs 沒部署新版本</td></tr>
+    <tr><td>查得到會議室，預約卻是空的</td><td>試算表時區不是台北，或時間欄是文字不是日期時間</td></tr>
+    <tr><td>登入時一直「帳號或密碼錯誤」</td><td>帳號打錯；密碼雜湊沒有整行貼上（要從 <code>scrypt$</code> 開始到最後）；或「使用者」工作表名稱、欄名不對</td></tr>
+    <tr><td>「登入失敗太多次，請 15 分鐘後再試」</td><td>同一個帳號連錯 5 次會鎖 15 分鐘。等時間到，或重新 <code>npm start</code>（鎖定記在 BFF 記憶體裡）</td></tr>
+    <tr><td>重開 BFF 後要重新登入</td><td>正常：登入狀態記在 BFF 記憶體裡。登入 8 小時後也要重新登入</td></tr>
+    <tr><td><code>npm run hash-password</code> 說「請在自己的終端機直接執行」</td><td>你是請 AI 執行，或用管線傳入密碼。請自己打開終端機執行</td></tr>
+    <tr><td>隔天接著做，不知道做到哪一步</td><td>跟 AI 說 <span class="cp"><code>請查看目前專案中的內容，告訴我應該如何開始</code></span>。AI 會讀程式判斷做到哪，告訴你下一個指令</td></tr>
+    <tr><td>落後了，或程式改壞了、回不去</td><td>不用重新開始。重新輸入那一步的指令：前一步沒做，AI 會請你先做；這一步做過或改壞了，AI 會檢查缺什麼，你同意後只補缺的。真的不行，再跟 AI 說「整個重做這一步」</td></tr>
+    <tr><td>AI 說用量到上限了</td><td>先讀自己已經完成的程式、做還沒做的驗收；等額度恢復，再輸入同一個指令接著做</td></tr>
   </table>
+  <h2>改了 Apps Script 之後</h2>
+  <p>改完儲存後，要 <span class="path">部署 → 管理部署作業 → 編輯（鉛筆）→ 版本：新版本 → 部署</span>。不這樣做的話，網址背後跑的還是舊版程式。網址不會變，<code>.env</code> 不用改。</p>
+</section>
+
+<section data-step data-optional data-min="10" data-title="自我練習一：自己建試算表">
+  <h1>自我練習一：自己建試算表 <span class="optional">選做</span></h1>
+  <div class="meta"></div>
+  <p>範本是怎麼做出來的？這個練習從空白試算表開始，自己匯入資料、貼上 Apps Script，再部署一次。</p>
+  <ol class="steps">
+    <li>打開 <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> 建立空白試算表，命名為「會議室預約（練習）」。</li>
+    <li><span class="path">檔案 → 匯入 → 上傳</span>，選起始包 <code>sheet/</code> 資料夾裡的 <code>會議室.csv</code>，匯入位置選<strong>「插入新工作表」</strong>。</li>
+    <li>同樣方法匯入 <code>預約.csv</code>、<code>使用者.csv</code>。</li>
+    <li>刪掉原本空白的「工作表1」。確認下方的工作表名稱剛好是 <span class="cp"><code>會議室</code></span>、<span class="cp"><code>預約</code></span>、<span class="cp"><code>使用者</code></span>（一個字都不能差）。</li>
+    <li>時區設成台北、「預約」的時間欄設成日期時間（和「複製試算表範本」一樣）。</li>
+    <li><span class="path">擴充功能 → Apps Script</span>，刪掉編輯器裡原本的內容，把下面的程式整份貼上，按儲存（磁碟片圖示）：
+      <div class="cp block pre"><code><!-- include-code: Code.gs --></code></div>
+    </li>
+    <li>照「產生通行碼」「部署成網頁 API」設定通行碼、部署。通行碼可以沿用原本那串。</li>
+    <li>把你的測試帳號那一列複製到這份的「使用者」。</li>
+    <li>把 <code>bff/.env</code> 的 <code>SHEET_API_URL=</code> 換成這份的 <code>/exec</code> 網址，重新 <code>npm start</code>，看板會改讀這份試算表。</li>
+  </ol>
+  <h2>想一想</h2>
+  <ul>
+    <li><code>預約.csv</code> 裡的 <code>=TODAY()+TIME(9,0,0)</code> 是什麼意思？為什麼範例每天打開都是「今天」？</li>
+    <li>Apps Script 開頭的 <code>SHEETS</code> 只列了三張工作表。如果試算表多一張「員工」，BFF 讀得到嗎？</li>
+    <li>Apps Script 只有「用一個帳號查一列」的 <code>findUser</code>，沒有「列出所有使用者」。為什麼故意不做？</li>
+    <li>為什麼通行碼放在「指令碼屬性」，而不是直接寫在程式裡？</li>
+  </ul>
+</section>
+
+<section data-step data-optional data-min="30" data-title="自我練習二：不用指令，自己做 BFF">
+  <h1>自我練習二：不用指令，自己做 BFF <span class="optional">選做</span></h1>
+  <div class="meta"></div>
+  <p>前面是用 <code>/bff-sheet-query</code> 這類指令，AI 照講師寫好的規範做事。這個練習<strong>不用指令、不給規範</strong>，你用自己的話告訴 AI 要做什麼。做完再和課堂版比一比：哪些事情你沒講，AI 就沒做？</p>
+
+  <h2>1. 準備一個空資料夾</h2>
+  <ol class="steps">
+    <li>建一個新資料夾，例如 <code>my-bff</code>（不要放在起始包裡面，也不要複製 <code>AGENTS.md</code> 和 <code>.claude/</code>）。</li>
+    <li>在 <code>my-bff</code> 裡建 <code>.claude/settings.json</code>，內容如下。這會讓 Claude Code 不去讀取或修改 <code>.env</code>（原因見「填寫 bff/.env」）：
+      <div class="cp block"><code>{ "permissions": { "deny": ["Read(**/.env)", "Edit(**/.env)"] } }</code></div>
+      Codex 沒有這個設定，用 Codex 的人要在提示詞裡明講「不要讀取 .env」。</li>
+    <li>把起始包的 <code>bff/.env</code> 複製到 <code>my-bff/.env</code>。</li>
+    <li>用 Claude Code 打開 <code>my-bff</code>。</li>
+  </ol>
+
+  <h2>2. 分幾次跟 AI 說</h2>
+  <p>一次講完 AI 容易漏東西。建議照下面的順序，一次講一件事，每次做完先試試看。每一段都先自己寫寫看，卡住再打開參考提示詞。</p>
+
+  <h3>① 說清楚要做什麼</h3>
+  <p>要講到：做什麼看板、使用者怎麼操作、架構（瀏覽器 → BFF → Apps Script）、用什麼技術。</p>
+  <details><summary>參考提示詞</summary>
+    <div class="cp block pre"><code>我要做一個「會議室預約看板」：使用者在網頁選一個日期，看到那天所有會議室的預約（時間、會議室、主旨），依開始時間排序。
+
+架構：瀏覽器 → BFF → Google Apps Script（資料在 Google 試算表）。
+- 瀏覽器只呼叫 BFF，不直接呼叫 Apps Script。
+- BFF 用 Node.js + Express，對前端提供 GraphQL（POST /graphql）。
+- 前端用純 HTML、CSS、JavaScript，由 BFF 一起提供。
+
+先不要寫程式，先告訴我你打算建哪些檔案、各負責什麼。</code></div>
+  </details>
+
+  <h3>② 告訴 AI 資料來源長什麼樣子</h3>
+  <p>AI 不知道你的 Apps Script 怎麼呼叫。把下面這些<strong>公開資訊</strong>告訴它（網址和通行碼不用給，叫它從 <code>.env</code> 讀）。</p>
+  <details><summary>參考提示詞</summary>
+    <div class="cp block pre"><code>資料來源是 Google Apps Script 網頁 API：
+- 網址和通行碼在 .env 的 SHEET_API_URL、SHEET_API_TOKEN。不要讀 .env，用 process.env 取得。
+- 呼叫方式：POST 網址，Content-Type: application/json，通行碼放在本文的 token（不要放網址）。
+- 查會議室：{ "token": "...", "action": "rooms" }
+- 查預約：{ "token": "...", "action": "bookings", "from": "2026-11-24 00:00", "to": "2026-11-24 23:59" }
+- 成功回應：{ "ok": true, "data": { "records": [ { 欄位名稱: 值 } ], "truncated": false } }
+- 失敗回應：{ "ok": false, "code": "unauthorized" }
+- 會議室欄位：編號、名稱、地點、樓層。預約欄位：編號、主旨、會議室編號、開始時間、結束時間。
+- 時間格式是 "YYYY-MM-DD HH:mm"。
+
+請 BFF 把中文欄位轉成英文名稱，預約要帶出會議室的名稱、地點、樓層。</code></div>
+  </details>
+
+  <h3>③ 說出安全要求</h3>
+  <p>這是最容易忘的一段。想想看：通行碼放哪裡？前端能不能指定要讀哪張工作表？出錯時要給前端看什麼？</p>
+  <details><summary>參考提示詞</summary>
+    <div class="cp block pre"><code>請遵守這些安全要求：
+1. 通行碼只從環境變數讀，不能出現在程式、前端、網址、log、錯誤訊息裡。
+2. 設定缺少或格式不對時，BFF 拒絕啟動，用中文說明要補什麼（不要印出秘密的值）。
+3. 前端不能指定要讀哪張工作表或哪個動作，BFF 只提供固定的查詢。
+4. 檢查前端送來的日期格式，不對就回錯誤，不要呼叫 Apps Script。
+5. 錯誤統一回傳 { code, requestId }，不要把 Apps Script 的原始錯誤或堆疊送給前端。
+6. 前端顯示資料用 textContent，不要用 innerHTML。
+7. 前端送 GraphQL 時，使用者輸入放在 variables，不要拼進查詢字串。
+8. 不要用假資料，連不到就回錯誤。</code></div>
+  </details>
+
+  <h3>④ 請 AI 說明和測試</h3>
+  <details><summary>參考提示詞</summary>
+    <div class="cp block pre"><code>寫完後：
+1. 用 node:test 寫幾個不需要連網路的測試（例如日期檢查、欄位轉換），並執行給我看結果。
+2. 用條列告訴我每個檔案負責什麼。
+3. 告訴我怎麼啟動、打開哪個網址。</code></div>
+  </details>
+
+  <h2>3. 自己檢查</h2>
+  <table>
+    <tr><th>#</th><th>怎麼檢查</th><th>應該是</th></tr>
+    <tr><td>1</td><td>打開看板查今天</td><td>看得到預約，依時間排序</td></tr>
+    <tr><td>2</td><td>F12 → Network，看瀏覽器送出的請求</td><td>只呼叫 <code>/graphql</code>，找不到通行碼和 Apps Script 網址</td></tr>
+    <tr><td>3</td><td>把 <code>.env</code> 改名，再啟動 BFF</td><td>拒絕啟動，中文說明缺什麼（記得改回來）</td></tr>
+    <tr><td>4</td><td>查一個錯的日期（例如 <code>2026-13-01</code>）</td><td>回錯誤代碼，沒有原始錯誤或堆疊</td></tr>
+    <tr><td>5</td><td>在專案裡搜尋 <code>innerHTML</code> 和你的通行碼開頭幾個字</td><td>都找不到</td></tr>
+  </table>
+
+  <h2>想一想</h2>
+  <ul>
+    <li>你的版本和課堂版（起始包的 <code>AGENTS.md</code>）比，少了哪些規則？</li>
+    <li>如果第 ③ 段完全不講，AI 做出來的會有哪些問題？</li>
+    <li>做得順的話，用同樣的方法請 AI 加上登入、新增、修改、刪除。登入要講清楚：密碼只存雜湊、cookie 設 HttpOnly、連錯要鎖、預約人由 BFF 填。</li>
+  </ul>
 </section>
 

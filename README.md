@@ -6,9 +6,9 @@ GitHub Pages 靜態網站，放學員看的操作說明。網址：<https://tama
 |---|---|
 | `index.html` | 首頁：課前準備、三個階段、補充 |
 | `stage0.html` | 課前準備 |
-| `stage1.html` | 階段一：建立 ECP 單元 |
+| `stage1.html` | 階段一：建立 QS 單元 |
 | `stage2.html` | 階段二：Sheet 版（準備、查詢、登入、新增修改刪除、自我練習） |
-| `stage3.html` | 階段三：改接 ECP |
+| `stage3.html` | 階段三：改接 QS |
 | `stage4.html` | 補充：軟體開發不只有寫程式 |
 
 ## 怎麼改
@@ -19,4 +19,4 @@ GitHub Pages 靜態網站，放學員看的操作說明。網址：<https://tama
 2. 執行 `node build.mjs`。
 3. commit、push，大約 1 分鐘後網站更新。
 
-這個 repo 是**公開**的：不要放密碼、通行碼、ECP 安裝檔或授權。
+這個 repo 是**公開**的：不要放密碼、通行碼、QS 安裝檔或授權。

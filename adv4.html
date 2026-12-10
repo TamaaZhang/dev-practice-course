@@ -184,32 +184,32 @@ a.btn:hover { text-decoration: none; }
 <section data-step data-min="5" data-title="概覽">
   <h1>概覽</h1>
   <div class="meta"></div>
-  <p>前三個階段做完、還有時間再做這一段。工作檯多兩個分頁：<strong>打卡</strong>（上下班卡、忘了打的預補卡）和<strong>加班</strong>（申請加班、打加班卡）。這一段用的是 ECP 的另一個模組，資料和流程都和任務不一樣，正好練習「先看懂 ECP 怎麼做，再請 AI 照著做」。</p>
+  <p>前三個階段做完、還有時間再做這一段。工作檯多兩個分頁：<strong>打卡</strong>（上下班卡、忘了打的預補卡）和<strong>加班</strong>（申請加班、打加班卡）。這一段用的是 QS 的另一個模組，資料和流程都和任務不一樣，正好練習「先看懂 QS 怎麼做，再請 AI 照著做」。</p>
   <table>
     <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
-    <tr><td>ECP 的打卡和加班</td><td>看懂打卡、預補卡、加班申請各走什麼流程、誰審核</td><td>你</td></tr>
+    <tr><td>QS 的打卡和加班</td><td>看懂打卡、預補卡、加班申請各走什麼流程、誰審核</td><td>你</td></tr>
     <tr><td>請 AI 做打卡與加班</td><td><code>/wb-clock</code></td><td class="nw">AI 寫程式，你驗收</td></tr>
     <tr><td>驗收：打卡、預補卡</td><td>打卡、遲到或提早的確認、預補卡送審</td><td>你</td></tr>
     <tr><td>驗收：加班</td><td>申請、核准、預補加班卡、確認實際時數</td><td>你</td></tr>
-    <tr><td>看懂程式 <span class="optional">選做</span></td><td>請 AI 帶你看 ECP 回應怎麼翻成畫面上的結果</td><td>你</td></tr>
+    <tr><td>看懂程式 <span class="optional">選做</span></td><td>請 AI 帶你看 QS 回應怎麼翻成畫面上的結果</td><td>你</td></tr>
   </table>
   <h2>開始前</h2>
   <ul>
     <li>階段三「備註、附件、工時」驗收通過。</li>
-    <li>教材包的 ECP 已經有打卡和請假模組；你照進階準備建的帳號，打卡資料（班別、工時設定檔、假別設定檔、員工類型）已經自動帶好預設值，可以直接打卡。</li>
+    <li>教材包的 QS 已經有打卡和請假模組；你照進階準備建的帳號，打卡資料（班別、工時設定檔、假別設定檔、員工類型）已經自動帶好預設值，可以直接打卡。</li>
     <li>知道 administrator 的密碼：預補卡和加班申請由 administrator 審核。</li>
   </ul>
 </section>
 
-<section data-step data-min="15" data-title="ECP 的打卡和加班">
-  <h1>ECP 的打卡和加班</h1>
+<section data-step data-min="15" data-title="QS 的打卡和加班">
+  <h1>QS 的打卡和加班</h1>
   <div class="meta"></div>
   <h2>三種卡、一種申請</h2>
   <table>
-    <tr><th>要做的事</th><th>ECP 怎麼處理</th><th>要審核嗎</th></tr>
-    <tr><td>打上下班卡</td><td>時間用 ECP 伺服器的時間；是上班卡還是下班卡，ECP 依你的班別判斷。遲到、還沒到下班時間，ECP 會先要你確認</td><td class="nw">不用</td></tr>
+    <tr><th>要做的事</th><th>QS 怎麼處理</th><th>要審核嗎</th></tr>
+    <tr><td>打上下班卡</td><td>時間用 QS 伺服器的時間；是上班卡還是下班卡，QS 依你的班別判斷。遲到、還沒到下班時間，QS 會先要你確認</td><td class="nw">不用</td></tr>
     <tr><td>預補卡</td><td>忘了打卡時，補上當時的時間和原因</td><td class="nw">要，administrator</td></tr>
-    <tr><td>加班申請</td><td>在 ECP 是「補休／加班費申請單」，選補休或加班費、類別、起訖時間、目的</td><td class="nw">要，兩關</td></tr>
+    <tr><td>加班申請</td><td>在 QS 是「補休／加班費申請單」，選補休或加班費、類別、起訖時間、目的</td><td class="nw">要，兩關</td></tr>
     <tr><td>加班卡</td><td>只能打在<strong>已核准</strong>的加班申請上；加班時直接打，忘了打就預補（預補要審核）</td><td class="nw">預補的要</td></tr>
   </table>
   <h2>加班的一生</h2>
@@ -218,11 +218,11 @@ a.btn:hover { text-decoration: none; }
     <tr><td>1</td><td>你</td><td>加班 → 申請加班</td><td>填補休或加班費、類別、起訖時間、目的</td><td class="nw">審核中</td></tr>
     <tr><td>2</td><td>administrator</td><td>待辦：核准申請</td><td>按「同意」</td><td class="nw">已核准，加班後打卡</td></tr>
     <tr><td>3</td><td>你</td><td>加班 → 那一列</td><td>加班時打加班上班卡、下班卡；忘了打就預補</td><td class="nw">已核准，加班後打卡</td></tr>
-    <tr><td>4</td><td>administrator</td><td>待辦：預補卡</td><td>預補的卡要同意，ECP 才用它算實際時數</td><td class="nw">（顯示實際時數）</td></tr>
+    <tr><td>4</td><td>administrator</td><td>待辦：預補卡</td><td>預補的卡要同意，QS 才用它算實際時數</td><td class="nw">（顯示實際時數）</td></tr>
     <tr><td>5</td><td>administrator</td><td>待辦：確認實際時數</td><td>按「同意」</td><td class="nw">完成</td></tr>
   </table>
   <p>選「加班費」的申請，第 5 步之後還有一關「加班費審核」，一樣是 administrator 按「同意」。</p>
-  <div class="note"><p>工作日 9～18 點是上班時間，不能申請加班，也不能在這段時間打加班卡。這是 ECP 加班申請畫面本來就有的檢查，工作檯照做一樣的。上課時間通常在 9～18 點內，所以驗收用<strong>預補加班卡</strong>；下班後直接打加班卡，回家可以自己試。</p></div>
+  <div class="note"><p>工作日 9～18 點是上班時間，不能申請加班，也不能在這段時間打加班卡。這是 QS 加班申請畫面本來就有的檢查，工作檯照做一樣的。上課時間通常在 9～18 點內，所以驗收用<strong>預補加班卡</strong>；下班後直接打加班卡，回家可以自己試。</p></div>
   <h2>每一關有哪些按鈕</h2>
   <table>
     <tr><th>單據</th><th>關卡</th><th>按鈕</th></tr>
@@ -241,10 +241,10 @@ a.btn:hover { text-decoration: none; }
     <li>先停掉 BFF（Ctrl+C）。</li>
     <li>在 Claude Code 輸入：<span class="cp"><code>/wb-clock</code></span></li>
     <li>AI 會先確認階段三驗收過了。</li>
-    <li>AI 會在 BFF 加上打卡、打卡紀錄、預補卡、加班申請、加班卡，以及把 ECP 各種回應翻成「完成／要確認／錯誤」的規則；前端加上「打卡」「加班」兩個分頁，待辦認得預補卡和加班申請的關卡。</li>
+    <li>AI 會在 BFF 加上打卡、打卡紀錄、預補卡、加班申請、加班卡，以及把 QS 各種回應翻成「完成／要確認／錯誤」的規則；前端加上「打卡」「加班」兩個分頁，待辦認得預補卡和加班申請的關卡。</li>
     <li>寫完後 <span class="cp"><code>npm test</code></span> 全部通過，再 <span class="cp"><code>npm start</code></span>，重新登入。</li>
   </ol>
-  <div class="note"><p>ECP 的打卡 API 不是回「成功／失敗」，而是用不同的欄位名稱代表不同情況（例如「遲到幾分鐘」「已經打過之後的卡」「還沒設定班別」）。AI 會把這些情況整理成一張對照表，畫面上看到的每一句話都來自這張表。</p></div>
+  <div class="note"><p>QS 的打卡 API 不是回「成功／失敗」，而是用不同的欄位名稱代表不同情況（例如「遲到幾分鐘」「已經打過之後的卡」「還沒設定班別」）。AI 會把這些情況整理成一張對照表，畫面上看到的每一句話都來自這張表。</p></div>
 </section>
 
 <section data-step data-min="30" data-title="驗收：打卡、預補卡">
@@ -260,7 +260,7 @@ a.btn:hover { text-decoration: none; }
     <tr><td>5</td><td>administrator：待辦 → 那張預補卡按「同意」</td><td>你的紀錄變成「審核通過」</td></tr>
   </table>
   <figure class="shot"><a href="img/adv/30-clock.jpg" target="_blank" rel="noopener"><img src="img/adv/30-clock.jpg" alt="打卡分頁：左邊是這個月的打卡紀錄，有上班、下班、預補上班、預補加班上下班，狀態有完成、審核通過、審核中；右邊是打卡按鈕和預補卡表單" loading="lazy" width="800"></a><figcaption>打卡分頁。預補卡記在補的那一天，所以 12/3 那張雖然是今天送的，排在 12/3。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/31-clock-confirm.jpg" target="_blank" rel="noopener"><img src="img/adv/31-clock-confirm.jpg" alt="確認框：還沒到下班時間，現在打下班卡會記成提早下班。要照打嗎？按鈕：照打下班卡、取消" loading="lazy" width="400"></a><figcaption>第 2 項：ECP 要確認時，工作檯先問你，同意才真的寫入。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/31-clock-confirm.jpg" target="_blank" rel="noopener"><img src="img/adv/31-clock-confirm.jpg" alt="確認框：還沒到下班時間，現在打下班卡會記成提早下班。要照打嗎？按鈕：照打下班卡、取消" loading="lazy" width="400"></a><figcaption>第 2 項：QS 要確認時，工作檯先問你，同意才真的寫入。</figcaption></figure>
   <figure class="shot"><a href="img/adv/32-makeup-form.jpg" target="_blank" rel="noopener"><img src="img/adv/32-makeup-form.jpg" alt="預補卡表單：補哪一張、日期、時間、原因，送出預補卡" loading="lazy" width="800"></a><figcaption>第 3 項：預補卡表單。</figcaption></figure>
   <figure class="shot"><a href="img/adv/34-admin-todos.jpg" target="_blank" rel="noopener"><img src="img/adv/34-admin-todos.jpg" alt="administrator 的待辦：一張加班申請（核准申請，同意、退回、不同意）和一張預補卡（管理者審核，同意、退回）" loading="lazy" width="800"></a><figcaption>第 5 項：administrator 的待辦，預補卡和加班申請都在這裡處理。</figcaption></figure>
   <figure class="shot"><a href="img/adv/33-makeup-approved.jpg" target="_blank" rel="noopener"><img src="img/adv/33-makeup-approved.jpg" alt="打卡紀錄：預補上班、預補下班都是審核通過" loading="lazy" width="800"></a><figcaption>同意之後，紀錄變成「審核通過」。</figcaption></figure>
@@ -282,17 +282,17 @@ a.btn:hover { text-decoration: none; }
     <tr><td>13</td><td>administrator：待辦 → 加班申請「確認實際時數」按「同意」</td><td>你的申請變成「完成」；「打卡」分頁看得到「預補加班上班」「預補加班下班」</td></tr>
   </table>
   <figure class="shot"><a href="img/adv/35-overtime-form.jpg" target="_blank" rel="noopener"><img src="img/adv/35-overtime-form.jpg" alt="加班分頁右邊的申請表單：加班換補休、類別、開始、結束、加班目的" loading="lazy" width="800"></a><figcaption>第 7 項：申請表單。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/37-overtime-in-work-hours.jpg" target="_blank" rel="noopener"><img src="img/adv/37-overtime-in-work-hours.jpg" alt="錯誤提示：這段時間碰到工作日的上班時間（9～18 點），不算加班" loading="lazy" width="800"></a><figcaption>第 6 項：碰到上班時間，BFF 擋下來，不送 ECP。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/37-overtime-in-work-hours.jpg" target="_blank" rel="noopener"><img src="img/adv/37-overtime-in-work-hours.jpg" alt="錯誤提示：這段時間碰到工作日的上班時間（9～18 點），不算加班" loading="lazy" width="800"></a><figcaption>第 6 項：碰到上班時間，BFF 擋下來，不送 QS。</figcaption></figure>
   <figure class="shot"><a href="img/adv/36-overtime-applied.jpg" target="_blank" rel="noopener"><img src="img/adv/36-overtime-applied.jpg" alt="加班申請清單：新的一列，補休、逾時工作、2.5 小時、審核中" loading="lazy" width="800"></a><figcaption>第 7 項：送出後，等 administrator 核准。</figcaption></figure>
   <figure class="shot"><a href="img/adv/38-overtime-makeup-form.jpg" target="_blank" rel="noopener"><img src="img/adv/38-overtime-makeup-form.jpg" alt="已核准的加班申請那一列：打加班上班卡、打加班下班卡按鈕，展開的預補加班卡表單" loading="lazy" width="800"></a><figcaption>第 11 項：已核准的申請才有打卡按鈕和預補表單。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/39-overtime-punched.jpg" target="_blank" rel="noopener"><img src="img/adv/39-overtime-punched.jpg" alt="加班申請：申請 2.5 小時，實際 2.7 小時，狀態已核准，加班後打卡" loading="lazy" width="800"></a><figcaption>第 12 項：預補卡核准後，ECP 依打卡時間算出實際時數。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/39-overtime-punched.jpg" target="_blank" rel="noopener"><img src="img/adv/39-overtime-punched.jpg" alt="加班申請：申請 2.5 小時，實際 2.7 小時，狀態已核准，加班後打卡" loading="lazy" width="800"></a><figcaption>第 12 項：預補卡核准後，QS 依打卡時間算出實際時數。</figcaption></figure>
   <figure class="shot"><a href="img/adv/40-overtime-done.jpg" target="_blank" rel="noopener"><img src="img/adv/40-overtime-done.jpg" alt="加班申請：狀態完成，打卡按鈕不見了" loading="lazy" width="800"></a><figcaption>第 13 項：確認實際時數後，申請完成。</figcaption></figure>
-  <h2>在 ECP 網頁對照</h2>
-  <p>用你的帳號登入 ECP 網頁：</p>
+  <h2>在 QS 網頁對照</h2>
+  <p>用你的帳號登入 QS 網頁：</p>
   <table>
-    <tr><th>工作檯</th><th>ECP 網頁</th></tr>
+    <tr><th>工作檯</th><th>QS 網頁</th></tr>
     <tr><td>打卡紀錄、預補卡、加班卡</td><td><span class="path">辦公自動化 → 出勤作業 → 出勤打卡</span></td></tr>
-    <tr><td>加班申請</td><td><span class="path">辦公自動化 → 出勤作業 → 請(休)假單</span>（加班申請在 ECP 叫「補休單」）</td></tr>
+    <tr><td>加班申請</td><td><span class="path">辦公自動化 → 出勤作業 → 請(休)假單</span>（加班申請在 QS 叫「補休單」）</td></tr>
   </table>
 </section>
 
@@ -300,7 +300,7 @@ a.btn:hover { text-decoration: none; }
   <h1>看懂程式</h1>
   <div class="meta"></div>
   <ul>
-    <li><span class="cp"><code>ECP 打卡 API 回的各種情況，在哪裡翻成「完成／要確認／錯誤」？如果 ECP 回了一個表上沒有的情況會怎樣？</code></span></li>
+    <li><span class="cp"><code>QS 打卡 API 回的各種情況，在哪裡翻成「完成／要確認／錯誤」？如果 QS 回了一個表上沒有的情況會怎樣？</code></span></li>
     <li><span class="cp"><code>遲到要確認時，前端和 BFF 各送了幾次請求？第二次多帶了什麼？</code></span></li>
     <li><span class="cp"><code>打卡紀錄為什麼要用「員工」查，而任務、工時用「職務」？</code></span></li>
     <li><span class="cp"><code>「9～18 點不能申請加班」這個規則從哪裡來？工作檯怎麼知道哪一天是工作日？</code></span></li>
@@ -313,11 +313,11 @@ a.btn:hover { text-decoration: none; }
   <div class="meta"></div>
   <table>
     <tr><th>看到</th><th>原因</th></tr>
-    <tr><td>「這台 ECP 沒有裝打卡模組」</td><td>連到的不是教材包的 ECP（例如 <code>.env</code> 的 <code>ECP_BASE_URL</code> 指到別台），或 ECP 是舊版教材包。確認用的是進階教材包的 ECP</td></tr>
-    <tr><td>「你的帳號還沒設定好打卡」</td><td>ECP 裡你的員工資料缺班別、一般員工設定檔、假別設定檔或員工類型。用 administrator 打開「組織架構 → 員工 → 你的名字」，把這幾欄補上（課程用「一般員工」「課程通用工時」「課程通用假別」「正式職務」），保存後重新登入工作檯</td></tr>
-    <tr><td>「你已經打過這個時間之後的卡了」</td><td>今天已經有下班卡（或更晚的卡），ECP 不讓你再打比它早的卡</td></tr>
-    <tr><td>送出預補卡或加班申請時，「流程的下一關找不到審核人」</td><td>審核人是 ECP 角色「租戶管理員」的成員，教材包的 ECP 已經把 administrator 加進去，所以通常是連到別台 ECP 才會遇到。真的要加：用 administrator 打開「系統管理 → 基礎設定 → 組織架構 → 角色」的「租戶管理員」，把系統管理員加進成員</td></tr>
-    <tr><td>打卡紀錄的遲到欄位是空的</td><td>ECP 不會在打卡紀錄填遲到分鐘數，工作檯也就不顯示；遲到只在打卡當下的確認框看得到</td></tr>
+    <tr><td>「這台 QS 沒有裝打卡模組」</td><td>連到的不是教材包的 QS（例如 <code>.env</code> 的 <code>QS_BASE_URL</code> 指到別台），或 QS 是舊版教材包。確認用的是進階教材包的 QS</td></tr>
+    <tr><td>「你的帳號還沒設定好打卡」</td><td>QS 裡你的員工資料缺班別、一般員工設定檔、假別設定檔或員工類型。用 administrator 打開「組織架構 → 員工 → 你的名字」，把這幾欄補上（課程用「一般員工」「課程通用工時」「課程通用假別」「正式職務」），保存後重新登入工作檯</td></tr>
+    <tr><td>「你已經打過這個時間之後的卡了」</td><td>今天已經有下班卡（或更晚的卡），QS 不讓你再打比它早的卡</td></tr>
+    <tr><td>送出預補卡或加班申請時，「流程的下一關找不到審核人」</td><td>審核人是 QS 角色「租戶管理員」的成員，教材包的 QS 已經把 administrator 加進去，所以通常是連到別台 QS 才會遇到。真的要加：用 administrator 打開「系統管理 → 基礎設定 → 組織架構 → 角色」的「租戶管理員」，把系統管理員加進成員</td></tr>
+    <tr><td>打卡紀錄的遲到欄位是空的</td><td>QS 不會在打卡紀錄填遲到分鐘數，工作檯也就不顯示；遲到只在打卡當下的確認框看得到</td></tr>
     <tr><td>加班申請一直是「已核准，加班後打卡」</td><td>還沒打加班卡，或預補卡還沒被同意，或 administrator 還沒「確認實際時數」</td></tr>
   </table>
 </section>

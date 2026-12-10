@@ -184,18 +184,18 @@ a.btn:hover { text-decoration: none; }
 <section data-step data-min="5" data-title="概覽">
   <h1>概覽</h1>
   <div class="meta"></div>
-  <p>這個階段做出工作檯的骨架：用<strong>自己的 ECP 帳號</strong>登入，看到自己看得到的專案、專案裡的里程碑和任務、分派給自己的任務，還有 ECP 交給自己的待辦。這個階段<strong>只讀不寫</strong>。</p>
+  <p>這個階段做出工作檯的骨架：用<strong>自己的 QS 帳號</strong>登入，看到自己看得到的專案、專案裡的里程碑和任務、分派給自己的任務，還有 QS 交給自己的待辦。這個階段<strong>只讀不寫</strong>。</p>
   <table>
     <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
     <tr><td>為什麼用自己的登入</td><td>看懂登入之後，BFF 記住了什麼、瀏覽器拿到什麼</td><td>你</td></tr>
     <tr><td>請 AI 做登入與查詢</td><td><code>/wb-login</code></td><td class="nw">AI 寫程式，你驗收</td></tr>
-    <tr><td>驗收</td><td>用自己的帳號登入，對照 ECP 網頁</td><td>你</td></tr>
+    <tr><td>驗收</td><td>用自己的帳號登入，對照 QS 網頁</td><td>你</td></tr>
     <tr><td>看懂程式 <span class="optional">選做</span></td><td>請 AI 帶你看身分查詢和錯誤代碼</td><td>你</td></tr>
   </table>
   <h2>開始前</h2>
   <ul>
-    <li>「進階準備」做完：ECP 有你的學員帳號（有職務）和測試專案，起始包的 <code>bff/.env</code> 有 <code>ECP_BASE_URL</code>。</li>
-    <li>本地 ECP 已啟動，你能用自己的帳號登入 ECP 網頁。</li>
+    <li>「進階準備」做完：QS 有你的學員帳號（有職務）和測試專案，起始包的 <code>bff/.env</code> 有 <code>QS_BASE_URL</code>。</li>
+    <li>本地 QS 已啟動，你能用自己的帳號登入 QS 網頁。</li>
   </ul>
 </section>
 
@@ -204,21 +204,21 @@ a.btn:hover { text-decoration: none; }
   <div class="meta"></div>
   <p>你在工作檯輸入帳號密碼後，發生這幾件事：</p>
   <ol class="steps">
-    <li>瀏覽器把帳密送給 BFF，BFF <strong>轉給 ECP</strong> 登入（<code>Qs.OnlineUser.login</code>）。帳密只用這一次，不記進 log、不存。</li>
-    <li>ECP 回一個登入憑證（<code>JSESSIONID</code>）。BFF 把它記在<strong>自己的記憶體</strong>，不給瀏覽器。</li>
-    <li>BFF 問 ECP「目前登入的是誰」，拿到你的<strong>職務、部門、名字</strong>。之後建任務、報工時，負責人就填這個職務。</li>
-    <li>BFF 給瀏覽器一個隨機的號碼牌 <code>wb_sid</code>（HttpOnly，網頁程式讀不到）。之後每個請求，BFF 用號碼牌找出你的 ECP 登入憑證，<strong>用你的身分</strong>去呼叫 ECP。</li>
+    <li>瀏覽器把帳密送給 BFF，BFF <strong>轉給 QS</strong> 登入（<code>Qs.OnlineUser.login</code>）。帳密只用這一次，不記進 log、不存。</li>
+    <li>QS 回一個登入憑證（<code>JSESSIONID</code>）。BFF 把它記在<strong>自己的記憶體</strong>，不給瀏覽器。</li>
+    <li>BFF 問 QS「目前登入的是誰」，拿到你的<strong>職務、部門、名字</strong>。之後建任務、報工時，負責人就填這個職務。</li>
+    <li>BFF 給瀏覽器一個隨機的號碼牌 <code>wb_sid</code>（HttpOnly，網頁程式讀不到）。之後每個請求，BFF 用號碼牌找出你的 QS 登入憑證，<strong>用你的身分</strong>去呼叫 QS。</li>
   </ol>
   <table>
     <tr><th></th><th>初階（會議室看板）</th><th>進階（個人工作檯）</th></tr>
-    <tr><td>BFF 用誰的身分讀寫 ECP</td><td>登入者自己（階段三起）</td><td>一樣，登入者自己</td></tr>
-    <tr><td>讀寫哪些資料</td><td>自己在 QS 建的兩個單元</td><td>ECP 內建的專案、任務、審核流程、打卡</td></tr>
-    <tr><td>誰決定你看得到哪些資料</td><td>ECP：你在「預設角色」勾的權限；BFF 只開放兩個單元</td><td>ECP：專案授權、你的職務；BFF 仍然只開放固定的單元和欄位</td></tr>
+    <tr><td>BFF 用誰的身分讀寫 QS</td><td>登入者自己（階段三起）</td><td>一樣，登入者自己</td></tr>
+    <tr><td>讀寫哪些資料</td><td>自己在 QS 建的兩個單元</td><td>QS 內建的專案、任務、審核流程、打卡</td></tr>
+    <tr><td>誰決定你看得到哪些資料</td><td>QS：你在「預設角色」勾的權限；BFF 只開放兩個單元</td><td>QS：專案授權、你的職務；BFF 仍然只開放固定的單元和欄位</td></tr>
     <tr><td>BFF 要知道你的哪些身分</td><td>職務的編號和名稱（顯示預約人）</td><td>職務、部門、名字（建任務、報工時要填）</td></tr>
     <tr><td><code>bff/.env</code> 有沒有密碼</td><td>沒有</td><td>沒有</td></tr>
     <tr><td>BFF 重開</td><td>要重新登入看板</td><td>一樣要重新登入（登入狀態在記憶體）</td></tr>
   </table>
-  <div class="note"><p>學員帳號沒有權限查 ECP 的「帳號」清單（查了只回空的），看不到自己的帳號對到哪個職務，所以 BFF 不能用查詢的方式找自己是誰，要直接問 ECP「目前登入者資訊」。這是試跑時真的踩到的坑。</p></div>
+  <div class="note"><p>學員帳號沒有權限查 QS 的「帳號」清單（查了只回空的），看不到自己的帳號對到哪個職務，所以 BFF 不能用查詢的方式找自己是誰，要直接問 QS「目前登入者資訊」。這是試跑時真的踩到的坑。</p></div>
 </section>
 
 <section data-step data-min="40" data-title="請 AI 做登入與查詢">
@@ -226,34 +226,34 @@ a.btn:hover { text-decoration: none; }
   <div class="meta"></div>
   <ol class="steps">
     <li>在 Claude Code 輸入：<span class="cp"><code>/wb-login</code></span></li>
-    <li>AI 會先問你三件事：進階準備做完了嗎、你的 ECP 登入名稱是什麼（可以直接說）、測試專案叫什麼。都確認了它才開始寫。</li>
-    <li>AI 每寫完一個檔案會說明它負責什麼。這一步會建立 BFF 的骨架（登入、GraphQL、呼叫 ECP 的連線層）和前端的四個分頁：待辦、我的任務、專案、工時（工時這一步先空著）。</li>
+    <li>AI 會先問你三件事：進階準備做完了嗎、你的 QS 登入名稱是什麼（可以直接說）、測試專案叫什麼。都確認了它才開始寫。</li>
+    <li>AI 每寫完一個檔案會說明它負責什麼。這一步會建立 BFF 的骨架（登入、GraphQL、呼叫 QS 的連線層）和前端的四個分頁：待辦、我的任務、專案、工時（工時這一步先空著）。</li>
     <li>寫完後在 <code>bff</code> 資料夾執行 <span class="cp"><code>npm test</code></span>，全部通過；再執行 <span class="cp"><code>npm start</code></span>，打開 <a href="http://localhost:4200" target="_blank" rel="noopener">http://localhost:4200</a>。</li>
   </ol>
-  <figure class="shot"><a href="img/adv/00-login.jpg" target="_blank" rel="noopener"><img src="img/adv/00-login.jpg" alt="工作檯登入畫面：帳號、密碼和登入按鈕" loading="lazy" width="800"></a><figcaption>登入畫面。用你自己的 ECP 帳號和密碼。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/00-login.jpg" target="_blank" rel="noopener"><img src="img/adv/00-login.jpg" alt="工作檯登入畫面：帳號、密碼和登入按鈕" loading="lazy" width="800"></a><figcaption>登入畫面。用你自己的 QS 帳號和密碼。</figcaption></figure>
 </section>
 
 <section data-step data-min="30" data-title="驗收：登入與查詢">
   <h1>驗收：登入與查詢</h1>
   <div class="meta"></div>
-  <p>輸入 <span class="cp"><code>/wb-verify</code></span>，選「登入與查詢」，結果寫進 <code>驗收檢核表/1_登入與查詢.md</code>。同時開著 ECP 網頁（用你自己的帳號登入），對照資料。</p>
+  <p>輸入 <span class="cp"><code>/wb-verify</code></span>，選「登入與查詢」，結果寫進 <code>驗收檢核表/1_登入與查詢.md</code>。同時開著 QS 網頁（用你自己的帳號登入），對照資料。</p>
   <h2>你會做的 8 件事</h2>
   <table>
     <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
     <tr><td>1</td><td><code>npm start</code>，打開工作檯</td><td>只有登入畫面，看不到任何資料</td></tr>
-    <tr><td>2</td><td>用自己的帳號、故意打錯的密碼登入<strong>一次</strong></td><td>「帳號或密碼不對」。只錯一次就好（ECP 連錯 10 次會鎖帳號）</td></tr>
-    <tr><td>3</td><td>用正確的密碼登入</td><td>右上角是你在 ECP 的名字和部門；先看到「待辦」</td></tr>
-    <tr><td>4</td><td>點「專案」</td><td>只有你在 ECP 看得到的專案（測試專案），狀態是中文</td></tr>
-    <tr><td>5</td><td>點測試專案</td><td>里程碑和任務；任務數和 ECP「任務」列表裡這個專案的一樣</td></tr>
+    <tr><td>2</td><td>用自己的帳號、故意打錯的密碼登入<strong>一次</strong></td><td>「帳號或密碼不對」。只錯一次就好（QS 連錯 10 次會鎖帳號）</td></tr>
+    <tr><td>3</td><td>用正確的密碼登入</td><td>右上角是你在 QS 的名字和部門；先看到「待辦」</td></tr>
+    <tr><td>4</td><td>點「專案」</td><td>只有你在 QS 看得到的專案（測試專案），狀態是中文</td></tr>
+    <tr><td>5</td><td>點測試專案</td><td>里程碑和任務；任務數和 QS「任務」列表裡這個專案的一樣</td></tr>
     <tr><td>6</td><td>點「我的任務」</td><td>執行人是你的任務；還在進行的排前面，已關閉、取消的排後面</td></tr>
     <tr><td>7</td><td>打開最下面「教學用：最近的 GraphQL 請求與回應」</td><td>看得到剛才的查詢和回應；登入那一筆的密碼是 <code>••••••</code></td></tr>
     <tr><td>8</td><td>按「登出」，再按瀏覽器的重新整理</td><td>回到登入畫面</td></tr>
   </table>
   <figure class="shot"><a href="img/adv/01-todos.jpg" target="_blank" rel="noopener"><img src="img/adv/01-todos.jpg" alt="登入後的待辦頁：右上角是學員名字和部門，目前沒有待辦" loading="lazy" width="800"></a><figcaption>第 3 項：登入後先看到「待辦」，右上角是你的名字和部門。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/02-projects.jpg" target="_blank" rel="noopener"><img src="img/adv/02-projects.jpg" alt="專案頁：只列出學員看得到的測試專案" loading="lazy" width="800"></a><figcaption>第 4 項：學員只看得到一個專案。用 administrator 登入會看到更多，這就是 ECP 的權限。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/02-projects.jpg" target="_blank" rel="noopener"><img src="img/adv/02-projects.jpg" alt="專案頁：只列出學員看得到的測試專案" loading="lazy" width="800"></a><figcaption>第 4 項：學員只看得到一個專案。用 administrator 登入會看到更多，這就是 QS 的權限。</figcaption></figure>
   <figure class="shot"><a href="img/adv/03-project.jpg" target="_blank" rel="noopener"><img src="img/adv/03-project.jpg" alt="專案詳情：左邊是里程碑和任務，右邊是建任務的表單" loading="lazy" width="800"></a><figcaption>第 5 項：專案詳情。右邊「在這個專案建任務」是階段二才會做的。</figcaption></figure>
   <figure class="shot"><a href="img/adv/07-my-tasks.jpg" target="_blank" rel="noopener"><img src="img/adv/07-my-tasks.jpg" alt="我的任務：執行中的任務排在前面" loading="lazy" width="800"></a><figcaption>第 6 項：我的任務。你的任務名稱會和圖上不一樣。</figcaption></figure>
-  <div class="note"><p>這一步要特別注意第 4、5 項：工作檯<strong>沒有</strong>寫任何「學員只能看哪些專案」的程式，是 ECP 只回你有權限的資料。用 administrator 登入比較一下就知道。</p></div>
+  <div class="note"><p>這一步要特別注意第 4、5 項：工作檯<strong>沒有</strong>寫任何「學員只能看哪些專案」的程式，是 QS 只回你有權限的資料。用 administrator 登入比較一下就知道。</p></div>
 </section>
 
 <section data-step data-min="15" data-optional data-title="看懂程式">
@@ -263,10 +263,10 @@ a.btn:hover { text-decoration: none; }
   <ul>
     <li><span class="cp"><code>我登入時，密碼經過了哪些程式？哪裡保證它不會被寫進 log？</code></span></li>
     <li><span class="cp"><code>BFF 怎麼知道我是誰？為什麼不用查 Qs.Account？</code></span></li>
-    <li><span class="cp"><code>瀏覽器的 wb_sid 和 ECP 的 JSESSIONID 是什麼關係？為什麼不直接把 JSESSIONID 給瀏覽器？</code></span></li>
-    <li><span class="cp"><code>ECP 回的狀態是簡體的「执行中」，畫面為什麼是繁體的「執行中」？</code></span></li>
+    <li><span class="cp"><code>瀏覽器的 wb_sid 和 QS 的 JSESSIONID 是什麼關係？為什麼不直接把 JSESSIONID 給瀏覽器？</code></span></li>
+    <li><span class="cp"><code>QS 回的狀態是簡體的「执行中」，畫面為什麼是繁體的「執行中」？</code></span></li>
     <li><span class="cp"><code>為什麼查 FStatus$ 的時候，也要同時查 FStatus？</code></span></li>
-    <li><span class="cp"><code>ECP 說我的登入過期了，BFF 怎麼讓畫面回到登入頁？</code></span></li>
+    <li><span class="cp"><code>QS 說我的登入過期了，BFF 怎麼讓畫面回到登入頁？</code></span></li>
   </ul>
 </section>
 
@@ -275,14 +275,14 @@ a.btn:hover { text-decoration: none; }
   <div class="meta"></div>
   <table>
     <tr><th>看到</th><th>原因</th></tr>
-    <tr><td>「這個 ECP 帳號沒有綁定可用的職務」</td><td>帳號的身分只有員工、沒有職務，或職務沒有部門。初階舊步驟建的帳號只有員工；照初階階段三的新步驟重建一個帳號（先職務、再帳號），見進階準備「帳號與測試專案」。也可能是 BFF 用查帳號清單的方式找自己：學員沒有這個權限，要改成問「目前登入者資訊」</td></tr>
-    <tr><td>「帳號或密碼不對」，但 ECP 網頁登得進去</td><td>BFF 的 <code>ECP_BASE_URL</code> 不對（結尾是 <code>/aipower</code>），或 BFF 沒有重開</td></tr>
-    <tr><td>專案頁是空的</td><td>你的帳號在 ECP 看不到任何專案。用同一個帳號登入 ECP 網頁確認；照進階準備「帳號與測試專案」第 2 步，在測試專案的「授權」加上你的職務（查看、修改）</td></tr>
-    <tr><td>狀態顯示成英文代碼（<code>Executing</code>）</td><td>狀態對照表少了這個代碼。把 ECP 下拉選單上的中文告訴 AI，請它補進對照表</td></tr>
+    <tr><td>「這個 QS 帳號沒有綁定可用的職務」</td><td>帳號的身分只有員工、沒有職務，或職務沒有部門。初階舊步驟建的帳號只有員工；照初階階段三的新步驟重建一個帳號（先職務、再帳號），見進階準備「帳號與測試專案」。也可能是 BFF 用查帳號清單的方式找自己：學員沒有這個權限，要改成問「目前登入者資訊」</td></tr>
+    <tr><td>「帳號或密碼不對」，但 QS 網頁登得進去</td><td>BFF 的 <code>QS_BASE_URL</code> 不對（結尾是 <code>/aipower</code>），或 BFF 沒有重開</td></tr>
+    <tr><td>專案頁是空的</td><td>你的帳號在 QS 看不到任何專案。用同一個帳號登入 QS 網頁確認；照進階準備「帳號與測試專案」第 2 步，在測試專案的「授權」加上你的職務（查看、修改）</td></tr>
+    <tr><td>狀態顯示成英文代碼（<code>Executing</code>）</td><td>狀態對照表少了這個代碼。把 QS 下拉選單上的中文告訴 AI，請它補進對照表</td></tr>
     <tr><td>負責人、專案名稱是空的</td><td>查 <code>$</code> 結尾的欄位時沒有一起查原欄位（例如只查 <code>FUserId$</code> 沒查 <code>FUserId</code>）</td></tr>
     <tr><td>過一陣子沒動，點什麼都回到登入頁</td><td>閒置超過 25 分鐘，登入過期了，重新登入就好</td></tr>
     <tr><td>BFF 重開後要重新登入</td><td>正常：登入狀態放在 BFF 的記憶體</td></tr>
-    <tr><td>ECP 網頁說帳號被鎖定</td><td>密碼連錯 10 次。執行 <code>解鎖ECP帳號.cmd</code>（Mac：<code>bash ecp.sh unlock</code>）</td></tr>
+    <tr><td>QS 網頁說帳號被鎖定</td><td>密碼連錯 10 次。執行 <code>解鎖QS帳號.cmd</code>（Mac：<code>bash qs.sh unlock</code>）</td></tr>
   </table>
 </section>
 

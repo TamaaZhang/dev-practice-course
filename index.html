@@ -39,38 +39,38 @@ a.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 <header class="topbar"><h1>從 AI 工具到效率系統</h1></header>
 <main>
   <h2>初階：會議室預約看板</h2>
-  <p class="lead">程式由 AI 照規範寫，你負責看懂和驗收。先在 ECP 建好單元，再用 Google Sheet 當資料來源做出看板、加上登入，最後把會議室、預約和登入改接 ECP。初階三堂、共 12 小時，照順序做：</p>
+  <p class="lead">程式由 AI 照規範寫，你負責看懂和驗收。先用 Google Sheet 當資料來源做出看板、加上登入，再認識 QS、在 QS 建好單元，最後把會議室、預約和登入改接 QS。初階三堂、共 12 小時，照順序做：</p>
   <div class="cards">
     <a class="card" href="stage0.html">
       <span class="num">0</span>
       <div>
         <div class="tag">課前準備 · 上課前做好</div>
         <div class="name">準備電腦</div>
-        <div class="desc">解壓縮教材、安裝 Node.js、用 Claude Code 打開起始包、用 Docker 啟動本地 ECP 並登入。</div>
+        <div class="desc">解壓縮教材、安裝 Node.js、用 Claude Code 打開起始包。</div>
       </div>
     </a>
     <a class="card" href="stage1.html">
       <span class="num">1</span>
       <div>
-        <div class="tag">階段一 · 本地 ECP</div>
-        <div class="name">建立 ECP 單元</div>
-        <div class="desc">用 QS 建字典、兩個單元與欄位（含預約人帳號），手動建範例資料。不用寫程式。</div>
+        <div class="tag">階段一 · Google Sheet</div>
+        <div class="name">Sheet 版：查詢 → 登入 → 新增、修改、刪除</div>
+        <div class="desc">複製試算表範本、部署 Apps Script，建立自己的測試帳號，請 AI 依序做查詢、登入、新增修改刪除，每一段都自己驗收。</div>
       </div>
     </a>
     <a class="card" href="stage2.html">
       <span class="num">2</span>
       <div>
-        <div class="tag">階段二 · Google Sheet</div>
-        <div class="name">Sheet 版：查詢 → 登入 → 新增、修改、刪除</div>
-        <div class="desc">複製試算表範本、部署 Apps Script，建立自己的測試帳號，請 AI 依序做查詢、登入、新增修改刪除，每一段都自己驗收。</div>
+        <div class="tag">階段二 · 本地 QS</div>
+        <div class="name">認識 QS、建立單元</div>
+        <div class="desc">認識 QS 這個平台，用 Docker 啟動本地 QS，建字典、兩個單元與欄位（含建立人），手動建範例資料。不用寫程式。</div>
       </div>
     </a>
     <a class="card" href="stage3.html">
       <span class="num">3</span>
       <div>
-        <div class="tag">階段三 · 本地 ECP</div>
-        <div class="name">改接 ECP</div>
-        <div class="desc">在 ECP 建自己的帳號，請 AI 新增 ECP 轉接層：查詢、新增修改刪除一次換完，看板登入改用自己的 ECP 帳號；前端、GraphQL、業務規則都不用改。</div>
+        <div class="tag">階段三 · 本地 QS</div>
+        <div class="name">改接 QS</div>
+        <div class="desc">在 QS 建自己的帳號，請 AI 新增 QS 轉接層：查詢、新增修改刪除一次換完，看板登入改用自己的 QS 帳號；前端、GraphQL、業務規則都不用改。</div>
       </div>
     </a>
     <a class="card" href="stage4.html">
@@ -83,14 +83,14 @@ a.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     </a>
   </div>
   <h2>進階：個人工作檯</h2>
-  <p class="lead">用自己的 ECP 帳號登入一個 Web 版個人工作檯，處理自己的任務、審核、進度、備註、附件和工時，資料都寫回 ECP。程式由 AI 照規範寫，你負責看懂和驗收。進階共 12 小時，照順序做：</p>
+  <p class="lead">用自己的 QS 帳號登入一個 Web 版個人工作檯，處理自己的任務、審核、進度、備註、附件和工時，資料都寫回 QS。程式由 AI 照規範寫，你負責看懂和驗收。進階共 12 小時，照順序做：</p>
   <div class="cards">
     <a class="card" href="adv0.html">
       <span class="num">0</span>
       <div>
         <div class="tag">進階準備 · 第一堂開始</div>
         <div class="name">帳號、專案與起始包</div>
-        <div class="desc">確認 ECP 裡有你的學員帳號（有職務）和測試專案，打開進階起始包。這一次 BFF 不保管任何密碼。</div>
+        <div class="desc">確認 QS 裡有你的學員帳號（有職務）和測試專案，打開進階起始包。這一次 BFF 不保管任何密碼。</div>
       </div>
     </a>
     <a class="card" href="adv1.html">
@@ -98,7 +98,7 @@ a.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
       <div>
         <div class="tag">階段一 · 第一堂</div>
         <div class="name">登入與查詢</div>
-        <div class="desc">用自己的 ECP 帳號登入工作檯，看自己看得到的專案、里程碑、任務和待辦。看得到什麼，由 ECP 的權限決定。</div>
+        <div class="desc">用自己的 QS 帳號登入工作檯，看自己看得到的專案、里程碑、任務和待辦。看得到什麼，由 QS 的權限決定。</div>
       </div>
     </a>
     <a class="card" href="adv2.html">
@@ -106,7 +106,7 @@ a.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
       <div>
         <div class="tag">階段二 · 第二堂</div>
         <div class="name">任務與審核</div>
-        <div class="desc">建任務、送出審核，在待辦裡分派和同意，回報進度、申請延時、申請關閉。狀態全部由 ECP 的工作流決定。</div>
+        <div class="desc">建任務、送出審核，在待辦裡分派和同意，回報進度、申請延時、申請關閉。狀態全部由 QS 的工作流決定。</div>
       </div>
     </a>
     <a class="card" href="adv3.html">
@@ -114,7 +114,7 @@ a.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
       <div>
         <div class="tag">階段三 · 第三堂</div>
         <div class="name">備註、附件、工時</div>
-        <div class="desc">在任務上寫備註、放附件，每天報工時；最後跑一次完整流程，在 ECP 網頁對照同一筆資料。</div>
+        <div class="desc">在任務上寫備註、放附件，每天報工時；最後跑一次完整流程，在 QS 網頁對照同一筆資料。</div>
       </div>
     </a>
     <a class="card" href="adv4.html">
@@ -122,7 +122,7 @@ a.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
       <div>
         <div class="tag">延伸 · 有時間再做</div>
         <div class="name">打卡與加班</div>
-        <div class="desc">打上下班卡、忘了打的預補卡；申請加班、打加班卡。換一個 ECP 模組，練習先看懂 ECP 怎麼做，再請 AI 照著做。</div>
+        <div class="desc">打上下班卡、忘了打的預補卡；申請加班、打加班卡。換一個 QS 模組，練習先看懂 QS 怎麼做，再請 AI 照著做。</div>
       </div>
     </a>
   </div>

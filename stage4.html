@@ -228,7 +228,7 @@ a.btn:hover { text-decoration: none; }
 
   <h2>2. 設計：打算怎麼做</h2>
   <p>決定系統分成哪幾塊、資料放哪裡、各部分之間怎麼溝通。像蓋房子前先畫設計圖，改圖比拆牆便宜。</p>
-  <p class="eg"><strong>這門課：</strong>前端只跟 BFF 說話、BFF 分成好幾層、資料欄位怎麼對照，都寫在 <code>AGENTS.md</code>；階段一在 ECP 建單元和欄位，也是在做設計。</p>
+  <p class="eg"><strong>這門課：</strong>前端只跟 BFF 說話、BFF 分成好幾層、資料欄位怎麼對照，都寫在 <code>AGENTS.md</code>；階段二在 QS 建單元和欄位，也是在做設計。</p>
 
   <h2>3. 開發：把它做出來</h2>
   <p>照著需求和設計寫程式。大家最常想到的「做軟體」就是這一段。</p>
@@ -244,7 +244,7 @@ a.btn:hover { text-decoration: none; }
 
   <h2>6. 維運：顧好、再改進</h2>
   <p>上線之後要持續看它有沒有正常運作、出問題時查原因，也會因為新的需求再改版。改版又會從需求開始，走一圈新的循環。</p>
-  <p class="eg"><strong>這門課：</strong>出錯時用錯誤代碼和 <code>requestId</code> 查問題；階段三把資料來源從 Google Sheet 換成 ECP，就是一次改版。</p>
+  <p class="eg"><strong>這門課：</strong>出錯時用錯誤代碼和 <code>requestId</code> 查問題；階段三把資料來源從 Google Sheet 換成 QS，就是一次改版。</p>
 </section>
 
 <section data-step data-min="3" data-title="一次做完，還是分好幾輪">
@@ -254,7 +254,7 @@ a.btn:hover { text-decoration: none; }
   <figure class="diagram">
     <svg viewBox="0 0 680 300" role="img" aria-labelledby="flow-title flow-desc">
       <title id="flow-title">瀑布式和反覆式的比較</title>
-      <desc id="flow-desc">上面是瀑布式：需求、設計、開發、測試、部署依序各做一次，最後才看到成品。下面是反覆式：分成三輪，第一輪只做查詢，第二輪加上新增修改刪除，第三輪改接 ECP，每一輪都走完需求到測試，做完就有一個可以用的版本。</desc>
+      <desc id="flow-desc">上面是瀑布式：需求、設計、開發、測試、部署依序各做一次，最後才看到成品。下面是反覆式：分成三輪，第一輪只做查詢，第二輪加上新增修改刪除，第三輪改接 QS，每一輪都走完需求到測試，做完就有一個可以用的版本。</desc>
       <defs>
         <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0 L10 5 L0 10 z" fill="#5f6368" />
@@ -277,7 +277,7 @@ a.btn:hover { text-decoration: none; }
       <g class="round">
         <g transform="translate(40 166)"><rect width="180" height="78" rx="10" /><text class="t" x="90" y="30">第 1 輪：查詢</text><text class="s" x="90" y="56">需求→設計→開發→測試</text></g>
         <g transform="translate(250 166)"><rect width="180" height="78" rx="10" /><text class="t" x="90" y="30">第 2 輪：新增修改刪除</text><text class="s" x="90" y="56">需求→設計→開發→測試</text></g>
-        <g transform="translate(460 166)"><rect width="180" height="78" rx="10" /><text class="t" x="90" y="30">第 3 輪：改接 ECP</text><text class="s" x="90" y="56">需求→設計→開發→測試</text></g>
+        <g transform="translate(460 166)"><rect width="180" height="78" rx="10" /><text class="t" x="90" y="30">第 3 輪：改接 QS</text><text class="s" x="90" y="56">需求→設計→開發→測試</text></g>
       </g>
       <g fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#flow-arrow)">
         <path d="M222 205 H246" /><path d="M432 205 H456" />
@@ -292,7 +292,7 @@ a.btn:hover { text-decoration: none; }
     <tr><td>瀑布式</td><td>需求一開始就很確定、之後很少改（例如法規規定的報表）</td><td>到最後才看到成品，那時才發現做錯，要改的範圍很大</td></tr>
     <tr><td>反覆式（敏捷）</td><td>需求會邊做邊調整，想早一點給使用者試用</td><td>每一輪都要驗收；範圍沒控制好，會一直加功能做不完</td></tr>
   </table>
-  <p>這門課用的是反覆式：先只做查詢並驗收，再加上新增修改刪除，最後才改接 ECP。每一輪做完，看板都是能用的。</p>
+  <p>這門課用的是反覆式：先只做查詢並驗收，再加上新增修改刪除，最後才改接 QS。每一輪做完，看板都是能用的。</p>
 </section>
 
 <section data-step data-min="2" data-title="有了 AI 之後">
