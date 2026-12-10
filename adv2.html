@@ -246,10 +246,13 @@ a.btn:hover { text-decoration: none; }
 <section data-step data-min="60" data-title="驗收：任務與審核">
   <h1>驗收：任務與審核</h1>
   <div class="meta"></div>
-  <p>輸入 <span class="cp"><code>/wb-verify</code></span>，選「任務與審核」，結果寫進 <code>驗收檢核表/2_任務與審核.md</code>。一般視窗用你的帳號，無痕視窗用 administrator。</p>
+  <h2>為什麼要驗收</h2>
+  <p>AI 自己跑的測試是它自己寫的，用的是假資料，不會連你真的 QS，也不會打開瀏覽器操作；它說「完成了」，不等於做出來的是你要的。送審、分派、同意的結果都在 QS 的工作流裡。要用兩個帳號真的走一次流程，才知道按下按鈕後 QS 真的改了狀態；也要確認有人繞過畫面直接送資料時，BFF 還是會擋下來。</p>
+  <p>怎麼驗收：照下面的測試案例實際操作一次，看到的和「預期結果」一樣就過；不一樣，把你看到的畫面文字或錯誤代碼告訴 AI，請它找原因修好。密碼只在登入畫面輸入，不要貼給 AI。</p>
+  <p>一般視窗用你的帳號，無痕視窗用 administrator（兩個視窗的登入互不影響）。任務名稱取一個看得出是練習的名字：送審後的任務在 QS 刪不掉。</p>
   <h2>建任務、送審</h2>
   <table>
-    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
     <tr><td>1</td><td>專案 → 測試專案，右邊填任務名稱、開始日、完成日、預估工時 8，按「建立任務」</td><td>任務詳情跳出來，狀態「新增」，負責人是你</td></tr>
     <tr><td>2</td><td>故意把完成日填得比開始日早，再建一次</td><td>「日期範圍不對」，沒有建出任務</td></tr>
     <tr><td>3</td><td>在第 1 項的任務按「送出審核」</td><td>狀態變「審核中」；修改表單不見了</td></tr>
@@ -259,7 +262,7 @@ a.btn:hover { text-decoration: none; }
   <figure class="shot"><a href="img/adv/06-task-submitted.jpg" target="_blank" rel="noopener"><img src="img/adv/06-task-submitted.jpg" alt="送出審核後狀態變成審核中，下方出現已送出審核的提示" loading="lazy" width="800"></a><figcaption>第 3 項：送出後狀態是「審核中」。</figcaption></figure>
   <h2>分派、接下任務</h2>
   <table>
-    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
     <tr><td>4</td><td>無痕視窗用 administrator 登入工作檯 → 待辦</td><td>你的任務在「任務分派」，只有「分派」一個按鈕</td></tr>
     <tr><td>5</td><td>administrator 按「分派」</td><td>這筆從 administrator 的待辦消失</td></tr>
     <tr><td>6</td><td>回你的視窗 → 待辦 → 重新整理</td><td>同一個任務在「執行審核」，按鈕是同意、退回、不同意；分頁上有待辦數字</td></tr>
@@ -268,15 +271,22 @@ a.btn:hover { text-decoration: none; }
   <figure class="shot"><a href="img/adv/06b-todo-accept.jpg" target="_blank" rel="noopener"><img src="img/adv/06b-todo-accept.jpg" alt="學員的待辦：執行審核這一關，有同意、退回、不同意三個按鈕和意見欄" loading="lazy" width="800"></a><figcaption>第 6 項：分派後，執行審核回到負責人自己。administrator 的待辦也長這樣，只是按鈕不同。</figcaption></figure>
   <h2>進度、延時、關閉</h2>
   <table>
-    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
     <tr><td>8</td><td>打開任務，進度填 50，按「更新進度」</td><td>進度條 50%；關掉對話框、重新整理再打開還是 50%（進度存在 QS）</td></tr>
-    <tr><td>9</td><td>進度填 150</td><td>瀏覽器擋下（最大 100）；就算繞過畫面直接送，BFF 也回「進度要是 0～100 的整數」</td></tr>
+    <tr><td>9</td><td>進度填 150</td><td>瀏覽器擋下（最大 100）。再用下面第 9 項的指令繞過畫面直接送：BFF 回 <code>DATA-422</code>、<code>invalid_progress</code></td></tr>
     <tr><td>10</td><td>展開「來不及了：申請延時」，新的完成日填比原本晚的日期、還要 6 小時、寫原因，送出</td><td>狀態「延時申請中」；預計完成日<strong>還沒變</strong></td></tr>
     <tr><td>11</td><td>administrator 在待辦同意「延時：任務名稱」</td><td>你的任務回到「執行中」，預計完成日變成新的日期</td></tr>
     <tr><td>12</td><td>展開「做完了：申請關閉任務」，寫完成說明，送出</td><td>狀態「關閉審核中」</td></tr>
     <tr><td>13</td><td>administrator 在待辦同意關閉</td><td>你的任務「已關閉」；「我的任務」裡排到最後面</td></tr>
-    <tr><td>14</td><td>對已關閉的任務再送一次關閉（請 AI 示範從 GraphQL 直接送）</td><td><code>DATA-409</code>、<code>wrong_status</code>：BFF 的狀態檢查擋下來</td></tr>
+    <tr><td>14</td><td>對已關閉的任務，用下面第 14 項的指令再送一次關閉</td><td><code>DATA-409</code>、<code>wrong_status</code>：BFF 的狀態檢查擋下來</td></tr>
   </table>
+  <p>第 9、14 項的指令：先打開最下面「教學用：最近的 GraphQL 請求與回應」，從任務那筆回應複製任務的 <code>id</code>，換掉指令裡的「任務編號」，再到 F12 → Console 貼上。</p>
+  <pre><code>fetch('/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ operationName: 'UpdateTask', query: 'mutation UpdateTask($id: ID!) { updateTask(input: { id: $id, progress: 150 }) { id progress } }', variables: { id: '任務編號' } }) })
+  .then(r =&gt; r.json()).then(console.log)</code></pre>
+  <pre><code>fetch('/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ operationName: 'CloseTask', query: 'mutation CloseTask($id: ID!) { closeTask(id: $id, finishDescription: "再關一次") { id status } }', variables: { id: '任務編號' } }) })
+  .then(r =&gt; r.json()).then(console.log)</code></pre>
   <figure class="shot"><a href="img/adv/09-progress.jpg" target="_blank" rel="noopener"><img src="img/adv/09-progress.jpg" alt="任務詳情：進度更新為 50%，下方有申請延時和申請關閉" loading="lazy" width="800"></a><figcaption>第 8 項：執行中的任務可以回報進度、申請延時、申請關閉。</figcaption></figure>
   <figure class="shot"><a href="img/adv/14-prolong-form.jpg" target="_blank" rel="noopener"><img src="img/adv/14-prolong-form.jpg" alt="申請延時表單：新的完成日、還需要幾小時、原因" loading="lazy" width="800"></a><figcaption>第 10 項：延時申請。</figcaption></figure>
   <figure class="shot"><a href="img/adv/15-prolong-pending.jpg" target="_blank" rel="noopener"><img src="img/adv/15-prolong-pending.jpg" alt="送出延時後狀態是延時申請中，預計完成日還是原本的日期" loading="lazy" width="800"></a><figcaption>第 10 項：審核同意前，預計完成日不會變。</figcaption></figure>

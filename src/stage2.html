@@ -214,7 +214,23 @@
   </table>
   <div class="note"><p>BFF 不需要 administrator 的密碼：階段三看板改用你自己建的 QS 帳號登入，讀寫也都用那個帳號。administrator 只用來在 QS 網頁做設定。</p></div>
   <h2>做完了</h2>
-  <p>用 <code>/bff-verify</code> 選「建立 QS 單元」驗收（Codex：貼上 <code>提示詞/驗收.md</code>），結果寫在 <code>驗收檢核表/4_建立QS單元.md</code>。</p>
+</section>
+
+<section data-step data-min="5" data-title="驗收：建立 QS 單元">
+  <h1>驗收：建立 QS 單元</h1>
+  <div class="meta"></div>
+  <h2>為什麼要驗收</h2>
+  <p>下一階段 AI 是照單元編碼和欄位名稱寫程式的，名稱差一個字母，BFF 就讀不到資料，而且很難從錯誤看出原因。現在花 5 分鐘對一次，比改接時再回頭找快很多。</p>
+  <p>這個階段沒有程式，照下面的測試案例在 QS 畫面檢查一次。看到的和「預期結果」不一樣，回到前面那一步改正；名稱打錯又不想重建，改接時要把實際名稱告訴 AI。</p>
+  <h2>測試案例</h2>
+  <table>
+    <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
+    <tr><td>1</td><td>「系統管理 → 進階設定 → 單元設定」找兩個單元</td><td>編碼剛好是 <code>Demo.MeetingRoom</code>、<code>Demo.MeetingRoomApply</code></td></tr>
+    <tr><td>2</td><td>打開兩個單元的「欄位設置」，對照前面的表格</td><td>每個「資料庫欄位」一字不差（大小寫也一樣）；「會議室預約」有 <code>FCreateUserId</code>（建立人）</td></tr>
+    <tr><td>3</td><td>打開「會議室」列表</td><td>有「九樓討論室」「十樓大會議室」，地點顯示「台北」（不是 <code>Taipei</code>）</td></tr>
+    <tr><td>4</td><td>打開「會議室預約」列表</td><td>有「專案週會」「客戶簡報」，會議室顯示名稱、時間正確</td></tr>
+    <tr><td>5</td><td>在「會議室預約」按新增，不選會議室就儲存</td><td>QS 擋下，提示會議室必填；沒有多一筆</td></tr>
+  </table>
   <p>下一步：<a href="stage3.html">階段三：改接 QS</a>。</p>
 </section>
 

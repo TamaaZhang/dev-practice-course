@@ -291,12 +291,15 @@ QS_BASE_URL=http://127.0.0.1:22821/aipower</code></div>
 <section data-step data-min="15" data-title="驗收：改接 QS">
   <h1>驗收：改接 QS</h1>
   <div class="meta"></div>
-  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「改接 QS」（Codex：貼上 <code>提示詞/驗收.md</code>），結果寫進 <code>驗收檢核表/5_改接QS.md</code>。</p>
+  <h2>為什麼要驗收</h2>
+  <p>AI 自己跑的測試是它自己寫的，用的是假資料，不會連你真的 QS，也不會打開瀏覽器操作；它說「完成了」，不等於做出來的是你要的。這一步的重點是「只換一層」。要確認換成 QS 後，Sheet 版的功能都還在；寫進 QS 的建立人是你自己，不是管理員；QS 停掉時看板會好好告訴你；最後切回 Sheet 還能用。全部做到，才證明前端和業務規則真的沒被改到。</p>
+  <p>怎麼驗收：照下面的測試案例實際操作一次，看到的和「預期結果」一樣就過；不一樣，把你看到的畫面文字或錯誤代碼告訴 AI，請它找原因修好。</p>
+  <p>密碼只在看板或 QS 的登入畫面輸入，不要貼給 AI。</p>
   <p>寫入的項目要<strong>同時看看板和 QS 畫面</strong>。QS 的預約清單用這個網址打開，每次按「重新整理」：</p>
   <p><span class="cp"><code>http://127.0.0.1:22821/aipower/Demo.MeetingRoomApply.List.page</code></span></p>
-  <h2>你會做的 11 件事</h2>
+  <h2>測試案例</h2>
   <table>
-    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
     <tr><td>1</td><td><code>npm start</code>，打開看板</td><td>終端機印出「登入：QS 帳號；會議室和預約：QS」；要重新登入</td></tr>
     <tr><td>2</td><td>用自己的 QS 帳號登入，故意打錯密碼一次</td><td>「帳號或密碼錯誤」（<code>AUTH-401</code>）。只錯一次就好</td></tr>
     <tr><td>3</td><td>用自己的 QS 帳號和正確密碼登入</td><td>登得進去；右上角是你在 QS 的職務名稱（例如「王小明 (學員)」）</td></tr>

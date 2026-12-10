@@ -111,16 +111,23 @@
 <section data-step data-min="10" data-title="驗收：查詢">
   <h1>驗收：查詢</h1>
   <div class="meta"></div>
-  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「查詢」（Codex：貼上 <code>提示詞/驗收.md</code>）。AI 會一次給你一個動作，你自己操作、回報結果，再把結果寫進起始包的 <code>驗收檢核表/1_查詢.md</code>。</p>
-  <h2>你會做的 5 件事</h2>
+  <h2>為什麼要驗收</h2>
+  <p>AI 自己跑的測試是它自己寫的，用的是假資料，不會連你真的 試算表，也不會打開瀏覽器操作；它說「完成了」，不等於做出來的是你要的。只有實際打開看板，才知道 BFF 真的讀得到你的試算表、日期和排序都對。第 5 項確認壞的輸入會被 BFF 擋下，回給前端的錯誤只有代碼和追蹤編號，不會洩漏內部細節。</p>
+  <p>怎麼驗收：照下面的測試案例實際操作一次，看到的和「預期結果」一樣就過；不一樣，把你看到的畫面文字或錯誤代碼告訴 AI，請它找原因修好。</p>
+  <p>先在 <code>bff</code> 執行 <code>npm start</code>，打開 <code>http://localhost:4000</code>。</p>
+  <h2>測試案例</h2>
   <table>
-    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
     <tr><td>1</td><td>查今天</td><td>「專案週會」「客戶簡報」，依開始時間排序</td></tr>
     <tr><td>2</td><td>查明天</td><td>「新人訓練」</td></tr>
     <tr><td>3</td><td>查一個沒有預約的日期</td><td>「這天沒有預約」</td></tr>
     <tr><td>4</td><td>在試算表「預約」加一列今天的預約，回網頁再查</td><td>新的那筆出現，不用重啟 BFF</td></tr>
-    <tr><td>5</td><td>用瀏覽器開發者工具送一個錯的日期（AI 會給你指令）</td><td><code>DATA-422</code>、<code>invalid_date</code>，而且有 <code>requestId</code></td></tr>
+    <tr><td>5</td><td>打開頁面最下方的教學面板，按 F12 → Console，貼上下面的指令送一個錯的日期 <code>2026-13-01</code></td><td><code>DATA-422</code>、<code>invalid_date</code>，而且有 <code>requestId</code></td></tr>
   </table>
+  <p>第 5 項的指令：</p>
+  <pre><code>fetch('/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ operationName: 'Board', query: 'query Board($d: String!) { bookings(date: $d) { items { id } } }', variables: { d: '2026-13-01' } }) })
+  .then(r =&gt; r.json()).then(console.log)</code></pre>
 </section>
 
 <section data-step data-min="5" data-title="第二步：建立自己的測試帳號">
@@ -179,19 +186,26 @@
 <section data-step data-min="10" data-title="驗收：登入">
   <h1>驗收：登入</h1>
   <div class="meta"></div>
-  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「登入」，結果寫進 <code>驗收檢核表/2_登入.md</code>。帳號密碼由你自己在網頁輸入，不用告訴 AI。</p>
-  <h2>你會做的 8 件事</h2>
+  <h2>為什麼要驗收</h2>
+  <p>AI 自己跑的測試是它自己寫的，用的是假資料，不會連你真的 試算表，也不會打開瀏覽器操作；它說「完成了」，不等於做出來的是你要的。登入是看板的大門，畫面能登入不代表安全：密碼會不會被看到、前端程式偷不偷得到登入憑證、登出後是不是真的查不到、一直猜密碼會不會被鎖。這些從畫面看不出來，要自己試過才知道。</p>
+  <p>怎麼驗收：照下面的測試案例實際操作一次，看到的和「預期結果」一樣就過；不一樣，把你看到的畫面文字或錯誤代碼告訴 AI，請它找原因修好。</p>
+  <p>帳號密碼只在網頁輸入，不要貼給 AI。</p>
+  <h2>測試案例</h2>
   <table>
-    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
     <tr><td>1</td><td>打開看板</td><td>只看到登入畫面，看不到預約</td></tr>
     <tr><td>2</td><td>用打錯的密碼登入；再用不存在的帳號登入</td><td>兩次都是「帳號或密碼錯誤」（不讓人猜出哪些帳號存在）</td></tr>
     <tr><td>3</td><td>用正確的帳號密碼登入，查今天</td><td>看到今天的預約；右上角是你的名字</td></tr>
     <tr><td>4</td><td>重新整理網頁</td><td>還是登入狀態</td></tr>
     <tr><td>5</td><td>F12 → Application → Cookies；再到 Console 輸入 <code>document.cookie</code></td><td>有 <code>sid</code>，<code>HttpOnly</code> 打勾；<code>document.cookie</code> 看不到它</td></tr>
     <tr><td>6</td><td>打開教學面板看登入那次</td><td>密碼顯示 <code>••••••</code>；回應沒有密碼雜湊</td></tr>
-    <tr><td>7</td><td>按「登出」，再用 Console 送查詢（AI 會給你指令）</td><td>回到登入畫面；查詢得到 <code>AUTH-401</code></td></tr>
-    <tr><td>8</td><td>連續打錯 5 次，第 6 次用正確密碼</td><td>「登入失敗太多次，請 15 分鐘後再試」。做完重新 <code>npm start</code> 就解鎖</td></tr>
+    <tr><td>7</td><td>按「登出」，再到 F12 → Console 貼上下面的指令送查詢</td><td>回到登入畫面；查詢得到 <code>AUTH-401</code>、<code>login_required</code>，而且有 <code>requestId</code></td></tr>
+    <tr><td>8</td><td>連續打錯 5 次，第 6 次用正確密碼</td><td>「登入失敗太多次，請 15 分鐘後再試」（<code>AUTH-429</code>）。做完重新 <code>npm start</code> 就解鎖</td></tr>
   </table>
+  <p>第 7 項的指令：</p>
+  <pre><code>fetch('/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ operationName: 'Board', query: 'query Board($d: String!) { bookings(date: $d) { items { id } } }', variables: { d: '2026-11-24' } }) })
+  .then(r =&gt; r.json()).then(console.log)</code></pre>
 </section>
 
 <section data-step data-min="15" data-title="第三步：請 AI 做新增、修改、刪除">
@@ -215,10 +229,13 @@
 <section data-step data-min="10" data-title="驗收：新增、修改、刪除">
   <h1>驗收：新增、修改、刪除</h1>
   <div class="meta"></div>
-  <p>輸入 <span class="cp"><code>/bff-verify</code></span>，選「新增修改刪除」，結果寫進 <code>驗收檢核表/3_增刪改.md</code>。先登入，每一項都<strong>同時看網頁和試算表</strong>。</p>
-  <h2>你會做的 6 件事</h2>
+  <h2>為什麼要驗收</h2>
+  <p>AI 自己跑的測試是它自己寫的，用的是假資料，不會連你真的 試算表，也不會打開瀏覽器操作；它說「完成了」，不等於做出來的是你要的。寫入會改到真的資料。要同時看網頁和試算表，確認寫進去的是對的那一列、預約人是登入的人，而且時段重疊、時間錯的資料真的被擋下，沒有寫進試算表。</p>
+  <p>怎麼驗收：照下面的測試案例實際操作一次，看到的和「預期結果」一樣就過；不一樣，把你看到的畫面文字或錯誤代碼告訴 AI，請它找原因修好。</p>
+  <p>先登入，每一項都<strong>同時看網頁和試算表</strong>。</p>
+  <h2>測試案例</h2>
   <table>
-    <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
+    <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
     <tr><td>1</td><td>查今天，看範例預約的預約人</td><td>「—」（加登入之前的資料）</td></tr>
     <tr><td>2</td><td>新增一筆今天 16:00–17:00 的預約</td><td>表格出現新的那筆，預約人是你的名字；試算表多一列，編號是新的（例如 <code>B004</code>），「預約人帳號」是你的帳號</td></tr>
     <tr><td>3</td><td>把那筆改成 17:00–18:00</td><td>表格和試算表的時間都變了；預約人沒變</td></tr>
