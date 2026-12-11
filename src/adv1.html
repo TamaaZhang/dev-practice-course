@@ -103,6 +103,7 @@
     <tr><td>狀態顯示成英文代碼（<code>Executing</code>）</td><td>狀態對照表少了這個代碼。把 QS 下拉選單上的中文告訴 AI，請它補進對照表</td></tr>
     <tr><td>負責人、專案名稱是空的</td><td>查 <code>$</code> 結尾的欄位時沒有一起查原欄位（例如只查 <code>FUserId$</code> 沒查 <code>FUserId</code>）</td></tr>
     <tr><td>過一陣子沒動，點什麼都回到登入頁</td><td>閒置超過 25 分鐘，登入過期了，重新登入就好</td></tr>
+    <tr><td>在 QS 網頁登入之後，工作檯點什麼都回到登入頁</td><td>正常：同一個帳號在 QS 網頁登入，工作檯的登入就失效。重新登入工作檯就好</td></tr>
     <tr><td>BFF 重開後要重新登入</td><td>正常：登入狀態放在 BFF 的記憶體</td></tr>
     <tr><td>QS 網頁說帳號被鎖定</td><td>密碼連錯 10 次。執行 <code>解鎖QS帳號.cmd</code>（Mac：<code>bash qs.sh unlock</code>）</td></tr>
   </table>

@@ -259,6 +259,7 @@ a.btn:hover { text-decoration: none; }
   <h1>完整流程與 QS 對照</h1>
   <div class="meta"></div>
   <p>用一個新的任務，從頭走一次。一般視窗是你，無痕視窗是 administrator，旁邊再開 QS 網頁（用你的帳號）對照。</p>
+  <div class="warn"><p>同一個帳號在 QS 網頁登入後，<strong>工作檯的登入會失效</strong>：回到工作檯點什麼都會跳回登入頁。這是 QS 一個帳號只留一個登入的關係，不是程式壞了，重新登入工作檯就好。建議先在工作檯做完整個流程，最後才登入 QS 網頁對照。</p></div>
   <ol class="steps">
     <li>登入 → 專案 → 建任務 → 送出審核。</li>
     <li>administrator：待辦 → 分派。你：待辦 → 同意（接下任務）。</li>
@@ -326,6 +327,7 @@ a.btn:hover { text-decoration: none; }
     <tr><td>下載的檔名變成 <code>download</code></td><td>瀏覽器沒讀到中文檔名。BFF 的下載回應要同時給 <code>filename</code> 和 <code>filename*=UTF-8''…</code></td></tr>
     <tr><td>報工時的任務選單是空的</td><td>只有執行中、延時申請中的任務能報工時。照階段二讓一個任務進入執行中</td></tr>
     <tr><td>「不能填未來的日期」</td><td>正常：工時只能報今天和以前</td></tr>
+    <tr><td>在 QS 網頁登入之後，工作檯點什麼都回到登入頁</td><td>正常：同一個帳號在 QS 網頁登入，工作檯的登入就失效。重新登入工作檯就好</td></tr>
     <tr><td>QS 工時日誌的「當日實際工時」和工作檯不一樣</td><td>有人在 QS 網頁直接改了明細。在工作檯打開那一天，BFF 會重新加總寫回</td></tr>
     <tr><td>QS 任務表單的「實際時數」是空的或 0</td><td>正常：用 API 報工時不會更新這個欄位。看工作檯的「我報的工時」或 QS 的「工時日誌明細」</td></tr>
     <tr><td>QS 的工時日曆、統計圖看不到工作檯報的工時</td><td>工作檯沒有填起訖時間，日曆和統計圖只顯示有起訖時間的工時；「工時日誌列表」看得到</td></tr>
