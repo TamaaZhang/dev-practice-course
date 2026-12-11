@@ -196,18 +196,34 @@ a.btn:hover { text-decoration: none; }
   <div class="note"><p>QS 沒辦法直接匯入 Excel，所以資料要手動建。只要建一兩筆就好，之後的資料由你做好的看板新增。</p></div>
 </section>
 
-<section data-step data-min="5" data-title="認識 QS">
+<section data-step data-min="10" data-title="認識 QS">
   <h1>認識 QS</h1>
   <div class="meta"></div>
-  <p>QS 是公司的業務平台：資料、帳號、權限、簽核流程都放在這裡。和 Google Sheet 比，它多了這些：</p>
+  <p>QS（Quicksilver）是公司用來量身打造企業管理系統的基礎平台：不用深入寫程式，用畫面設定就能做出表單、清單和簽核流程，程式碼可以少寫很多。</p>
+  <h2>QS 內建的功能</h2>
   <table>
-    <tr><th></th><th>Google Sheet</th><th>QS</th></tr>
-    <tr><td>資料表</td><td>自己開工作表、打欄名</td><td>用「單元設定」建單元，欄位有類型（文字、日期、下拉、連到別的單元）</td></tr>
-    <tr><td>帳號</td><td>「使用者」工作表，密碼雜湊由 BFF 比對</td><td>內建員工、帳號，密碼由 QS 檢查</td></tr>
-    <tr><td>權限</td><td>拿到通行碼就全部能讀寫</td><td>依角色決定每個人能看、能改哪些單元</td></tr>
-    <tr><td>畫面</td><td>只有試算表</td><td>每個單元自動有新增、清單畫面</td></tr>
+    <tr><th>功能</th><th>做什麼</th><th>這門課用到</th></tr>
+    <tr><td>電子表單</td><td>自己定義表單和欄位，可以分組、連動、檢查輸入</td><td>初階：會議室、會議室預約</td></tr>
+    <tr><td>列表與查詢</td><td>設定清單顯示哪些欄位，用關鍵字或欄位值篩選</td><td>初階</td></tr>
+    <tr><td>組織與權限</td><td>內建部門、員工、帳號、角色，依角色決定誰能做什麼</td><td>初階：自己的帳號</td></tr>
+    <tr><td>工作流</td><td>用圖形畫面設定簽核流程，支援多人審核、代理、逾期</td><td>進階：任務、延時、加班審核</td></tr>
+    <tr><td>通知</td><td>用 Email、簡訊、系統消息通知使用者</td><td>進階：系統消息</td></tr>
+    <tr><td>系統整合</td><td>提供 API，讓別的系統讀寫 QS 的資料</td><td>初階、進階：BFF 就是透過 API 接 QS</td></tr>
   </table>
-  <p>這門課只用到單元、帳號、權限；進階課的個人工作檯會再用到 QS 現成的專案、任務、工時和簽核流程。</p>
+  <p>另外還有圖表與報表、匯入匯出 Excel、全文檢索、監控與日誌，這門課用不到。</p>
+  <h2>會用到的名詞</h2>
+  <table>
+    <tr><th>名詞</th><th>意思</th><th>這門課的例子</th></tr>
+    <tr><td>單元</td><td>系統裡的業務物件或業務活動都叫「單元」，例如連絡人、銷售訂單、任務。用「單元設定」建立，編碼是「模組.名稱」</td><td><code>Demo.MeetingRoom</code>（會議室）、<code>Demo.MeetingRoomApply</code>（會議室預約）</td></tr>
+    <tr><td>欄位</td><td>單元的屬性。每個欄位有類型（文字、日期、實體框、勾選框、整數框…），資料庫欄位名稱以 <code>F</code> 開頭、每個英文字首字母大寫</td><td><code>FName</code>、<code>FNormalMeetingStartDateTime</code></td></tr>
+    <tr><td><code>FId</code>、<code>FName</code></td><td>每個單元都有：<code>FId</code> 是每筆資料的編號（一串不會重複的 UUID），<code>FName</code> 是名稱</td><td>會議室的 <code>FId</code>、會議室名稱</td></tr>
+    <tr><td>實體框</td><td>一種欄位：連到另一個單元的一筆資料。存的是那筆資料的 <code>FId</code>，畫面上顯示它的 <code>FName</code></td><td>預約時選哪間會議室</td></tr>
+    <tr><td>字典</td><td>一份「代碼表」：每一項有值（key）和文字（value），欄位存值、畫面顯示文字。下拉清單、點選框要用它</td><td>「會議室地點」</td></tr>
+    <tr><td>建立資訊</td><td>單元勾「記錄建立資訊」，QS 會自動記下建立者、建立時間、建立部門</td><td>預約的「建立人」<code>FCreateUserId</code></td></tr>
+  </table>
+  <h2>組織和權限</h2>
+  <p>QS 的人分成幾層：<strong>部門</strong>底下有<strong>員工</strong>，員工要有<strong>帳號</strong>才能登入。<strong>權限都設定在角色上</strong>：一個員工可以有好幾個角色，建立時就內定有一個預設角色。單元的基本權限是新增、查看、修改、刪除。</p>
+  <p>這門課只會用到一個部門（「集團」）。階段三會在裡面建自己的員工、職務和帳號，再給角色讀寫會議室和預約的權限。</p>
   <h2>Sheet 和 QS 的對照</h2>
   <p>階段一用 Google Sheet 做的看板，階段三會換成這裡建的 QS 單元。兩邊是這樣對照的：</p>
   <table>
