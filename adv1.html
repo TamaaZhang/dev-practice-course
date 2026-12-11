@@ -228,9 +228,9 @@ a.btn:hover { text-decoration: none; }
     <li>在 Claude Code 輸入：<span class="cp"><code>/wb-login</code></span></li>
     <li>AI 會先問你三件事：進階準備做完了嗎、你的 QS 登入名稱是什麼（可以直接說）、測試專案叫什麼。都確認了它才開始寫。</li>
     <li>AI 每寫完一個檔案會說明它負責什麼。這一步會建立 BFF 的骨架（登入、GraphQL、呼叫 QS 的連線層）和前端的四個分頁：待辦、我的任務、專案、工時（工時這一步先空著）。</li>
-    <li>寫完後在 <code>bff</code> 資料夾執行 <span class="cp"><code>npm test</code></span>，全部通過；再執行 <span class="cp"><code>npm start</code></span>，打開 <a href="http://localhost:4200" target="_blank" rel="noopener">http://localhost:4200</a>。</li>
+    <li>寫完後在<strong>進階</strong> <code>bff</code> 資料夾的終端機執行 <span class="cp"><code>npm test</code></span>，全部通過；再執行 <span class="cp"><code>npm start</code></span>，打開 <a href="http://localhost:4200" target="_blank" rel="noopener">http://localhost:4200</a>。</li>
   </ol>
-  <figure class="shot"><a href="img/adv/00-login.jpg" target="_blank" rel="noopener"><img src="img/adv/00-login.jpg" alt="工作檯登入畫面：帳號、密碼和登入按鈕" loading="lazy" width="800"></a><figcaption>登入畫面。用你自己的 QS 帳號和密碼。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/00-login.png" target="_blank" rel="noopener"><img src="img/adv/00-login.png" alt="工作檯登入畫面：帳號、密碼和登入按鈕" loading="lazy" width="1146"></a><figcaption>登入畫面。用你自己的 QS 帳號和密碼。</figcaption></figure>
 </section>
 
 <section data-step data-min="30" data-title="驗收：登入與查詢">
@@ -252,10 +252,10 @@ a.btn:hover { text-decoration: none; }
     <tr><td>7</td><td>打開最下面「教學用：最近的 GraphQL 請求與回應」</td><td>看得到剛才的查詢和回應；登入那一筆的密碼是 <code>••••••</code></td></tr>
     <tr><td>8</td><td>按「登出」，再按瀏覽器的重新整理</td><td>回到登入畫面</td></tr>
   </table>
-  <figure class="shot"><a href="img/adv/01-todos.jpg" target="_blank" rel="noopener"><img src="img/adv/01-todos.jpg" alt="登入後的待辦頁：右上角是學員名字和部門，目前沒有待辦" loading="lazy" width="800"></a><figcaption>第 3 項：登入後先看到「待辦」，右上角是你的名字和部門。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/02-projects.jpg" target="_blank" rel="noopener"><img src="img/adv/02-projects.jpg" alt="專案頁：只列出學員看得到的測試專案" loading="lazy" width="800"></a><figcaption>第 4 項：學員只看得到一個專案。用 administrator 登入會看到更多，這就是 QS 的權限。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/03-project.jpg" target="_blank" rel="noopener"><img src="img/adv/03-project.jpg" alt="專案詳情：左邊是里程碑和任務，右邊是建任務的表單" loading="lazy" width="800"></a><figcaption>第 5 項：專案詳情。右邊「在這個專案建任務」是階段二才會做的。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/07-my-tasks.jpg" target="_blank" rel="noopener"><img src="img/adv/07-my-tasks.jpg" alt="我的任務：執行中的任務排在前面" loading="lazy" width="800"></a><figcaption>第 6 項：我的任務。你的任務名稱會和圖上不一樣。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/01-todos.png" target="_blank" rel="noopener"><img src="img/adv/01-todos.png" alt="登入後的待辦頁：右上角是學員名字和部門，目前沒有待辦" loading="lazy" width="1146"></a><figcaption>第 3 項：登入後先看到「待辦」，右上角是你的名字和部門。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/02-projects.png" target="_blank" rel="noopener"><img src="img/adv/02-projects.png" alt="專案頁：只列出學員看得到的測試專案" loading="lazy" width="1146"></a><figcaption>第 4 項：學員只看得到一個專案。用 administrator 登入會看到更多，這就是 QS 的權限。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/03-project.png" target="_blank" rel="noopener"><img src="img/adv/03-project.png" alt="專案詳情：里程碑區寫著這個專案沒有里程碑，任務區還沒有任務" loading="lazy" width="1146"></a><figcaption>第 5 項：專案詳情。教材包的測試專案沒有里程碑，你也還沒建任務，所以兩區都是空的；任務數和 QS 一樣（都是 0）就對了。建任務的表單是階段二才會加。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/07-my-tasks.png" target="_blank" rel="noopener"><img src="img/adv/07-my-tasks.png" alt="我的任務：還沒有任何任務" loading="lazy" width="1146"></a><figcaption>第 6 項：我的任務。現在還沒有任務是正常的，階段二建了任務之後這裡才會有。</figcaption></figure>
   <div class="note"><p>這一步要特別注意第 4、5 項：工作檯<strong>沒有</strong>寫任何「學員只能看哪些專案」的程式，是 QS 只回你有權限的資料。用 administrator 登入比較一下就知道。</p></div>
 </section>
 

@@ -190,7 +190,8 @@ a.btn:hover { text-decoration: none; }
     <tr><td>解壓縮</td><td>把學員起始包、本地 QS 教材包放到電腦上</td><td class="nw">全部</td></tr>
     <tr><td>安裝 Node.js</td><td>BFF 用它來執行</td><td class="nw">階段一起</td></tr>
     <tr><td>用 Claude Code 打開起始包</td><td>請 AI 寫程式、帶你驗收</td><td class="nw">階段一起</td></tr>
-    <tr><td>確認</td><td>兩件事都正常</td><td class="nw">上課前</td></tr>
+    <tr><td>在 bff 資料夾開終端機</td><td>之後要自己打 <code>npm start</code> 等指令</td><td class="nw">階段一起</td></tr>
+    <tr><td>確認</td><td>三件事都正常</td><td class="nw">上課前</td></tr>
   </table>
   <h2>需要</h2>
   <ul>
@@ -240,14 +241,46 @@ a.btn:hover { text-decoration: none; }
   <div class="note"><p>用 Codex 的人：在 Codex 打開同一個 <code>初階</code> 資料夾。之後每個步驟改成貼上 <code>提示詞/</code> 裡對應的檔案。</p></div>
 </section>
 
+<section data-step data-min="5" data-title="在 bff 資料夾開終端機">
+  <h1>在 bff 資料夾開終端機</h1>
+  <div class="meta"></div>
+  <p>上課時好幾個步驟會寫「在 <code>bff</code> 資料夾執行 <code>npm start</code>」。意思是：打開一個終端機，<strong>它所在的位置要是起始包裡的 <code>bff</code> 資料夾</strong>，再輸入指令。位置不對，會出現找不到 <code>package.json</code> 的錯誤。現在先練習一次。</p>
+  <h2>Windows</h2>
+  <ol class="steps">
+    <li>打開檔案總管，進到 <code>初階</code> 資料夾裡的 <code>bff</code> 資料夾（例如 <code>C:\bff-course\學員起始包\初階\bff</code>）。</li>
+    <li>點一下上方的網址列（顯示資料夾路徑的那一條），把裡面的字全部換成 <span class="cp"><code>powershell</code></span>，按 Enter。</li>
+    <li>跳出一個藍色或黑色的 PowerShell 視窗，最後一行開頭是這個資料夾的路徑，例如：
+      <div class="cp block"><code>PS C:\bff-course\學員起始包\初階\bff&gt;</code></div>
+      路徑結尾是 <code>\bff&gt;</code> 就對了。</li>
+    <li>輸入 <span class="cp"><code>dir</code></span> 按 Enter，清單裡看得到 <code>package.json</code>，位置就對了。</li>
+  </ol>
+  <div class="note"><p>另一種開法：在 <code>bff</code> 資料夾的空白處按右鍵 →「在終端機中開啟」（Windows 11）。也可以從開始功能表開 PowerShell，再輸入 <code>cd</code>、一個空白和完整路徑，例如 <code>cd C:\bff-course\學員起始包\初階\bff</code>，按 Enter。</p></div>
+  <h2>Mac</h2>
+  <ol class="steps">
+    <li>打開「終端機」（啟動台 → 其他 → 終端機）。</li>
+    <li>輸入 <code>cd</code> 和<strong>一個空白</strong>，先不要按 Enter。</li>
+    <li>從 Finder 把 <code>bff</code> 資料夾拖進終端機視窗，路徑會自動填上，再按 Enter。</li>
+    <li>輸入 <span class="cp"><code>ls</code></span> 按 Enter，看得到 <code>package.json</code>，位置就對了。</li>
+  </ol>
+  <h2>之後會用到的規則</h2>
+  <table>
+    <tr><th>情況</th><th>怎麼做</th></tr>
+    <tr><td>執行 <code>npm start</code> 之後</td><td>它會一直跑著、印出紀錄，這個視窗<strong>不要關</strong>。關掉看板就連不上了。</td></tr>
+    <tr><td>BFF 跑著時還要打別的指令</td><td>照上面的方法<strong>再開一個</strong>終端機視窗。</td></tr>
+    <tr><td>要停止 BFF（例如改了 <code>.env</code> 要重新啟動）</td><td>在跑 <code>npm start</code> 的視窗按 <strong>Ctrl+C</strong>（Windows 問「是否終止批次工作」就輸入 <code>Y</code> 按 Enter），再重新輸入 <code>npm start</code>。</td></tr>
+    <tr><td>指令打錯、畫面看不懂</td><td>把畫面上的錯誤訊息複製給 AI 問。<strong>密碼不要貼</strong>。</td></tr>
+  </table>
+</section>
+
 <section data-step data-min="3" data-title="確認">
   <h1>確認</h1>
   <div class="meta"></div>
-  <p>上課前確認這兩件事都正常：</p>
+  <p>上課前確認這三件事都正常：</p>
   <table>
     <tr><th>#</th><th>操作</th><th>應該看到</th></tr>
     <tr><td>1</td><td>終端機輸入 <code>node --version</code></td><td><code>v22.9.0</code> 或更大</td></tr>
     <tr><td>2</td><td>Claude 桌面 App → Code 分頁，打開學員起始包的 <code>初階</code> 資料夾</td><td>AI 能回答你的問題</td></tr>
+    <tr><td>3</td><td>在 <code>初階\bff</code> 資料夾開終端機，輸入 <code>dir</code>（Mac：<code>ls</code>）</td><td>看得到 <code>package.json</code></td></tr>
   </table>
   <p>都正常就可以開始 <a href="stage1.html">階段一：Sheet 版</a>。</p>
 </section>

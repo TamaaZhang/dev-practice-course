@@ -44,7 +44,7 @@
     <li>在 Claude Code 輸入：<span class="cp"><code>/wb-files-time</code></span></li>
     <li>AI 會先確認階段二驗收過了、你有一個執行中的任務。</li>
     <li>AI 會在任務詳情加上備註和附件兩區，在「工時」分頁加上某一天的工時清單和報工時表單。</li>
-    <li>寫完後 <span class="cp"><code>npm test</code></span> 全部通過，再 <span class="cp"><code>npm start</code></span>，重新登入。</li>
+    <li>寫完後在剛剛按 Ctrl+C 的那個終端機（進階 <code>bff</code> 資料夾）執行 <span class="cp"><code>npm test</code></span>，全部通過；再 <span class="cp"><code>npm start</code></span>，重新登入。</li>
     <li>準備一個小的文字檔當附件，例如用記事本存一個 <code>會議紀錄.txt</code>。</li>
   </ol>
 </section>
@@ -68,10 +68,10 @@
     <tr><td>8</td><td>日期換成昨天，報 1 小時；再刪掉它</td><td>昨天合計 1 → 0；今天的不受影響</td></tr>
     <tr><td>9</td><td>回到任務詳情</td><td>「我報的工時」是 3 小時</td></tr>
   </table>
-  <figure class="shot"><a href="img/adv/10-note.jpg" target="_blank" rel="noopener"><img src="img/adv/10-note.jpg" alt="任務詳情的備註區：一則學員寫的備註，有作者和時間" loading="lazy" width="800"></a><figcaption>第 1 項：備註。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/11-attachment.jpg" target="_blank" rel="noopener"><img src="img/adv/11-attachment.jpg" alt="任務詳情的附件區：會議紀錄.txt，有大小、上傳人、時間，以及下載和刪除按鈕" loading="lazy" width="800"></a><figcaption>第 3 項：上傳後的附件。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/12-time-form.jpg" target="_blank" rel="noopener"><img src="img/adv/12-time-form.jpg" alt="報工時表單：任務、類別、時數、做了什麼" loading="lazy" width="400"></a><figcaption>第 6 項：報工時表單。只列得出執行中（或延時申請中）的任務。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/13-time-done.jpg" target="_blank" rel="noopener"><img src="img/adv/13-time-done.jpg" alt="工時頁：這一天的清單多了剛報的產品研發 3 小時，合計跟著更新" loading="lazy" width="800"></a><figcaption>第 6 項：報完後的清單和合計。截圖這天之前還報過另一個任務 3 小時，所以合計是 6；你只報一筆就是 3。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/10-note.png" target="_blank" rel="noopener"><img src="img/adv/10-note.png" alt="任務詳情的備註區：一則學員寫的備註，有作者和時間" loading="lazy" width="726"></a><figcaption>第 1 項：備註。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/11-attachment.png" target="_blank" rel="noopener"><img src="img/adv/11-attachment.png" alt="任務詳情的附件區：會議紀錄.txt，有大小、上傳人、時間，以及下載和刪除按鈕" loading="lazy" width="726"></a><figcaption>第 3 項：上傳後的附件。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/12-time-form.png" target="_blank" rel="noopener"><img src="img/adv/12-time-form.png" alt="報工時表單：任務、類別、時數、做了什麼" loading="lazy" width="320"></a><figcaption>第 6 項：報工時表單。只列得出執行中（或延時申請中）的任務。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/13-time-done.png" target="_blank" rel="noopener"><img src="img/adv/13-time-done.png" alt="工時頁：這一天合計 3 小時，清單是剛報的「準備週會簡報」產品研發 3 小時" loading="lazy" width="790"></a><figcaption>第 6 項：報完後的清單和合計。報了 3 小時，這一天的合計就是 3。</figcaption></figure>
 </section>
 
 <section data-step data-min="40" data-title="完整流程與 QS 對照">
@@ -86,10 +86,10 @@
     <li>申請關閉 → administrator 同意 → 已關閉。</li>
     <li>打開工作檯最下面「教學用：最近的 GraphQL 請求與回應」，找到剛才的 <code>RequestProlong</code>、<code>ActOnTodo</code>，看前端送了什麼、BFF 回了什麼。</li>
   </ol>
-  <figure class="shot"><a href="img/adv/20-my-tasks-closed.jpg" target="_blank" rel="noopener"><img src="img/adv/20-my-tasks-closed.jpg" alt="我的任務：剛關閉的任務排在已關閉的那一組" loading="lazy" width="800"></a><figcaption>走完之後，任務在「我的任務」排到已關閉的那一組。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/21-graphql-log.jpg" target="_blank" rel="noopener"><img src="img/adv/21-graphql-log.jpg" alt="教學用 GraphQL 紀錄面板：每一筆請求的 operationName、query、變數和回應" loading="lazy" width="800"></a><figcaption>GraphQL 紀錄：前端只跟 BFF 說話，看不到任何 QS 的單元或 F 開頭欄位。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/20-my-tasks-closed.png" target="_blank" rel="noopener"><img src="img/adv/20-my-tasks-closed.png" alt="我的任務：兩個任務都是已關閉，預計完成日是延時後的日期" loading="lazy" width="1126"></a><figcaption>走完之後，任務在「我的任務」排到已關閉的那一組。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/21-graphql-log.png" target="_blank" rel="noopener"><img src="img/adv/21-graphql-log.png" alt="教學用 GraphQL 紀錄面板：每一筆請求的 operationName、query、變數和回應" loading="lazy" width="1126"></a><figcaption>GraphQL 紀錄：前端只跟 BFF 說話，看不到任何 QS 的單元或 F 開頭欄位。</figcaption></figure>
   <h2>在 QS 網頁對照</h2>
-  <p>QS 網頁的首頁「即時提醒」會告訴你流程完成了。到 <span class="path">辦公自動化 → 工作管理 → 任務 → 任務</span>，雙擊剛才的任務，左邊依序點「附件」「備註」「工時日誌明細」：</p>
+  <p>QS 網頁會通知你流程完成了：開著 QS 時，右下角會跳出「即時提醒」；之後才登入的話，看右上角「系統消息」。到 <span class="path">辦公自動化 → 工作管理 → 任務 → 任務</span>，雙擊剛才的任務，左邊依序點「附件」「備註」「工時日誌明細」：</p>
   <table>
     <tr><th>工作檯</th><th>QS 網頁</th></tr>
     <tr><td>任務狀態「已關閉」、預計完成日</td><td>任務列表的「狀態」「預計結束時間」</td></tr>
@@ -98,11 +98,11 @@
     <tr><td>工時</td><td>任務的「工時日誌明細」</td></tr>
     <tr><td>延時申請</td><td>任務的「延時申請-任務」</td></tr>
   </table>
-  <figure class="shot"><a href="img/adv/22-qs-home.jpg" target="_blank" rel="noopener"><img src="img/adv/22-qs-home.jpg" alt="QS 首頁右下角的即時提醒：送出的流程已經完成" loading="lazy" width="800"></a><figcaption>QS 首頁的即時提醒：工作檯送出的任務、延時流程都完成了。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/24-qs-task-grid.jpg" target="_blank" rel="noopener"><img src="img/adv/24-qs-task-grid.jpg" alt="QS 任務列表：同一個任務，狀態已關閉，預計結束時間是延時後的日期" loading="lazy" width="800"></a><figcaption>QS 任務列表裡的同一筆：已關閉，預計結束時間是延時後的日期。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/26-qs-task-attachment.jpg" target="_blank" rel="noopener"><img src="img/adv/26-qs-task-attachment.jpg" alt="QS 任務的附件頁：工作檯上傳的會議紀錄.txt" loading="lazy" width="800"></a><figcaption>QS 任務的「附件」：工作檯上傳的檔案。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/27-qs-task-note.jpg" target="_blank" rel="noopener"><img src="img/adv/27-qs-task-note.jpg" alt="QS 任務的備註頁：工作檯寫的備註" loading="lazy" width="800"></a><figcaption>QS 任務的「備註」。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/28-qs-task-time.jpg" target="_blank" rel="noopener"><img src="img/adv/28-qs-task-time.jpg" alt="QS 任務的工時日誌明細：工作檯報的 3 小時" loading="lazy" width="800"></a><figcaption>QS 任務的「工時日誌明細」：工作檯報的工時。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/22-qs-home.png" target="_blank" rel="noopener"><img src="img/adv/22-qs-home.png" alt="QS 的系統消息清單：四則「您送出的流程…已經完成」，包含兩個任務和它們的延時" loading="lazy" width="1266"></a><figcaption>QS 右上角「系統消息」：工作檯送出的任務、延時流程都完成了。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/24-qs-task-grid.png" target="_blank" rel="noopener"><img src="img/adv/24-qs-task-grid.png" alt="QS 任務列表：同一個任務，狀態已關閉，預計結束時間是延時後的日期" loading="lazy" width="1266"></a><figcaption>QS 任務列表裡的同一筆：已關閉，預計結束時間是延時後的日期。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/26-qs-task-attachment.png" target="_blank" rel="noopener"><img src="img/adv/26-qs-task-attachment.png" alt="QS 任務的附件頁：工作檯上傳的會議紀錄.txt" loading="lazy" width="1000"></a><figcaption>QS 任務的「附件」：工作檯上傳的檔案。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/27-qs-task-note.png" target="_blank" rel="noopener"><img src="img/adv/27-qs-task-note.png" alt="QS 任務的備註頁：工作檯寫的備註" loading="lazy" width="1000"></a><figcaption>QS 任務的「備註」。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/28-qs-task-time.png" target="_blank" rel="noopener"><img src="img/adv/28-qs-task-time.png" alt="QS 任務的工時日誌明細：2026-12-11 王小明 (學員) 在準備週會簡報報了產品研發 3 小時" loading="lazy" width="1226"></a><figcaption>QS 任務的「工時日誌明細」：工作檯報的工時。</figcaption></figure>
   <div class="note"><p>QS 任務表單上的「實際時數」不會因為工作檯報工時而變；這是 API 和 QS 畫面的差別，工作檯用自己加總的「我報的工時」。</p></div>
 </section>
 

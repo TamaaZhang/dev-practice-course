@@ -259,16 +259,19 @@ a.btn:hover { text-decoration: none; }
   <p>字典就是下拉選單的選項：資料庫存英文代碼，畫面顯示中文。</p>
   <ol class="steps">
     <li>左側選單 <span class="path">系統管理 → 基礎設定 → 其它 → 字典設定</span>。
-      <figure class="shot"><a href="img/stage1/d1.jpg" target="_blank" rel="noopener"><img src="img/stage1/d1.jpg" alt="系統管理的基礎設定選單，紅框標出「其它」底下的「字典設定」" loading="lazy" width="667"></a></figure></li>
+      <figure class="shot"><a href="img/stage1/d1.png" target="_blank" rel="noopener"><img src="img/stage1/d1.png" alt="系統管理的基礎設定選單，紅框標出「其它」底下的「字典設定」" loading="lazy" width="760"></a></figure></li>
     <li>按「新增」，名稱填 <span class="cp"><code>會議室地點</code></span>，按「保存」。
-      <figure class="shot"><a href="img/stage1/d3.jpg" target="_blank" rel="noopener"><img src="img/stage1/d3.jpg" alt="字典新增視窗，紅框標出名稱「會議室地點」和「保存」按鈕" loading="lazy" width="841"></a></figure></li>
-    <li>左側點「字典項」，按「新增」兩次，填兩個字典項：
+      <figure class="shot"><a href="img/stage1/d2.png" target="_blank" rel="noopener"><img src="img/stage1/d2.png" alt="字典設定清單，紅框標出「新增」按鈕" loading="lazy" width="1182"></a></figure>
+      <figure class="shot"><a href="img/stage1/d3.png" target="_blank" rel="noopener"><img src="img/stage1/d3.png" alt="字典新增視窗，紅框標出名稱「會議室地點」和「保存」按鈕" loading="lazy" width="1252"></a></figure>
+      保存後會跳出「保存成功，是否繼續新增？」，按<strong>「取消」</strong>留在這個字典（按「確定」會開一張新的空白字典）。
+      <figure class="shot"><a href="img/stage1/d3b.png" target="_blank" rel="noopener"><img src="img/stage1/d3b.png" alt="訊息視窗「保存成功，是否繼續新增？」，紅框標出「取消」" loading="lazy" width="330"></a></figure></li>
+    <li>左側點「字典項」，按「新增」兩次，填兩個字典項。新增出來的是表格裡的空白列，<strong>在「值」「文字」的格子上點兩下</strong>才能打字：
       <table>
         <tr><th>值（存進資料庫）</th><th>顯示文字</th></tr>
         <tr><td><span class="cp"><code>Taipei</code></span></td><td>台北</td></tr>
         <tr><td><span class="cp"><code>OtherSite</code></span></td><td>其他據點</td></tr>
       </table>
-      <figure class="shot"><a href="img/stage1/d4.jpg" target="_blank" rel="noopener"><img src="img/stage1/d4.jpg" alt="字典項清單，紅框標出左側「字典項」、「新增」按鈕和兩筆字典項" loading="lazy" width="1067"></a></figure>
+      <figure class="shot"><a href="img/stage1/d4.png" target="_blank" rel="noopener"><img src="img/stage1/d4.png" alt="字典項清單，紅框標出左側「字典項」、「新增」「保存」按鈕和 Taipei 台北、OtherSite 其他據點兩筆" loading="lazy" width="1252"></a></figure>
     </li>
     <li>按「保存」。</li>
   </ol>
@@ -279,7 +282,7 @@ a.btn:hover { text-decoration: none; }
   <div class="meta"></div>
   <ol class="steps">
     <li><span class="path">系統管理 → 進階設定 → 單元設定</span>，按「新增」旁的箭頭，選<strong>實體單元（基於關聯式資料庫）</strong>。
-      <figure class="shot"><a href="img/stage1/u2.jpg" target="_blank" rel="noopener"><img src="img/stage1/u2.jpg" alt="單元設定清單，紅框標出「新增」和選單裡的「實體單元（基於關聯式資料庫）」" loading="lazy" width="1067"></a></figure></li>
+      <figure class="shot"><a href="img/stage1/u2.png" target="_blank" rel="noopener"><img src="img/stage1/u2.png" alt="單元設定清單，紅框標出「新增」和選單裡的「實體單元（基於關聯式資料庫）」" loading="lazy" width="1442"></a></figure></li>
     <li>基本資料：
       <table>
         <tr><th>項目</th><th>值</th></tr>
@@ -289,10 +292,11 @@ a.btn:hover { text-decoration: none; }
         <tr><td>資料表</td><td><span class="cp"><code>TpDemoMeetingRoom</code></span></td></tr>
         <tr><td>支援項目</td><td>全部不勾</td></tr>
       </table>
-      <figure class="shot"><a href="img/stage1/u3.jpg" target="_blank" rel="noopener"><img src="img/stage1/u3.jpg" alt="會議室單元的表單，紅框標出名稱、編碼、所屬模組、資料表" loading="lazy" width="837"></a></figure>
+      <figure class="shot"><a href="img/stage1/u3.png" target="_blank" rel="noopener"><img src="img/stage1/u3.png" alt="會議室單元的表單，紅框標出名稱、編碼、所屬模組、資料表" loading="lazy" width="1252"></a></figure>
     </li>
     <li>按「保存」後，左側點「欄位設定」。單元已經有一個預設的名稱欄位 <code>FName</code>，點兩下打開，把標題改成「會議室名稱」，保存。
-      <figure class="shot"><a href="img/stage1/u5.jpg" target="_blank" rel="noopener"><img src="img/stage1/u5.jpg" alt="FName 欄位視窗，紅框標出標題「會議室名稱」" loading="lazy" width="837"></a></figure>
+      <figure class="shot"><a href="img/stage1/u4.png" target="_blank" rel="noopener"><img src="img/stage1/u4.png" alt="會議室的欄位設定，紅框標出左側「欄位設定」和預設的 FName 欄位" loading="lazy" width="1252"></a></figure>
+      <figure class="shot"><a href="img/stage1/u5.png" target="_blank" rel="noopener"><img src="img/stage1/u5.png" alt="FName 欄位視窗，紅框標出標題「會議室名稱」" loading="lazy" width="1252"></a></figure>
       再按「新增」加兩個欄位：
       <table class="fields">
         <tr><th>標題</th><th>資料庫欄位</th><th>類型</th><th>長度</th><th>字典</th><th>必填</th><th>支援查詢</th></tr>
@@ -300,16 +304,20 @@ a.btn:hover { text-decoration: none; }
         <tr><td>地點</td><td><span class="cp"><code>FMeetingRoomLocation</code></span></td><td>只選下拉清單</td><td>32</td><td>會議室地點</td><td>✓</td><td>✓</td></tr>
         <tr><td>樓層</td><td><span class="cp"><code>FMeetingRoomFloor</code></span></td><td>文字方塊</td><td>32</td><td>—</td><td></td><td>✓</td></tr>
       </table>
-      <figure class="shot"><a href="img/stage1/u6.jpg" target="_blank" rel="noopener"><img src="img/stage1/u6.jpg" alt="新增「地點」欄位，紅框標出標題、資料庫欄位、類型「只選下拉清單」、必填、字典「會議室地點」" loading="lazy" width="837"></a><figcaption>「支援查詢」預設已勾，保存後會問「是否繼續新增」，按「確定」就能接著加下一個。</figcaption></figure>
+      <figure class="shot"><a href="img/stage1/u6.png" target="_blank" rel="noopener"><img src="img/stage1/u6.png" alt="新增「地點」欄位，紅框標出標題、資料庫欄位、類型「只選下拉清單」、必填、字典「會議室地點」" loading="lazy" width="1252"></a><figcaption>「支援查詢」預設已勾，保存後會問「是否繼續新增」，按「確定」就能接著加下一個。</figcaption></figure>
       做完欄位清單會像這樣：
-      <figure class="shot"><a href="img/stage1/u7.jpg" target="_blank" rel="noopener"><img src="img/stage1/u7.jpg" alt="會議室的欄位清單，紅框標出 FMeetingRoomFloor、FMeetingRoomLocation、FName 三個欄位" loading="lazy" width="1067"></a></figure>
+      <figure class="shot"><a href="img/stage1/u7.png" target="_blank" rel="noopener"><img src="img/stage1/u7.png" alt="會議室的欄位清單，紅框標出 FMeetingRoomFloor、FMeetingRoomLocation、FName 三個欄位" loading="lazy" width="1252"></a></figure>
     </li>
     <li><strong>把新欄位放到畫面上</strong>：新增的欄位不會自動出現在新增畫面和清單。
       <ol>
-        <li>左側「表單類型」→ 點兩下「預設」→ 左邊點「基本資訊」→ 在「未選擇欄位」選「地點」「樓層」→ 按 <strong>→</strong> 移到「已選擇欄位」→「保存」。</li>
-        <li>左側「列表類型」→ 點兩下那一筆 → 一樣把「地點」「樓層」移到右邊 →「保存」。</li>
+        <li>左側「表單類型」→ 點兩下「預設」→ 左邊點「基本資訊」→ 在「未選擇欄位」選「地點」→ 按 <strong>→</strong> 移到「已選擇欄位」，「樓層」也一樣 →「保存」。
+          <figure class="shot"><a href="img/stage1/f1.png" target="_blank" rel="noopener"><img src="img/stage1/f1.png" alt="會議室的表單類型清單，紅框標出左側「表單類型」和「預設」那一筆" loading="lazy" width="1252"></a></figure>
+          <figure class="shot"><a href="img/stage1/f2.png" target="_blank" rel="noopener"><img src="img/stage1/f2.png" alt="表單類型視窗，紅框標出欄位分組「基本資訊」、未選擇欄位「地點」和向右移的箭頭" loading="lazy" width="765"></a></figure>
+          <figure class="shot"><a href="img/stage1/f3.png" target="_blank" rel="noopener"><img src="img/stage1/f3.png" alt="表單類型視窗，已選擇欄位有會議室名稱、地點、樓層，紅框標出這三個欄位和「保存」" loading="lazy" width="765"></a></figure></li>
+        <li>左側「列表類型」：清單有三筆，點兩下<strong>「是否預設」打勾的那一筆</strong>（會議室列表）→ 一樣把「地點」「樓層」移到右邊 →「保存」。
+          <figure class="shot"><a href="img/stage1/l1.png" target="_blank" rel="noopener"><img src="img/stage1/l1.png" alt="會議室的列表類型清單有三筆，紅框標出「是否預設」打勾的「會議室列表」" loading="lazy" width="1252"></a></figure>
+          <figure class="shot"><a href="img/stage1/l2.png" target="_blank" rel="noopener"><img src="img/stage1/l2.png" alt="列表類型視窗，已選擇欄位有會議室名稱、地點、樓層，紅框標出這三個欄位、向右移的箭頭和「保存」" loading="lazy" width="815"></a></figure></li>
       </ol>
-      <figure class="shot"><a href="img/stage1/f1.jpg" target="_blank" rel="noopener"><img src="img/stage1/f1.jpg" alt="表單類型視窗，紅框標出已選擇欄位裡的會議室名稱、地點、樓層，以及移動箭頭" loading="lazy" width="515"></a></figure>
     </li>
   </ol>
 </section>
@@ -328,10 +336,11 @@ a.btn:hover { text-decoration: none; }
         <tr><td>資料表</td><td><span class="cp"><code>TpDemoMeetingRoomApply</code></span></td></tr>
         <tr><td>支援項目</td><td>只勾「記錄建立資訊」（會自動記下建立部門、建立時間，以及下一步加的建立人）</td></tr>
       </table>
-      <figure class="shot"><a href="img/stage1/a1.jpg" target="_blank" rel="noopener"><img src="img/stage1/a1.jpg" alt="會議室預約單元的表單，紅框標出名稱、編碼、記錄建立資訊、資料表" loading="lazy" width="837"></a></figure>
+      <figure class="shot"><a href="img/stage1/a1.png" target="_blank" rel="noopener"><img src="img/stage1/a1.png" alt="會議室預約單元的表單，紅框標出名稱、編碼、記錄建立資訊、資料表" loading="lazy" width="1252"></a></figure>
       不勾「支援工作流」：預約新增後直接生效，不用簽核。
     </li>
     <li>保存後到「欄位設定」：除了 <code>FId</code>、<code>FName</code>，還會看到「記錄建立資訊」自動加的「建立部門」「建立時間」，不用動。預設的名稱欄位 <code>FName</code> 標題改成「會議主旨」，再新增四個欄位，和一個「建立人」：
+      <figure class="shot"><a href="img/stage1/a2.png" target="_blank" rel="noopener"><img src="img/stage1/a2.png" alt="會議室預約的欄位設定，紅框標出自動加的 FCreateDepartmentId（建立部門）、FCreateTime（建立時間），以及預設的 FName" loading="lazy" width="1252"></a></figure>
       <table class="fields">
         <tr><th>標題</th><th>資料庫欄位</th><th>類型</th><th>字典／實體</th><th>必填</th><th>支援查詢</th></tr>
         <tr><td>會議主旨</td><td><code>FName</code>（預設已有）</td><td>文字方塊</td><td>—</td><td>✓</td><td>✓</td></tr>
@@ -340,14 +349,16 @@ a.btn:hover { text-decoration: none; }
         <tr><td>結束時間</td><td><span class="cp"><code>FNormalMeetingEndDateTime</code></span></td><td>日期時間框</td><td>—</td><td>✓</td><td>✓</td></tr>
         <tr><td>建立人</td><td><span class="cp"><code>FCreateUserId</code></span></td><td>實體框，勾「唯讀」</td><td>員工與職務（<code>Qs.User</code>）</td><td>—</td><td>✓</td></tr>
       </table>
-      <figure class="shot"><a href="img/stage1/a3.jpg" target="_blank" rel="noopener"><img src="img/stage1/a3.jpg" alt="新增「會議室」欄位，紅框標出類型「實體框」和下方實體資訊的實體單元「會議室」" loading="lazy" width="837"></a><figcaption>選「實體框」後，往下捲到「實體資訊」，實體單元選「會議室」。</figcaption></figure>
-      <figure class="shot"><a href="img/stage1/a4.jpg" target="_blank" rel="noopener"><img src="img/stage1/a4.jpg" alt="新增「結束時間」欄位，紅框標出類型「日期時間框」和必填" loading="lazy" width="837"></a></figure>
+      <figure class="shot"><a href="img/stage1/a3.png" target="_blank" rel="noopener"><img src="img/stage1/a3.png" alt="新增「會議室」欄位，紅框標出類型「實體框」和下方實體資訊的實體單元「會議室」" loading="lazy" width="1252"></a><figcaption>選「實體框」後，往下捲到「實體資訊」，實體單元選「會議室」。</figcaption></figure>
+      <figure class="shot"><a href="img/stage1/a4.png" target="_blank" rel="noopener"><img src="img/stage1/a4.png" alt="新增「結束時間」欄位，紅框標出類型「日期時間框」和必填" loading="lazy" width="1252"></a></figure>
       做完欄位清單會像這樣：
-      <figure class="shot"><a href="img/stage1/a5.jpg" target="_blank" rel="noopener"><img src="img/stage1/a5.jpg" alt="會議室預約的欄位清單，紅框標出 FMeetingRoomId、FNormalMeetingEndDateTime、FNormalMeetingStartDateTime" loading="lazy" width="1067"></a><figcaption>這張圖還沒有 <code>FCreateUserId</code>，你的清單會多它一列。</figcaption></figure>
-      「建立人」的資料庫欄位一定要叫 <code>FCreateUserId</code>：配上「記錄建立資訊」，QS 才會在每次新增時自動填入「是誰建的」，不用任何人寫。實體單元按右邊的圓圈，搜尋 <code>Qs.User</code>，點兩下「員工與職務」。勾「唯讀」，不勾必填。
-      <figure class="shot"><a href="img/stage1/a6.jpg" target="_blank" rel="noopener"><img src="img/stage1/a6.jpg" alt="新增欄位視窗：標題「建立人」、資料庫欄位 FCreateUserId、類型「實體框」、勾了唯讀、實體單元「員工與職務」，右上角是保存按鈕" loading="lazy" width="800"></a></figure>
+      <figure class="shot"><a href="img/stage1/a5.png" target="_blank" rel="noopener"><img src="img/stage1/a5.png" alt="會議室預約的欄位清單，紅框標出 FName（會議主旨）、FCreateUserId（建立人）、FMeetingRoomId、FNormalMeetingEndDateTime、FNormalMeetingStartDateTime" loading="lazy" width="1252"></a></figure>
+      「建立人」的資料庫欄位一定要叫 <code>FCreateUserId</code>：配上「記錄建立資訊」，QS 才會在每次新增時自動填入「是誰建的」，不用任何人寫。實體單元按右邊的圓圈，搜尋「員工」，點兩下「員工與職務」。勾「唯讀」，不勾必填。
+      <figure class="shot"><a href="img/stage1/a6.png" target="_blank" rel="noopener"><img src="img/stage1/a6.png" alt="新增欄位視窗：標題「建立人」、資料庫欄位 FCreateUserId、類型「實體框」、勾了唯讀、實體單元「員工與職務」，右上角是保存按鈕" loading="lazy" width="1252"></a></figure>
     </li>
-    <li><strong>把新欄位放到畫面上</strong>：和「會議室」一樣，在「表單類型」（基本資訊）和「列表類型」把「會議室」「開始時間」「結束時間」依序移到「已選擇欄位」，保存。「建立時間」「建立部門」不用移。「建立人」只放「列表類型」就好（驗收時要在清單看它）；不放表單，因為它由 QS 自動填。</li>
+    <li><strong>把新欄位放到畫面上</strong>：和「會議室」一樣，在「表單類型」（基本資訊）和「列表類型」把「會議室」「開始時間」「結束時間」依序移到「已選擇欄位」，保存。「建立時間」「建立部門」不用移。「建立人」只放「列表類型」就好（驗收時要在清單看它）；不放表單，因為它由 QS 自動填。
+      <figure class="shot"><a href="img/stage1/a7.png" target="_blank" rel="noopener"><img src="img/stage1/a7.png" alt="會議室預約的表單類型，已選擇欄位依序是會議主旨、會議室、開始時間、結束時間，建立人留在未選擇欄位" loading="lazy" width="765"></a></figure>
+      <figure class="shot"><a href="img/stage1/a8.png" target="_blank" rel="noopener"><img src="img/stage1/a8.png" alt="會議室預約的列表類型，已選擇欄位依序是會議主旨、會議室、開始時間、結束時間、建立人" loading="lazy" width="815"></a></figure></li>
   </ol>
   <div class="note"><p>預約<strong>不存地點、樓層</strong>：這兩個值屬於會議室，預約只記「哪一間會議室」。BFF 查詢時再從「會議室」帶出地點、樓層。和 Sheet 版「預約」只放會議室編號是同一個道理。</p></div>
 </section>
@@ -364,8 +375,8 @@ a.btn:hover { text-decoration: none; }
     <tr><td>九樓討論室</td><td>台北</td><td>9樓</td></tr>
     <tr><td>十樓大會議室</td><td>台北</td><td>10樓</td></tr>
   </table>
-  <figure class="shot"><a href="img/stage1/r1.jpg" target="_blank" rel="noopener"><img src="img/stage1/r1.jpg" alt="會議室新增畫面，紅框標出會議室名稱、地點、樓層" loading="lazy" width="720"></a></figure>
-  <figure class="shot"><a href="img/stage1/r2.jpg" target="_blank" rel="noopener"><img src="img/stage1/r2.jpg" alt="會議室清單，紅框標出九樓討論室和十樓大會議室兩筆" loading="lazy" width="1067"></a></figure>
+  <figure class="shot"><a href="img/stage1/r1.png" target="_blank" rel="noopener"><img src="img/stage1/r1.png" alt="會議室新增畫面，紅框標出會議室名稱、地點、樓層" loading="lazy" width="1066"></a></figure>
+  <figure class="shot"><a href="img/stage1/r2.png" target="_blank" rel="noopener"><img src="img/stage1/r2.png" alt="會議室清單，紅框標出九樓討論室和十樓大會議室兩筆" loading="lazy" width="1442"></a></figure>
   <h2>會議室預約</h2>
   <p>一樣用網址打開，按「新增」，日期填<strong>今天</strong>：</p>
   <p><span class="cp"><code>http://127.0.0.1:22821/aipower/Demo.MeetingRoomApply.List.page</code></span></p>
@@ -376,10 +387,11 @@ a.btn:hover { text-decoration: none; }
   </table>
   <ul>
     <li>「會議室」：打名稱的一部分（例如「九樓」），按 ↓ 再點跳出的會議室。</li>
-    <li>開始、結束時間：可以直接打 <code>2026-11-25 09:00</code> 這種格式（換成今天的日期）。</li>
+    <li>開始、結束時間：可以直接打 <code>2026-12-11 09:00</code> 這種格式（換成今天的日期）。</li>
   </ul>
-  <figure class="shot"><a href="img/stage1/b1.jpg" target="_blank" rel="noopener"><img src="img/stage1/b1.jpg" alt="會議室預約新增畫面，紅框標出會議主旨、會議室、開始時間、結束時間" loading="lazy" width="720"></a></figure>
-  <figure class="shot"><a href="img/stage1/b2.jpg" target="_blank" rel="noopener"><img src="img/stage1/b2.jpg" alt="會議室預約清單，紅框標出客戶簡報和專案週會兩筆" loading="lazy" width="1067"></a></figure>
+  <figure class="shot"><a href="img/stage1/b0.png" target="_blank" rel="noopener"><img src="img/stage1/b0.png" alt="會議室預約新增畫面，會議室欄打了「九樓」，紅框標出跳出的「九樓討論室」" loading="lazy" width="1066"></a></figure>
+  <figure class="shot"><a href="img/stage1/b1.png" target="_blank" rel="noopener"><img src="img/stage1/b1.png" alt="會議室預約新增畫面，紅框標出會議主旨、會議室、開始時間、結束時間" loading="lazy" width="1066"></a></figure>
+  <figure class="shot"><a href="img/stage1/b2.png" target="_blank" rel="noopener"><img src="img/stage1/b2.png" alt="會議室預約清單，紅框標出客戶簡報和專案週會兩筆，最右邊的建立人是系統管理員" loading="lazy" width="800"></a></figure>
   <div class="note"><p>QS 的資料不會像 Sheet 的 <code>=TODAY()</code> 每天自動變成今天。之後練習時，看板查<strong>建資料的那一天</strong>就看得到。</p></div>
 </section>
 

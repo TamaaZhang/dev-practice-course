@@ -40,7 +40,7 @@
   <div class="meta"></div>
   <p>通行碼是 BFF 和 Apps Script 之間的「暗號」：BFF 呼叫時要帶上，Apps Script 對了才回資料。</p>
   <ol class="steps">
-    <li>在<strong>你自己的終端機</strong>（Windows：PowerShell；Mac：終端機）執行下面這行，會印出一長串亂數，這就是你的通行碼：
+    <li>在<strong>你自己的終端機</strong>（Windows：PowerShell；Mac：終端機，在哪個資料夾都可以）執行下面這行，會印出一長串亂數，這就是你的通行碼：
       <div class="cp block"><code>node -e "console.log(crypto.randomUUID() + crypto.randomUUID())"</code></div>
       <div class="warn"><p>不要請 AI 幫你執行這行：AI 執行的指令，輸出會留在對話紀錄裡。</p></div>
     </li>
@@ -79,7 +79,12 @@
   <h1>填寫 <code>bff/.env</code></h1>
   <div class="meta"></div>
   <ol class="steps">
-    <li>把起始包的 <code>bff/.env.example</code> 複製一份，改名為 <code>bff/.env</code>（同一個資料夾）。</li>
+    <li>照 <a href="stage0.html#5">課前準備「在 bff 資料夾開終端機」</a> 打開終端機，輸入下面這行，把範本複製成 <code>.env</code>：
+      <div class="cp block"><code>copy .env.example .env</code></div>
+      Mac 改用 <span class="cp"><code>cp .env.example .env</code></span>。沒有出現錯誤訊息就是成功了。</li>
+    <li>用記事本打開它（Windows）：
+      <div class="cp block"><code>notepad .env</code></div>
+      Mac 改用 <span class="cp"><code>open -e .env</code></span>（用「文字編輯」打開）。</li>
     <li>填入（等號後面直接接值，不用加引號）：
       <table>
         <tr><th>這一行</th><th>填什麼</th></tr>
@@ -87,8 +92,9 @@
         <tr><td><span class="cp"><code>SHEET_API_TOKEN=</code></span></td><td>你的通行碼</td></tr>
       </table>
     </li>
-    <li>存檔。</li>
+    <li>按 Ctrl+S（Mac：⌘S）存檔，關掉記事本。</li>
   </ol>
+  <div class="note"><p>為什麼不在檔案總管直接複製、改名？Windows 預設隱藏副檔名，改出來常常變成 <code>.env.txt</code>，BFF 會讀不到；Mac 的 Finder 則看不到 <code>.</code> 開頭的檔案。用指令最不會出錯。</p></div>
   <h2>為什麼通行碼放在 <code>.env</code></h2>
   <p>通行碼放在 <code>.env</code>，是為了不寫進程式碼、不跟著程式上傳到 git，也不留在對話紀錄裡（對話內容會送到雲端）。以後在公司接正式系統的密碼，也是這樣處理。</p>
   <p>程式執行時才從 <code>.env</code> 取得通行碼，所以 AI 寫程式不需要知道它；起始包也已經請 AI 不要讀 <code>.env</code>。網址、工作表名稱、欄位名稱不是秘密，直接告訴 AI 沒關係。</p>
@@ -104,7 +110,7 @@
       Codex 使用者：把起始包 <code>提示詞/1_查詢.md</code> 的內容整份貼上。</li>
     <li>AI 會先問你三件事：前面四段準備做完了嗎、試算表有今天的預約嗎、Node 版本對嗎。都是就回答「是」。</li>
     <li>AI 開始寫程式（時間依電腦和 AI 速度而定）。它每寫完一個檔案會說明那個檔案負責什麼，邊看邊問沒關係。</li>
-    <li>AI 寫完會告訴你下一步：在 <code>bff</code> 資料夾執行 <code>npm start</code>，打開 <a href="http://localhost:4000" target="_blank" rel="noopener">http://localhost:4000</a>。</li>
+    <li>AI 寫完會告訴你下一步：在 <code>bff</code> 資料夾執行 <code>npm start</code>（怎麼開終端機：<a href="stage0.html#5">課前準備「在 bff 資料夾開終端機」</a>），打開 <a href="http://localhost:4000" target="_blank" rel="noopener">http://localhost:4000</a>。</li>
   </ol>
 </section>
 
@@ -114,7 +120,7 @@
   <h2>為什麼要驗收</h2>
   <p>AI 自己跑的測試是它自己寫的，用的是假資料，不會連你真的 試算表，也不會打開瀏覽器操作；它說「完成了」，不等於做出來的是你要的。只有實際打開看板，才知道 BFF 真的讀得到你的試算表、日期和排序都對。第 5 項確認壞的輸入會被 BFF 擋下，回給前端的錯誤只有代碼和追蹤編號，不會洩漏內部細節。</p>
   <p>怎麼驗收：照下面的測試案例實際操作一次，看到的和「預期結果」一樣就過；不一樣，把你看到的畫面文字或錯誤代碼告訴 AI，請它找原因修好。</p>
-  <p>先在 <code>bff</code> 執行 <code>npm start</code>，打開 <code>http://localhost:4000</code>。</p>
+  <p>先在 <code>bff</code> 資料夾的終端機執行 <code>npm start</code>（<a href="stage0.html#5">課前準備「在 bff 資料夾開終端機」</a>），打開 <code>http://localhost:4000</code>。</p>
   <h2>測試案例</h2>
   <table>
     <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
@@ -136,7 +142,7 @@
   <p>看板帳號放在試算表的「使用者」工作表。密碼<strong>只存雜湊</strong>：一串從密碼算出來的亂碼，還原不回密碼。就算試算表外流，別人也拿不到你的密碼。</p>
   <ol class="steps">
     <li>自己想一個這門課專用的<strong>新密碼</strong>（8 個字以上），之後登入看板就用它，請記住。<strong>不要用公司或個人帳號的密碼。</strong></li>
-    <li>在<strong>你自己的終端機</strong>，到起始包的 <code>bff</code> 資料夾執行：
+    <li>在<strong>你自己的終端機</strong>，到起始包的 <code>bff</code> 資料夾執行（怎麼開：<a href="stage0.html#5">課前準備「在 bff 資料夾開終端機」</a>；如果 BFF 正在跑，另開一個視窗）：
       <div class="cp block"><code>npm run hash-password</code></div>
       畫面會分兩步問你，打字時只會顯示 <code>*</code>：
       <ol>

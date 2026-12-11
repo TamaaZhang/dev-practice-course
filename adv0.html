@@ -231,7 +231,10 @@ a.btn:hover { text-decoration: none; }
   <ol class="steps">
     <li>用 <code>administrator</code> 登入 QS 網頁（<code>http://127.0.0.1:22821/aipower/</code>）。</li>
     <li>客戶關係管理 → 服務 → 專案 → 專案 → 勾「測試專案-個人工作檯」→ 打開 → 左邊<strong>「授權」</strong>→ 新增 ▾ → <strong>職務</strong> → 勾你的職務（例如「王小明 (學員)」）→ 確定 → 在那一列勾<strong>「查看」「修改」</strong>→ 保存。
-      <figure class="shot"><a href="img/adv/44-account-project-auth.jpg" target="_blank" rel="noopener"><img src="img/adv/44-account-project-auth.jpg" alt="專案：測試專案-個人工作檯的授權頁，清單有一列：類型職務、名稱「測試學員三 (學員)」，查看和修改打勾" loading="lazy" width="800"></a><figcaption>專案視窗左邊的「授權」：誰看得到、改得到這個專案，由這裡決定。加好職務、勾查看和修改，按保存。</figcaption></figure>
+      <figure class="shot"><a href="img/adv/a0-1.png" target="_blank" rel="noopener"><img src="img/adv/a0-1.png" alt="客戶關係管理的服務 → 專案 → 專案清單，紅框標出左側選單、勾選的測試專案-個人工作檯和「打開」" loading="lazy" width="1442"></a></figure>
+      <figure class="shot"><a href="img/adv/a0-2.png" target="_blank" rel="noopener"><img src="img/adv/a0-2.png" alt="專案視窗，紅框標出左邊的「授權」和「新增」選單裡的「職務」" loading="lazy" width="1252"></a></figure>
+      <figure class="shot"><a href="img/adv/a0-3.png" target="_blank" rel="noopener"><img src="img/adv/a0-3.png" alt="員工與職務選擇視窗，勾選「王小明 (學員)」和「確定」" loading="lazy" width="916"></a></figure>
+      <figure class="shot"><a href="img/adv/44-account-project-auth.png" target="_blank" rel="noopener"><img src="img/adv/44-account-project-auth.png" alt="專案：測試專案-個人工作檯的授權頁，清單有一列：類型職務、名稱「王小明 (學員)」，查看和修改打勾" loading="lazy" width="1170"></a><figcaption>專案視窗左邊的「授權」：誰看得到、改得到這個專案，由這裡決定。加好職務、勾查看和修改，按保存。</figcaption></figure>
     </li>
     <li>登出 administrator，用你自己的帳號登入 QS 網頁，打開「客戶關係管理 → 服務 → 專案 → 專案」，看得到這個專案就完成。</li>
   </ol>
@@ -253,10 +256,13 @@ a.btn:hover { text-decoration: none; }
   <ol class="steps">
     <li>進階起始包已經在初階拿到的<strong>學員起始包</strong>裡：<code>進階</code> 資料夾（例如 <code>C:\bff-course\學員起始包\進階</code>），不用再下載。講師發了更新版的話，解壓縮後用新的 <code>進階</code> 資料夾。</li>
     <li>用 Claude Code 打開這個 <code>進階</code> 資料夾（不是外面那層 <code>學員起始包</code>，也不是 <code>初階</code>）。輸入 <span class="cp"><code>/</code></span>，清單裡看得到 <code>wb-login</code>、<code>wb-tasks</code>、<code>wb-files-time</code>、<code>wb-clock</code> 四個步驟指令（<code>wb-clock</code> 是延伸題，有時間再做）。</li>
-    <li>在 <code>bff</code> 資料夾把 <code>.env.example</code> 複製成 <code>.env</code>。進階只要一行設定，<strong>沒有任何密碼</strong>：
+    <li>在<strong>進階</strong>的 <code>bff</code> 資料夾開終端機（例如 <code>C:\bff-course\學員起始包\進階\bff</code>；開法和初階一樣，見 <a href="stage0.html#5">課前準備「在 bff 資料夾開終端機」</a>）。初階的 BFF 如果還在跑，先在它的視窗按 Ctrl+C 停掉。</li>
+    <li>把範本複製成 <code>.env</code>：
+      <div class="cp block"><code>copy .env.example .env</code></div>
+      Mac 改用 <span class="cp"><code>cp .env.example .env</code></span>。範本裡已經有這一行，不用改，<strong>沒有任何密碼</strong>：
       <div class="cp block pre"><code>QS_BASE_URL=http://127.0.0.1:22821/aipower</code></div>
     </li>
-    <li>在 <code>bff</code> 資料夾執行 <span class="cp"><code>npm install</code></span>。</li>
+    <li>在同一個視窗執行 <span class="cp"><code>npm install</code></span>，等它跑完（第一次要一兩分鐘，最後沒有紅色的 <code>ERR!</code> 就好）。</li>
   </ol>
   <div class="note"><p>為什麼 <code>.env</code> 裡沒有密碼？和初階階段三一樣，BFF 用登入者自己的登入呼叫 QS，自己不需要任何帳號。</p></div>
 </section>

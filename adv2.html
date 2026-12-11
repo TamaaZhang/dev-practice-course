@@ -238,7 +238,7 @@ a.btn:hover { text-decoration: none; }
     <li>在 Claude Code 輸入：<span class="cp"><code>/wb-tasks</code></span></li>
     <li>AI 會先確認階段一驗收過了、你知道 administrator 的密碼（<strong>不要告訴 AI 密碼</strong>，回答「知道」就好）。</li>
     <li>AI 會在 BFF 加上：建任務、改任務、送審、處理待辦、回報進度、延時申請、關閉申請，以及每一步的狀態檢查；前端加上建任務表單、任務詳情對話框和待辦的按鈕。</li>
-    <li>寫完後 <span class="cp"><code>npm test</code></span> 全部通過，再 <span class="cp"><code>npm start</code></span>，重新登入。</li>
+    <li>寫完後在剛剛按 Ctrl+C 的那個終端機（進階 <code>bff</code> 資料夾）執行 <span class="cp"><code>npm test</code></span>，全部通過；再 <span class="cp"><code>npm start</code></span>，重新登入。</li>
   </ol>
   <div class="warn"><p>這一步開始會<strong>真的寫進你的 QS</strong>。送審後的任務在 QS 刪不掉（只能走流程不同意），所以驗收時任務名稱取一個看得出是練習的名字。</p></div>
 </section>
@@ -257,9 +257,9 @@ a.btn:hover { text-decoration: none; }
     <tr><td>2</td><td>故意把完成日填得比開始日早，再建一次</td><td>「日期範圍不對」，沒有建出任務</td></tr>
     <tr><td>3</td><td>在第 1 項的任務按「送出審核」</td><td>狀態變「審核中」；修改表單不見了</td></tr>
   </table>
-  <figure class="shot"><a href="img/adv/04-create-task.jpg" target="_blank" rel="noopener"><img src="img/adv/04-create-task.jpg" alt="建任務表單：任務名稱、開始日、完成日、預估工時、說明" loading="lazy" width="400"></a><figcaption>第 1 項：建任務表單。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/05-task-new.jpg" target="_blank" rel="noopener"><img src="img/adv/05-task-new.jpg" alt="新建的任務詳情：狀態新增，下方有修改後送出審核的表單" loading="lazy" width="800"></a><figcaption>第 1 項：建好的任務是「新增」，按「送出審核」才會進 QS 的工作流。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/06-task-submitted.jpg" target="_blank" rel="noopener"><img src="img/adv/06-task-submitted.jpg" alt="送出審核後狀態變成審核中，下方出現已送出審核的提示" loading="lazy" width="800"></a><figcaption>第 3 項：送出後狀態是「審核中」。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/04-create-task.png" target="_blank" rel="noopener"><img src="img/adv/04-create-task.png" alt="建任務表單：任務名稱、開始日、完成日、預估工時、說明" loading="lazy" width="1146"></a><figcaption>第 1 項：建任務表單。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/05-task-new.png" target="_blank" rel="noopener"><img src="img/adv/05-task-new.png" alt="新建的任務詳情：狀態新增，下方有修改後送出審核的表單" loading="lazy" width="772"></a><figcaption>第 1 項：建好的任務是「新增」，按「送出審核」才會進 QS 的工作流。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/06-task-submitted.png" target="_blank" rel="noopener"><img src="img/adv/06-task-submitted.png" alt="送出審核後狀態變成審核中，修改表單不見了" loading="lazy" width="772"></a><figcaption>第 3 項：送出後狀態是「審核中」。</figcaption></figure>
   <h2>分派、接下任務</h2>
   <table>
     <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
@@ -268,7 +268,7 @@ a.btn:hover { text-decoration: none; }
     <tr><td>6</td><td>回你的視窗 → 待辦 → 重新整理</td><td>同一個任務在「執行審核」，按鈕是同意、退回、不同意；分頁上有待辦數字</td></tr>
     <tr><td>7</td><td>意見填「收到，開始執行。」，按「同意」</td><td>待辦清空；「我的任務」裡這個任務變「執行中」</td></tr>
   </table>
-  <figure class="shot"><a href="img/adv/06b-todo-accept.jpg" target="_blank" rel="noopener"><img src="img/adv/06b-todo-accept.jpg" alt="學員的待辦：執行審核這一關，有同意、退回、不同意三個按鈕和意見欄" loading="lazy" width="800"></a><figcaption>第 6 項：分派後，執行審核回到負責人自己。administrator 的待辦也長這樣，只是按鈕不同。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/06b-todo-accept.png" target="_blank" rel="noopener"><img src="img/adv/06b-todo-accept.png" alt="學員的待辦：執行審核這一關，有同意、退回、不同意三個按鈕和意見欄" loading="lazy" width="1126"></a><figcaption>第 6 項：分派後，執行審核回到負責人自己。administrator 的待辦也長這樣，只是按鈕不同。</figcaption></figure>
   <h2>進度、延時、關閉</h2>
   <table>
     <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
@@ -287,12 +287,12 @@ a.btn:hover { text-decoration: none; }
   <pre><code>fetch('/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ operationName: 'CloseTask', query: 'mutation CloseTask($id: ID!) { closeTask(id: $id, finishDescription: "再關一次") { id status } }', variables: { id: '任務編號' } }) })
   .then(r =&gt; r.json()).then(console.log)</code></pre>
-  <figure class="shot"><a href="img/adv/09-progress.jpg" target="_blank" rel="noopener"><img src="img/adv/09-progress.jpg" alt="任務詳情：進度更新為 50%，下方有申請延時和申請關閉" loading="lazy" width="800"></a><figcaption>第 8 項：執行中的任務可以回報進度、申請延時、申請關閉。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/14-prolong-form.jpg" target="_blank" rel="noopener"><img src="img/adv/14-prolong-form.jpg" alt="申請延時表單：新的完成日、還需要幾小時、原因" loading="lazy" width="800"></a><figcaption>第 10 項：延時申請。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/15-prolong-pending.jpg" target="_blank" rel="noopener"><img src="img/adv/15-prolong-pending.jpg" alt="送出延時後狀態是延時申請中，預計完成日還是原本的日期" loading="lazy" width="800"></a><figcaption>第 10 項：審核同意前，預計完成日不會變。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/16-prolong-approved.jpg" target="_blank" rel="noopener"><img src="img/adv/16-prolong-approved.jpg" alt="延時同意後狀態回到執行中，預計完成日延後" loading="lazy" width="800"></a><figcaption>第 11 項：同意後預計完成日延後。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/18-close-pending.jpg" target="_blank" rel="noopener"><img src="img/adv/18-close-pending.jpg" alt="送出關閉申請後狀態是關閉審核中" loading="lazy" width="800"></a><figcaption>第 12 項：關閉也要審核。</figcaption></figure>
-  <figure class="shot"><a href="img/adv/19-task-closed.jpg" target="_blank" rel="noopener"><img src="img/adv/19-task-closed.jpg" alt="任務狀態已關閉，只剩備註和附件" loading="lazy" width="800"></a><figcaption>第 13 項：已關閉的任務不能再報進度、延時或關閉。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/09-progress.png" target="_blank" rel="noopener"><img src="img/adv/09-progress.png" alt="任務詳情：進度更新為 50%，下方有申請延時和申請關閉" loading="lazy" width="760"></a><figcaption>第 8 項：執行中的任務可以回報進度、申請延時、申請關閉。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/14-prolong-form.png" target="_blank" rel="noopener"><img src="img/adv/14-prolong-form.png" alt="申請延時表單：新的完成日、還需要幾小時、原因" loading="lazy" width="703"></a><figcaption>第 10 項：延時申請。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/15-prolong-pending.png" target="_blank" rel="noopener"><img src="img/adv/15-prolong-pending.png" alt="送出延時後狀態是延時申請中，預計完成日還是原本的日期" loading="lazy" width="760"></a><figcaption>第 10 項：審核同意前，預計完成日不會變。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/16-prolong-approved.png" target="_blank" rel="noopener"><img src="img/adv/16-prolong-approved.png" alt="延時同意後狀態回到執行中，預計完成日延後" loading="lazy" width="760"></a><figcaption>第 11 項：同意後預計完成日延後。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/18-close-pending.png" target="_blank" rel="noopener"><img src="img/adv/18-close-pending.png" alt="送出關閉申請後狀態是關閉審核中" loading="lazy" width="760"></a><figcaption>第 12 項：關閉也要審核。</figcaption></figure>
+  <figure class="shot"><a href="img/adv/19-task-closed.png" target="_blank" rel="noopener"><img src="img/adv/19-task-closed.png" alt="任務狀態已關閉，回報進度、申請延時、申請關閉都不見了" loading="lazy" width="760"></a><figcaption>第 13 項：已關閉的任務不能再報進度、延時或關閉。</figcaption></figure>
   <div class="note"><p>第 10、11 項是這一步的重點：<strong>按下送出不等於生效</strong>。延時、關閉都要等工作流的審核人同意，QS 才會真的改資料。工作檯畫面上的提示也是這樣寫的。</p></div>
 </section>
 

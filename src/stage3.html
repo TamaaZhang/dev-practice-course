@@ -59,17 +59,34 @@
   <p>職務這階段用不到，但<strong>進階課的個人工作檯</strong>要靠它（任務、工時都掛在職務上）。初階和進階用同一個 QS、同一個帳號，現在一次建好，進階就不用重來。</p>
   <ol class="steps">
     <li>用 <code>administrator</code> 登入 QS（<a href="http://127.0.0.1:22821/aipower/" target="_blank" rel="noopener">http://127.0.0.1:22821/aipower/</a>）。</li>
-    <li>左側選單 <span class="path">系統管理 → 基礎設定 → 組織架構 → 部門</span>，打開「集團」，點左邊的「員工」，按「新增」。（直接開「員工」那一頁沒有「新增」按鈕。）</li>
-    <li>「備註姓名」填你的名字（看板右上角和預約人會顯示它），「備註性別」「備註行動電話」「備註電子信箱」照畫面填，按「保存」；問「是否繼續新增」選「取消」。其他紅字欄位（語言、班別類型、一般員工設定檔、假別設定檔、員工類型、到職日期）和「上層主管」都已經預設好，不用改。關掉員工表單，回到「集團」視窗。</li>
-    <li>建職務：在「集團」視窗點左邊的「職務」，按「新增」。「職務名」填 <code>學員</code>，按「保存」。</li>
-    <li>把職務連到你的員工：在同一個職務視窗點左邊的「職務代理」（QS 這頁名字取得不好，其實是「這個職務是哪位員工」），按「新增」，選你剛建的員工，按「確定」。勾那一列，按「設為主要員工」，看到「是否負責員工」打勾就好。關掉職務視窗。</li>
+    <li>左側選單 <span class="path">系統管理 → 基礎設定 → 組織架構 → 部門</span>，打開「集團」，點左邊的「員工」，按「新增」。（直接開「員工」那一頁沒有「新增」按鈕。）
+      <figure class="shot"><a href="img/stage3/s1.png" target="_blank" rel="noopener"><img src="img/stage3/s1.png" alt="部門清單，紅框標出「集團」" loading="lazy" width="1442"></a></figure>
+      <figure class="shot"><a href="img/stage3/s2.png" target="_blank" rel="noopener"><img src="img/stage3/s2.png" alt="集團視窗，紅框標出左邊的「員工」和「新增」按鈕" loading="lazy" width="1182"></a></figure></li>
+    <li>「備註姓名」填你的名字（看板右上角和預約人會顯示它），「備註性別」「備註行動電話」「備註電子信箱」照畫面填，按「保存」。其他紅字欄位（語言、班別類型、一般員工設定檔、假別設定檔、員工類型、到職日期）和「上層主管」都已經預設好，不用改。關掉員工表單，回到「集團」視窗。
+      <figure class="shot"><a href="img/stage3/s3.png" target="_blank" rel="noopener"><img src="img/stage3/s3.png" alt="員工新增表單，紅框標出備註姓名「王小明」、備註性別、備註行動電話、備註電子信箱和「保存」" loading="lazy" width="1252"></a></figure></li>
+    <li>建職務：在「集團」視窗點左邊的「職務」，按「新增」。「職務名」填 <code>學員</code>，按「保存」。
+      <figure class="shot"><a href="img/stage3/s4.png" target="_blank" rel="noopener"><img src="img/stage3/s4.png" alt="集團視窗，紅框標出左邊的「職務」和「新增」按鈕" loading="lazy" width="1182"></a></figure>
+      <figure class="shot"><a href="img/stage3/s5.png" target="_blank" rel="noopener"><img src="img/stage3/s5.png" alt="職務新增表單，紅框標出職務名「學員」和「保存」" loading="lazy" width="1252"></a></figure></li>
+    <li>把職務連到你的員工：在同一個職務視窗點左邊的「職務代理」（QS 這頁名字取得不好，其實是「這個職務是哪位員工」），按「新增」，在跳出的員工清單點你剛建的員工，按「確定」。
+      <figure class="shot"><a href="img/stage3/s6.png" target="_blank" rel="noopener"><img src="img/stage3/s6.png" alt="員工選擇視窗，紅框標出「王小明」那一列和「確定」" loading="lazy" width="916"></a></figure>
+      勾那一列，按「設為主要員工」，看到「是否負責員工」打勾就好。關掉職務視窗。
+      <figure class="shot"><a href="img/stage3/s7.png" target="_blank" rel="noopener"><img src="img/stage3/s7.png" alt="職務代理清單，紅框標出勾選的王小明那一列和「設為主要員工」" loading="lazy" width="1252"></a></figure>
+      <figure class="shot"><a href="img/stage3/s8.png" target="_blank" rel="noopener"><img src="img/stage3/s8.png" alt="職務代理清單，紅框標出「是否負責員工」打勾" loading="lazy" width="1252"></a></figure></li>
     <li>回到「集團」視窗點左邊的「員工」，打開你的員工。</li>
-    <li>在員工表單上方工具列按「帳號」→「建立帳號」。名稱、信箱、電話會自動帶入，只要填「登入名」：用英文小寫和數字，例如 <code>wang01</code>（只能有英數字和 <code>.</code> <code>_</code> <code>-</code>，看板才收），按「保存」。QS 會自動把你的職務（例如「王小明 (學員)」）當成這個帳號的身份。一定要在建好職務之後才建帳號，順序反了帳號就沒有職務。</li>
-    <li>左側選單 <span class="path">系統管理 → 基礎設定 → 帳號管理 → 帳號</span>，打開你的帳號，按「設定密碼」，新密碼輸入兩次，按「確定」。</li>
-    <li>讓帳號可以讀寫會議室和預約：左側選單 <span class="path">系統管理 → 基礎設定 → 組織架構 → 角色</span>，打開「預設角色」（每個職務自動都有這個角色），點左邊的「許可權」，切到「辦公自動化」分頁，往下捲到「會議室」「會議室預約」。</li>
+    <li>在員工表單上方工具列按「帳號」→「建立帳號」。名稱、信箱、電話會自動帶入，只要填「登入名」：用英文小寫和數字，例如 <code>wang01</code>（只能有英數字和 <code>.</code> <code>_</code> <code>-</code>，看板才收），按「保存」。
+      <figure class="shot"><a href="img/stage3/s9.png" target="_blank" rel="noopener"><img src="img/stage3/s9.png" alt="員工表單工具列，紅框標出「帳號」選單裡的「建立帳號」" loading="lazy" width="1000"></a></figure>
+      <figure class="shot"><a href="img/stage3/s10.png" target="_blank" rel="noopener"><img src="img/stage3/s10.png" alt="建立帳號視窗，紅框標出登入名「wang01」和「保存」" loading="lazy" width="1252"></a></figure>
+     QS 會自動把你的職務（例如「王小明 (學員)」）當成這個帳號的身份。一定要在建好職務之後才建帳號，順序反了帳號就沒有職務。</li>
+    <li>左側選單 <span class="path">系統管理 → 基礎設定 → 帳號管理 → 帳號</span>，勾你的帳號那一列，按「設定密碼」，新密碼輸入兩次，按「確定」。
+      <figure class="shot"><a href="img/stage3/s11.png" target="_blank" rel="noopener"><img src="img/stage3/s11.png" alt="帳號清單，紅框標出勾選的 wang01 那一列和「設定密碼」" loading="lazy" width="1442"></a></figure>
+      <figure class="shot"><a href="img/stage3/s12.png" target="_blank" rel="noopener"><img src="img/stage3/s12.png" alt="修改密碼視窗，兩個密碼欄（遮住）和紅框標出的「確定」" loading="lazy" width="496"></a></figure></li>
+    <li>讓帳號可以讀寫會議室和預約：左側選單 <span class="path">系統管理 → 基礎設定 → 組織架構 → 角色</span>，打開「預設角色」（每個職務自動都有這個角色），點左邊的「許可權」，切到「辦公自動化」分頁，往下捲到「會議室」「會議室預約」。
+      <figure class="shot"><a href="img/stage3/s13.png" target="_blank" rel="noopener"><img src="img/stage3/s13.png" alt="角色清單，紅框標出「預設角色」" loading="lazy" width="1442"></a></figure>
+      <figure class="shot"><a href="img/stage3/s14.png" target="_blank" rel="noopener"><img src="img/stage3/s14.png" alt="預設角色視窗，紅框標出左邊的「許可權」，上方一排分頁裡有「辦公自動化」" loading="lazy" width="1182"></a></figure></li>
     <li>「會議室」勾「查看」那一格（「全部」那一列）；「會議室預約」勾「新增」「查看」「修改」「刪除」四格（也是「全部」那一列）。按右上角「保存」，看到「保存成功」。
-      <figure class="shot"><a href="img/stage3/p1.jpg" target="_blank" rel="noopener"><img src="img/stage3/p1.jpg" alt="預設角色的許可權頁，辦公自動化分頁：會議室「全部」列勾了查看，會議室預約「全部」列勾了新增、查看、修改、刪除，右下角顯示保存成功" loading="lazy" width="800"></a></figure></li>
-    <li>登出 administrator，用新的登入名稱和密碼登入 QS 一次。如果 QS 要你改密碼，就照畫面改好。能看到 QS 首頁，帳號就建好了。</li>
+      <figure class="shot"><a href="img/stage3/p1.png" target="_blank" rel="noopener"><img src="img/stage3/p1.png" alt="預設角色的許可權頁，辦公自動化分頁：會議室「全部」列勾了查看，會議室預約「全部」列勾了新增、查看、修改、刪除，右下角顯示保存成功" loading="lazy" width="1000"></a></figure></li>
+    <li>登出 administrator，用新的登入名稱和密碼登入 QS 一次。第一次登入 QS 會跳出「修改密碼」，要你換一組新密碼：舊密碼填剛設的，新密碼輸入兩次，按「確定」。之後看板也用這組<strong>新密碼</strong>。如果又跳出「我的頭像」視窗，按「返回」關掉就好。能看到 QS 首頁，帳號就建好了。
+      <figure class="shot"><a href="img/stage3/s15.png" target="_blank" rel="noopener"><img src="img/stage3/s15.png" alt="第一次用 wang01 登入 QS，右上角顯示「王小明 (學員)」，畫面中間跳出修改密碼視窗" loading="lazy" width="1442"></a></figure></li>
   </ol>
   <div class="warn"><p>這個密碼和其他密碼一樣是<strong>秘密</strong>：只在 QS 和看板的登入畫面輸入，不要寫進任何檔案，也不要貼給 AI。登入名稱不是秘密，可以告訴 AI。</p></div>
   <div class="note"><p>為什麼要給權限？看板改接 QS 後，BFF 用<strong>你自己的 QS 登入</strong>讀寫，QS 會依你的角色決定你能看、能改什麼。階段二用 <code>administrator</code> 什麼都能做，所以沒遇到這件事。沒給權限的話，QS <strong>不會報錯，只回空的清單</strong>，看板就像沒有任何會議室和預約。</p></div>
@@ -79,12 +96,13 @@
   <h1>在 <code>bff/.env</code> 加上 QS 設定</h1>
   <div class="meta"></div>
   <ol class="steps">
-    <li>用記事本（Mac：文字編輯）打開 <code>bff/.env</code>，在最下面加上這兩行：
+    <li>在 <code>bff</code> 資料夾的終端機（<a href="stage0.html#5">課前準備「在 bff 資料夾開終端機」</a>）輸入 <span class="cp"><code>notepad .env</code></span>（Mac：<span class="cp"><code>open -e .env</code></span>），打開 <code>.env</code>。</li>
+    <li>確認有這兩行，沒有就加上；<code>DATA_SOURCE=sheet</code> 要改成 <code>qs</code>：
       <div class="cp block pre"><code>DATA_SOURCE=qs
 QS_BASE_URL=http://127.0.0.1:22821/aipower</code></div>
     </li>
     <li>存檔。Sheet 的兩行（<code>SHEET_API_URL</code>、<code>SHEET_API_TOKEN</code>）<strong>留著</strong>：<code>DATA_SOURCE=qs</code> 時用不到，但驗收時會切回 <code>sheet</code> 比較。</li>
-    <li>如果 <code>bff/.env</code> 裡已經有 <code>DATA_SOURCE=sheet</code> 或空的 <code>QS_BASE_URL</code>（從 <code>.env.example</code> 複製來的），直接改那幾行，不要重複加。</li>
+    <li>同一個設定只能出現一次：已經有 <code>DATA_SOURCE=</code> 或 <code>QS_BASE_URL=</code> 那一行，就直接改它，不要重複加。</li>
   </ol>
   <div class="note"><p>為什麼不用填 QS 密碼？BFF 沒有自己的 QS 帳號：每個人登入看板時，BFF 拿他輸入的帳密去登入 QS，之後就用這個登入讀寫。密碼只在看板登入畫面輸入，不寫進任何檔案，也不要貼給 AI。QS 網址不是秘密，可以直接告訴 AI。</p></div>
 </section>
@@ -100,9 +118,9 @@ QS_BASE_URL=http://127.0.0.1:22821/aipower</code></div>
       <div class="note"><p>如果你在階段二用了不同的編碼或欄位名稱，這時告訴 AI 實際的名稱（這是公開資訊），它會寫進 <code>qsUnits.js</code>。</p></div>
     </li>
     <li>AI 開始寫程式。它每寫完一個檔案會說明那個檔案負責什麼。注意看它最後列出的檔案：前端、GraphQL 應該都<strong>沒有</strong>在裡面；service 只多了「把登入的人傳給資料來源」；<code>authService.js</code> 只改了誰來檢查密碼、Session 記下 QS 登入、登出時一起登出 QS。</li>
-    <li>寫完後在 <code>bff</code> 資料夾執行 <code>npm start</code>，終端機應該印出「登入：QS 帳號；會議室和預約：QS」。打開 <a href="http://localhost:4000" target="_blank" rel="noopener">http://localhost:4000</a>，<strong>用你自己的 QS 帳號和密碼登入</strong>（不是 Sheet 的看板帳號），右上角會出現你在 QS 的職務名稱（例如「王小明 (學員)」）。
+    <li>寫完後在 <code>bff</code> 資料夾的終端機執行 <code>npm start</code>，終端機應該印出「登入：QS 帳號；會議室和預約：QS」。打開 <a href="http://localhost:4000" target="_blank" rel="noopener">http://localhost:4000</a>，<strong>用你自己的 QS 帳號和密碼登入</strong>（不是 Sheet 的看板帳號），右上角會出現你在 QS 的職務名稱（例如「王小明 (學員)」）。
       查建範例資料的那一天，會議室後面出現「台北」、看到的是 QS 裡的預約，就是接上了。你的看板外觀可以和下圖不一樣，看的是資料對不對：
-      <figure class="shot"><a href="img/stage3/k1.jpg" target="_blank" rel="noopener"><img src="img/stage3/k1.jpg" alt="看板查 2026/11/25，紅框標出時間軸上從 QS 查到的兩筆預約，和會議室選項的「台北 9樓」" loading="lazy" width="752"></a></figure></li>
+      <figure class="shot"><a href="img/stage3/k1.png" target="_blank" rel="noopener"><img src="img/stage3/k1.png" alt="看板查 2026/12/11，紅框標出時間軸上從 QS 查到的兩筆預約，和會議室選項的「台北 9樓」" loading="lazy" width="800"></a></figure></li>
   </ol>
   <div class="note"><p>QS 的資料不會每天變成「今天」。看板要查<strong>你在階段二建範例資料的那一天</strong>，才看得到「專案週會」「客戶簡報」。</p></div>
 </section>
@@ -129,11 +147,11 @@ QS_BASE_URL=http://127.0.0.1:22821/aipower</code></div>
     <tr><td>8</td><td>刪除那筆</td><td>看板和 QS 清單都不見了</td></tr>
     <tr><td>9</td><td>在「九樓討論室」新增 09:30–10:30</td><td>「這個時段已經有人預約了」（<code>DATA-409</code>），QS 沒有多一筆</td></tr>
     <tr><td>10</td><td>停止 QS（Windows：<code>停止QS.cmd</code>；Mac：<code>bash qs.sh stop</code>），看板再查</td><td>資料來源暫時無法使用（<code>DATA-503</code>），有追蹤編號；終端機沒有印出密碼或 <code>JSESSIONID</code>。做完把 QS 啟動回來（QS 重開後要重新登入看板）</td></tr>
-    <tr><td>11</td><td><code>DATA_SOURCE</code> 改成 <code>sheet</code>，重新 <code>npm start</code></td><td>要用 Sheet 的看板帳號登入，看板變回 Google Sheet 的資料，程式一行都沒改。做完改回 <code>qs</code></td></tr>
+    <tr><td>11</td><td>在跑 BFF 的終端機按 Ctrl+C 停掉，輸入 <code>notepad .env</code>（Mac：<code>open -e .env</code>）把 <code>DATA_SOURCE=qs</code> 改成 <code>sheet</code>、存檔，再 <code>npm start</code></td><td>要用 Sheet 的看板帳號登入，看板變回 Google Sheet 的資料，程式一行都沒改。做完改回 <code>qs</code></td></tr>
   </table>
   <p>第 6 項做完的樣子：看板出現新的那筆，預約人是你的名字；QS 清單按「重新整理」後也多了同一筆，「建立人」是你。</p>
-  <figure class="shot"><a href="img/stage3/l1.jpg" target="_blank" rel="noopener"><img src="img/stage3/l1.jpg" alt="改接 QS 後的看板，紅框標出右上角登入的人和新預約的預約人，都是「測試學員三 (學員)」" loading="lazy" width="850"></a><figcaption>講師試跑的畫面：右上角是登入的人，看板新增的那筆，預約人就是他。</figcaption></figure>
-  <figure class="shot"><a href="img/stage3/e1.jpg" target="_blank" rel="noopener"><img src="img/stage3/e1.jpg" alt="QS 會議室預約列表，紅框標出同一筆預約，建立人是「測試學員三 (學員)」" loading="lazy" width="1067"></a><figcaption>同一筆在 QS 清單裡，「建立人」是登入看板的學員，不是 administrator。</figcaption></figure>
+  <figure class="shot"><a href="img/stage3/l1.png" target="_blank" rel="noopener"><img src="img/stage3/l1.png" alt="改接 QS 後的看板，紅框標出右上角登入的人和新預約「學員週報」16:00–17:00 的預約人，都是「王小明 (學員)」" loading="lazy" width="1110"></a><figcaption>講師試跑的畫面：右上角是登入的人，看板新增的那筆，預約人就是他。</figcaption></figure>
+  <figure class="shot"><a href="img/stage3/e1.png" target="_blank" rel="noopener"><img src="img/stage3/e1.png" alt="QS 會議室預約列表，紅框標出同一筆「學員週報」，建立人是「王小明 (學員)」" loading="lazy" width="1000"></a><figcaption>同一筆在 QS 清單裡，「建立人」是登入看板的學員，不是 administrator。</figcaption></figure>
   <div class="note"><p>第 11 項就是這門課的重點：前端和業務規則完全不知道資料和使用者是從 Sheet 還是 QS 來的。</p></div>
 </section>
 
