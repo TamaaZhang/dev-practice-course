@@ -196,7 +196,7 @@ a.btn:hover { text-decoration: none; }
   <h2>開始前</h2>
   <ul>
     <li>階段三「備註、附件、工時」驗收通過。</li>
-    <li>教材包的 QS 已經有打卡和請假模組；你照進階準備建的帳號，打卡資料（班別、工時設定檔、假別設定檔、員工類型）已經自動帶好預設值，可以直接打卡。</li>
+    <li>QS學員包的 QS 已經有打卡和請假模組；你照進階準備建的帳號，打卡資料（班別、工時設定檔、假別設定檔、員工類型）已經自動帶好預設值，可以直接打卡。</li>
     <li>知道 administrator 的密碼：預補卡和加班申請由 administrator 審核。</li>
   </ul>
 </section>
@@ -317,10 +317,10 @@ a.btn:hover { text-decoration: none; }
   <div class="meta"></div>
   <table>
     <tr><th>看到</th><th>原因</th></tr>
-    <tr><td>「這台 QS 沒有裝打卡模組」</td><td>連到的不是教材包的 QS（例如 <code>.env</code> 的 <code>QS_BASE_URL</code> 指到別台），或 QS 是舊版教材包。確認用的是進階教材包的 QS</td></tr>
+    <tr><td>「這台 QS 沒有裝打卡模組」</td><td>連到的不是QS學員包的 QS（例如 <code>.env</code> 的 <code>QS_BASE_URL</code> 指到別台），或 QS 是舊版教材包。確認用的是進階QS學員包的 QS</td></tr>
     <tr><td>「你的帳號還沒設定好打卡」</td><td>QS 裡你的員工資料缺班別、一般員工設定檔、假別設定檔或員工類型。用 administrator 打開「組織架構 → 員工 → 你的名字」，把這幾欄補上（課程用「一般員工」「課程通用工時」「課程通用假別」「正式職務」），保存後重新登入工作檯</td></tr>
     <tr><td>「你已經打過這個時間之後的卡了」</td><td>今天已經有下班卡（或更晚的卡），QS 不讓你再打比它早的卡</td></tr>
-    <tr><td>送出預補卡或加班申請時，「流程的下一關找不到審核人」</td><td>審核人是 QS 角色「租戶管理員」的成員，教材包的 QS 已經把 administrator 加進去，所以通常是連到別台 QS 才會遇到。真的要加：用 administrator 打開「系統管理 → 基礎設定 → 組織架構 → 角色」的「租戶管理員」，把系統管理員加進成員</td></tr>
+    <tr><td>送出預補卡或加班申請時，「流程的下一關找不到審核人」</td><td>審核人是 QS 角色「租戶管理員」的成員，QS學員包的 QS 已經把 administrator 加進去，所以通常是連到別台 QS 才會遇到。真的要加：用 administrator 打開「系統管理 → 基礎設定 → 組織架構 → 角色」的「租戶管理員」，把系統管理員加進成員</td></tr>
     <tr><td>打卡紀錄的遲到欄位是空的</td><td>QS 不會在打卡紀錄填遲到分鐘數，工作檯也就不顯示；遲到只在打卡當下的確認框看得到</td></tr>
     <tr><td>加班申請一直是「已核准，加班後打卡」</td><td>還沒打加班卡，或預補卡還沒被同意，或 administrator 還沒「確認實際時數」</td></tr>
   </table>
@@ -491,7 +491,8 @@ a.btn:hover { text-decoration: none; }
   const copyIcon = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>';
   const doneIcon = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
   document.querySelectorAll('.cp').forEach(function (wrap) {
-    const text = wrap.querySelector('code').textContent;
+    const code = wrap.querySelector('code');
+    const text = code ? code.textContent : wrap.textContent.trim();
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'copy-btn';

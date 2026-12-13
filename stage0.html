@@ -187,7 +187,7 @@ a.btn:hover { text-decoration: none; }
   <p>開始階段一之前，先把電腦準備好。從公司 OneDrive 下載兩個壓縮檔之後，照這一頁做完就可以上課。本地 QS 到階段二才會用到，那時再啟動。</p>
   <table>
     <tr><th>段落</th><th>做什麼</th><th class="nw">什麼時候用到</th></tr>
-    <tr><td>解壓縮</td><td>把學員起始包、本地 QS 教材包放到電腦上</td><td class="nw">全部</td></tr>
+    <tr><td>解壓縮</td><td>把學員起始包、QS學員包解壓縮到 <code>D:\bff-course</code></td><td class="nw">全部</td></tr>
     <tr><td>安裝 Node.js</td><td>BFF 用它來執行</td><td class="nw">階段一起</td></tr>
     <tr><td>用 Claude Code 打開起始包</td><td>請 AI 寫程式、帶你驗收</td><td class="nw">階段一起</td></tr>
     <tr><td>在 bff 資料夾開終端機</td><td>之後要自己打 <code>npm start</code> 等指令</td><td class="nw">階段一起</td></tr>
@@ -205,16 +205,25 @@ a.btn:hover { text-decoration: none; }
 <section data-step data-min="3" data-title="解壓縮">
   <h1>解壓縮</h1>
   <div class="meta"></div>
+  <p>所有人都放在同一個位置：<strong><code>D:\bff-course</code></strong>。之後講義、講師說的路徑都是這裡，有問題時大家看到的畫面也會一樣。</p>
   <ol class="steps">
-    <li>在電腦上建一個資料夾放課程檔案，例如 <code>C:\bff-course</code>。路徑<strong>不要有空白</strong>，最好也不要放在 OneDrive 同步的資料夾裡。</li>
-    <li>把兩個壓縮檔都解壓縮到這個資料夾（Windows：在壓縮檔上按右鍵 →「解壓縮全部」；Mac：連按兩下）：
-      <table>
-        <tr><th>壓縮檔</th><th>解開後</th><th>用途</th></tr>
-        <tr><td>學員起始包</td><td>裡面有兩個資料夾：<code>初階</code>（這門課用）、<code>進階</code>（進階課才用，先不用打開）</td><td>你的專案，AI 在這裡寫程式</td></tr>
-        <tr><td>本地 QS 教材包</td><td>裡面有 <code>啟動QS.cmd</code>、<code>初始密碼.txt</code>、<code>ecp-teaching-images.tar</code> 等</td><td>在自己電腦上跑一套 QS，階段二才啟動</td></tr>
-      </table>
-    </li>
+    <li>在 <code>學員起始包.zip</code> 上按右鍵 →「解壓縮全部」。在「檔案會解壓縮至這個資料夾」那一格，把路徑<strong>整個換成</strong>：
+      <div class="cp block"><code>D:\bff-course</code></div>
+      按「解壓縮」。完成後會有 <code>D:\bff-course\學員起始包</code>，裡面有兩個資料夾：<code>初階</code>（這門課用）、<code>進階</code>（進階課才用，先不用打開）。</li>
+    <li>在 <code>QS學員包.zip</code> 上按右鍵 →「解壓縮全部」，路徑整個換成：
+      <div class="cp block"><code>D:\bff-course\QS學員包</code></div>
+      按「解壓縮」。完成後 <code>D:\bff-course\QS學員包</code> 裡面有 <code>啟動QS.cmd</code>、<code>初始密碼.txt</code>、<code>ecp-teaching-images.tar</code> 等，階段二才會用到。</li>
+    <li>打開檔案總管，貼上 <span class="cp"><code>D:\bff-course</code></span> 按 Enter，確認裡面<strong>剛好</strong>是 <code>學員起始包</code>、<code>QS學員包</code> 兩個資料夾。</li>
   </ol>
+  <table>
+    <tr><th>位置</th><th>用途</th></tr>
+    <tr><td><code>D:\bff-course\學員起始包\初階</code></td><td>初階的專案，AI 在這裡寫程式</td></tr>
+    <tr><td><code>D:\bff-course\學員起始包\進階</code></td><td>進階課的專案</td></tr>
+    <tr><td><code>D:\bff-course\QS學員包</code></td><td>在自己電腦上跑一套 QS</td></tr>
+  </table>
+  <div class="note"><p>多出一層同名資料夾（例如 <code>D:\bff-course\學員起始包\學員起始包</code>），或檔案解到「下載」裡，就是路徑沒換掉：把 <code>D:\bff-course</code> 刪掉，重新解壓縮一次。<br>
+    電腦沒有 D 槽（檔案總管「本機」底下只有 C:）：先告訴講師，改放 <code>D:\bff-course</code>，後面路徑的 <code>D:</code> 都換成 <code>C:</code>。<br>
+    Mac：連按兩下解壓縮後，把 <code>學員起始包</code> 和解開的 QS 學員包資料夾（改名為 <code>QS學員包</code>）搬到「家目錄」底下新建的 <code>bff-course</code> 資料夾。</p></div>
   <div class="warn"><p>一定要先解壓縮。直接在壓縮檔裡面連按兩下打開的檔案，程式會找不到其他檔案。</p></div>
 </section>
 
@@ -235,7 +244,7 @@ a.btn:hover { text-decoration: none; }
   <h1>用 Claude Code 打開起始包</h1>
   <div class="meta"></div>
   <ol class="steps">
-    <li>打開 Claude 桌面 App，切到 <strong>Code</strong> 分頁，選擇剛剛解開的<strong>學員起始包裡的 <code>初階</code></strong> 資料夾（例如 <code>C:\bff-course\學員起始包\初階</code>）。不要選外面那層 <code>學員起始包</code>：AI 會看不到課程的規範和步驟指令。</li>
+    <li>打開 Claude 桌面 App，切到 <strong>Code</strong> 分頁，選擇剛剛解開的<strong>學員起始包裡的 <code>初階</code></strong> 資料夾（例如 <code>D:\bff-course\學員起始包\初階</code>）。不要選外面那層 <code>學員起始包</code>：AI 會看不到課程的規範和步驟指令。</li>
     <li>在對話框輸入<span class="cp"><code>請查看目前專案中的內容，告訴我應該如何開始</code></span>。AI 能說出這是會議室預約看板的課程專案，並告訴你從階段一開始，就設定好了。</li>
   </ol>
   <div class="note"><p>用 Codex 的人：在 Codex 打開同一個 <code>初階</code> 資料夾。之後每個步驟改成貼上 <code>提示詞/</code> 裡對應的檔案。</p></div>
@@ -247,14 +256,14 @@ a.btn:hover { text-decoration: none; }
   <p>上課時好幾個步驟會寫「在 <code>bff</code> 資料夾執行 <code>npm start</code>」。意思是：打開一個終端機，<strong>它所在的位置要是起始包裡的 <code>bff</code> 資料夾</strong>，再輸入指令。位置不對，會出現找不到 <code>package.json</code> 的錯誤。現在先練習一次。</p>
   <h2>Windows</h2>
   <ol class="steps">
-    <li>打開檔案總管，進到 <code>初階</code> 資料夾裡的 <code>bff</code> 資料夾（例如 <code>C:\bff-course\學員起始包\初階\bff</code>）。</li>
+    <li>打開檔案總管，進到 <code>初階</code> 資料夾裡的 <code>bff</code> 資料夾（例如 <code>D:\bff-course\學員起始包\初階\bff</code>）。</li>
     <li>點一下上方的網址列（顯示資料夾路徑的那一條），把裡面的字全部換成 <span class="cp"><code>powershell</code></span>，按 Enter。</li>
     <li>跳出一個藍色或黑色的 PowerShell 視窗，最後一行開頭是這個資料夾的路徑，例如：
-      <div class="cp block"><code>PS C:\bff-course\學員起始包\初階\bff&gt;</code></div>
+      <div class="cp block"><code>PS D:\bff-course\學員起始包\初階\bff&gt;</code></div>
       路徑結尾是 <code>\bff&gt;</code> 就對了。</li>
     <li>輸入 <span class="cp"><code>dir</code></span> 按 Enter，清單裡看得到 <code>package.json</code>，位置就對了。</li>
   </ol>
-  <div class="note"><p>另一種開法：在 <code>bff</code> 資料夾的空白處按右鍵 →「在終端機中開啟」（Windows 11）。也可以從開始功能表開 PowerShell，再輸入 <code>cd</code>、一個空白和完整路徑，例如 <code>cd C:\bff-course\學員起始包\初階\bff</code>，按 Enter。</p></div>
+  <div class="note"><p>另一種開法：在 <code>bff</code> 資料夾的空白處按右鍵 →「在終端機中開啟」（Windows 11）。也可以從開始功能表開 PowerShell，再輸入 <code>cd</code>、一個空白和完整路徑，例如 <code>cd D:\bff-course\學員起始包\初階\bff</code>，按 Enter。</p></div>
   <h2>Mac</h2>
   <ol class="steps">
     <li>打開「終端機」（啟動台 → 其他 → 終端機）。</li>
@@ -460,7 +469,8 @@ a.btn:hover { text-decoration: none; }
   const copyIcon = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>';
   const doneIcon = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
   document.querySelectorAll('.cp').forEach(function (wrap) {
-    const text = wrap.querySelector('code').textContent;
+    const code = wrap.querySelector('code');
+    const text = code ? code.textContent : wrap.textContent.trim();
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'copy-btn';

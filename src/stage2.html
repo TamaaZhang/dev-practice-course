@@ -63,12 +63,12 @@
   <h2>第一次啟動 QS</h2>
   <ol class="steps">
     <li>打開 Docker Desktop，等左下角顯示 <strong>Engine running</strong>，之後保持開著。</li>
-    <li>Windows：打開 QS 教材包資料夾，連按兩下 <code>啟動QS.cmd</code>。<br>
-      Mac：打開終端機，輸入 <code>cd </code>（後面有一個空白），把 QS 教材包資料夾拖進終端機視窗，按 Enter，再輸入：
+    <li>Windows：打開 <code>QS學員包</code> 資料夾（<span class="cp"><code>D:\bff-course\QS學員包</code></span>），連按兩下 <code>啟動QS.cmd</code>。<br>
+      Mac：打開終端機，輸入 <code>cd </code>（後面有一個空白），把 <code>QS學員包</code> 資料夾拖進終端機視窗，按 Enter，再輸入：
       <div class="cp block"><code>bash qs.sh start</code></div></li>
     <li>第一次會載入映像檔、建立資料庫，大約 3～5 分鐘，視窗會一直跑文字，等它跑完。</li>
     <li>完成後瀏覽器會自動打開 <span class="cp"><code>http://127.0.0.1:22821/aipower/</code></span>（沒有自動打開就自己貼上這個網址）。</li>
-    <li>登入名稱填 <code>administrator</code>，密碼在 QS 教材包資料夾的 <code>初始密碼.txt</code>。看到 QS 首頁就成功了。</li>
+    <li>登入名稱填 <code>administrator</code>，密碼在 <code>QS學員包</code> 資料夾的 <code>初始密碼.txt</code>。看到 QS 首頁就成功了。</li>
   </ol>
   <div class="warn"><p>密碼連錯 10 次，QS 會把帳號鎖 30 分鐘。登不進去時，先打開 <code>初始密碼.txt</code> 重新複製，不要一直試；真的被鎖了，執行 <code>解鎖QS帳號.cmd</code>（Mac：<code>bash qs.sh unlock</code>）。</p></div>
   <h2>平常使用</h2>
@@ -103,8 +103,8 @@
     <li>左側點「字典項」，按「新增」兩次，填兩個字典項。新增出來的是表格裡的空白列，<strong>在「值」「文字」的格子上點兩下</strong>才能打字：
       <table>
         <tr><th>值（存進資料庫）</th><th>顯示文字</th></tr>
-        <tr><td><span class="cp"><code>Taipei</code></span></td><td>台北</td></tr>
-        <tr><td><span class="cp"><code>OtherSite</code></span></td><td>其他據點</td></tr>
+        <tr><td><span class="cp"><code>Taipei</code></span></td><td><span class="cp">台北</span></td></tr>
+        <tr><td><span class="cp"><code>OtherSite</code></span></td><td><span class="cp">其他據點</span></td></tr>
       </table>
       <figure class="shot"><a href="img/stage1/d4.png" target="_blank" rel="noopener"><img src="img/stage1/d4.png" alt="字典項清單，紅框標出左側「字典項」、「新增」「保存」按鈕和 Taipei 台北、OtherSite 其他據點兩筆" loading="lazy" width="1252"></a></figure>
     </li>
@@ -121,7 +121,7 @@
     <li>基本資料：
       <table>
         <tr><th>項目</th><th>值</th></tr>
-        <tr><td>名稱</td><td>會議室</td></tr>
+        <tr><td>名稱</td><td><span class="cp">會議室</span></td></tr>
         <tr><td>編碼</td><td><span class="cp"><code>Demo.MeetingRoom</code></span></td></tr>
         <tr><td>所屬模組</td><td>通用功能</td></tr>
         <tr><td>資料表</td><td><span class="cp"><code>TpDemoMeetingRoom</code></span></td></tr>
@@ -135,9 +135,9 @@
       再按「新增」加兩個欄位：
       <table class="fields">
         <tr><th>標題</th><th>資料庫欄位</th><th>類型</th><th>長度</th><th>字典</th><th>必填</th><th>支援查詢</th></tr>
-        <tr><td>會議室名稱</td><td><code>FName</code>（預設已有）</td><td>文字方塊</td><td>預設</td><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><td>地點</td><td><span class="cp"><code>FMeetingRoomLocation</code></span></td><td>只選下拉清單</td><td>32</td><td>會議室地點</td><td>✓</td><td>✓</td></tr>
-        <tr><td>樓層</td><td><span class="cp"><code>FMeetingRoomFloor</code></span></td><td>文字方塊</td><td>32</td><td>—</td><td></td><td>✓</td></tr>
+        <tr><td><span class="cp">會議室名稱</span></td><td><code>FName</code>（預設已有）</td><td>文字方塊</td><td>預設</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td><span class="cp">地點</span></td><td><span class="cp"><code>FMeetingRoomLocation</code></span></td><td>只選下拉清單</td><td>32</td><td>會議室地點</td><td>✓</td><td>✓</td></tr>
+        <tr><td><span class="cp">樓層</span></td><td><span class="cp"><code>FMeetingRoomFloor</code></span></td><td>文字方塊</td><td>32</td><td>—</td><td></td><td>✓</td></tr>
       </table>
       <figure class="shot"><a href="img/stage1/u6.png" target="_blank" rel="noopener"><img src="img/stage1/u6.png" alt="新增「地點」欄位，紅框標出標題、資料庫欄位、類型「只選下拉清單」、必填、字典「會議室地點」" loading="lazy" width="1252"></a><figcaption>「支援查詢」預設已勾，保存後會問「是否繼續新增」，按「確定」就能接著加下一個。</figcaption></figure>
       做完欄位清單會像這樣：
@@ -165,7 +165,7 @@
     <li>基本資料：
       <table>
         <tr><th>項目</th><th>值</th></tr>
-        <tr><td>名稱</td><td>會議室預約</td></tr>
+        <tr><td>名稱</td><td><span class="cp">會議室預約</span></td></tr>
         <tr><td>編碼</td><td><span class="cp"><code>Demo.MeetingRoomApply</code></span></td></tr>
         <tr><td>所屬模組</td><td>通用功能</td></tr>
         <tr><td>資料表</td><td><span class="cp"><code>TpDemoMeetingRoomApply</code></span></td></tr>
@@ -178,11 +178,11 @@
       <figure class="shot"><a href="img/stage1/a2.png" target="_blank" rel="noopener"><img src="img/stage1/a2.png" alt="會議室預約的欄位設定，紅框標出自動加的 FCreateDepartmentId（建立部門）、FCreateTime（建立時間），以及預設的 FName" loading="lazy" width="1252"></a></figure>
       <table class="fields">
         <tr><th>標題</th><th>資料庫欄位</th><th>類型</th><th>字典／實體</th><th>必填</th><th>支援查詢</th></tr>
-        <tr><td>會議主旨</td><td><code>FName</code>（預設已有）</td><td>文字方塊</td><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><td>會議室</td><td><span class="cp"><code>FMeetingRoomId</code></span></td><td>實體框</td><td>會議室（<code>Demo.MeetingRoom</code>）</td><td>✓</td><td>✓</td></tr>
-        <tr><td>開始時間</td><td><span class="cp"><code>FNormalMeetingStartDateTime</code></span></td><td>日期時間框</td><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><td>結束時間</td><td><span class="cp"><code>FNormalMeetingEndDateTime</code></span></td><td>日期時間框</td><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><td>建立人</td><td><span class="cp"><code>FCreateUserId</code></span></td><td>實體框，勾「唯讀」</td><td>員工與職務（<code>Qs.User</code>）</td><td>—</td><td>✓</td></tr>
+        <tr><td><span class="cp">會議主旨</span></td><td><code>FName</code>（預設已有）</td><td>文字方塊</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td><span class="cp">會議室</span></td><td><span class="cp"><code>FMeetingRoomId</code></span></td><td>實體框</td><td>會議室（<code>Demo.MeetingRoom</code>）</td><td>✓</td><td>✓</td></tr>
+        <tr><td><span class="cp">開始時間</span></td><td><span class="cp"><code>FNormalMeetingStartDateTime</code></span></td><td>日期時間框</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td><span class="cp">結束時間</span></td><td><span class="cp"><code>FNormalMeetingEndDateTime</code></span></td><td>日期時間框</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td><span class="cp">建立人</span></td><td><span class="cp"><code>FCreateUserId</code></span></td><td>實體框，勾「唯讀」</td><td>員工與職務（<code>Qs.User</code>）</td><td>—</td><td>✓</td></tr>
       </table>
       <figure class="shot"><a href="img/stage1/a3.png" target="_blank" rel="noopener"><img src="img/stage1/a3.png" alt="新增「會議室」欄位，紅框標出類型「實體框」和下方實體資訊的實體單元「會議室」" loading="lazy" width="1252"></a><figcaption>選「實體框」後，往下捲到「實體資訊」，實體單元選「會議室」。</figcaption></figure>
       <figure class="shot"><a href="img/stage1/a4.png" target="_blank" rel="noopener"><img src="img/stage1/a4.png" alt="新增「結束時間」欄位，紅框標出類型「日期時間框」和必填" loading="lazy" width="1252"></a></figure>
@@ -207,8 +207,8 @@
   <p><span class="cp"><code>http://127.0.0.1:22821/aipower/Demo.MeetingRoom.List.page</code></span></p>
   <table>
     <tr><th>會議室名稱</th><th>地點</th><th>樓層</th></tr>
-    <tr><td>九樓討論室</td><td>台北</td><td>9樓</td></tr>
-    <tr><td>十樓大會議室</td><td>台北</td><td>10樓</td></tr>
+    <tr><td><span class="cp">九樓討論室</span></td><td>台北</td><td><span class="cp">9樓</span></td></tr>
+    <tr><td><span class="cp">十樓大會議室</span></td><td>台北</td><td><span class="cp">10樓</span></td></tr>
   </table>
   <figure class="shot"><a href="img/stage1/r1.png" target="_blank" rel="noopener"><img src="img/stage1/r1.png" alt="會議室新增畫面，紅框標出會議室名稱、地點、樓層" loading="lazy" width="1066"></a></figure>
   <figure class="shot"><a href="img/stage1/r2.png" target="_blank" rel="noopener"><img src="img/stage1/r2.png" alt="會議室清單，紅框標出九樓討論室和十樓大會議室兩筆" loading="lazy" width="1442"></a></figure>
@@ -217,8 +217,8 @@
   <p><span class="cp"><code>http://127.0.0.1:22821/aipower/Demo.MeetingRoomApply.List.page</code></span></p>
   <table>
     <tr><th>會議主旨</th><th>會議室</th><th>開始</th><th>結束</th></tr>
-    <tr><td>專案週會</td><td>九樓討論室</td><td>今天 09:00</td><td>今天 10:00</td></tr>
-    <tr><td>客戶簡報</td><td>十樓大會議室</td><td>今天 14:00</td><td>今天 15:30</td></tr>
+    <tr><td><span class="cp">專案週會</span></td><td><span class="cp">九樓討論室</span></td><td>今天 09:00</td><td>今天 10:00</td></tr>
+    <tr><td><span class="cp">客戶簡報</span></td><td><span class="cp">十樓大會議室</span></td><td>今天 14:00</td><td>今天 15:30</td></tr>
   </table>
   <ul>
     <li>「會議室」：打名稱的一部分（例如「九樓」），按 ↓ 再點跳出的會議室。</li>
@@ -273,9 +273,9 @@
     <tr><td>編碼或資料庫欄位打錯了</td><td>改成表格上的名稱；改不了就刪掉單元重建。或者階段三告訴 AI 你實際用的名稱</td></tr>
     <tr><td>啟動 QS 時說找不到 Docker</td><td>Docker Desktop 沒開，或還沒啟動完成。等左下角顯示 Engine running 再執行</td></tr>
     <tr><td>啟動失敗，訊息提到 <code>22821</code></td><td>這個連接埠被其他程式佔用（例如另一套 QS 還開著）。先關掉那個程式</td></tr>
-    <tr><td>等了 10 分鐘還沒好</td><td>在 QS 教材包資料夾打開終端機，執行 <code>docker compose logs ecp</code>，把最後幾行給講師看</td></tr>
+    <tr><td>等了 10 分鐘還沒好</td><td>在 <code>QS學員包</code> 資料夾打開終端機，執行 <code>docker compose logs ecp</code>，把最後幾行給講師看</td></tr>
     <tr><td>Docker Desktop 說要開虛擬化（virtualization）</td><td>電腦的 BIOS 沒開虛擬化，請 IT 協助</td></tr>
-    <tr><td>QS 教材包資料夾裡多了一個 <code>.env</code></td><td>第一次啟動時自動產生，是這台電腦專用的資料庫密碼。不要刪；刪了只能重設 QS</td></tr>
+    <tr><td><code>QS學員包</code> 資料夾裡多了一個 <code>.env</code></td><td>第一次啟動時自動產生，是這台電腦專用的資料庫密碼。不要刪；刪了只能重設 QS</td></tr>
     <tr><td>想全部重來</td><td><code>重設QS.cmd</code>（Mac：<code>bash qs.sh reset</code>），<strong>QS 裡的資料會全部刪除</strong></td></tr>
   </table>
 </section>
