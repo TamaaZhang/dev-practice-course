@@ -105,12 +105,14 @@
   <div class="meta"></div>
   <p>做出來的樣子：在網頁選一個日期、按「查詢」，看到那天所有會議室預約，依開始時間排序。</p>
   <ol class="steps">
-    <li>用 Claude Code 打開起始包資料夾（桌面 App 的 Code 分頁 → 選擇這個資料夾）。</li>
+    <li>用 Claude Code 打開起始包的 <code>初階</code> 資料夾：桌面 App 的 Code 分頁 → 選擇 <span class="cp"><code>D:\bff-course\學員起始包\初階</code></span>（和<a href="stage0.html#4">課前準備</a>打開的是同一個）。</li>
     <li>輸入：<span class="cp"><code>/bff-sheet-query</code></span><br>
       Codex 使用者：把起始包 <code>提示詞/1_查詢.md</code> 的內容整份貼上。</li>
     <li>AI 會先問你三件事：前面四段準備做完了嗎、試算表有今天的預約嗎、Node 版本對嗎。都是就回答「是」。</li>
-    <li>AI 開始寫程式（時間依電腦和 AI 速度而定）。它每寫完一個檔案會說明那個檔案負責什麼，邊看邊問沒關係。</li>
-    <li>AI 寫完會告訴你下一步：在 <code>bff</code> 資料夾執行 <code>npm start</code>（怎麼開終端機：<a href="stage0.html#5">課前準備「在 bff 資料夾開終端機」</a>），打開 <a href="http://localhost:4000" target="_blank" rel="noopener">http://localhost:4000</a>。</li>
+    <li>AI 開始寫程式（時間依電腦和 AI 速度而定）。第一件事是在 <code>bff</code> 執行 <code>npm install</code> 下載套件，會跑一陣子；出現 <code>npm warn deprecated</code> 的黃字是提醒，不是錯誤，不用理它。它每寫完一個檔案會說明那個檔案負責什麼，邊看邊問沒關係。</li>
+    <li>AI 寫完會告訴你下一步：在 <code>bff</code> 資料夾執行 <code>npm start</code>（怎麼開終端機：<a href="stage0.html#5">課前準備「在 bff 資料夾開終端機」</a>），打開 <a href="http://localhost:4000" target="_blank" rel="noopener">http://localhost:4000</a>。
+      <p>成功時終端機最後一行是 <code>BFF 已啟動：http://localhost:4000</code> 開頭的中文。這個視窗<strong>不要關</strong>，關掉看板就連不上；要停止就在這個視窗按 Ctrl+C。</p>
+      <p>如果出現「4000 埠已經被使用」：另一個終端機還在跑 <code>npm start</code>，先到那個視窗按 Ctrl+C，或直接用那個。出現一串中文說明缺少設定：照說明回去檢查「填寫 bff/.env」。</p></li>
   </ol>
 </section>
 
@@ -127,9 +129,10 @@
     <tr><td>1</td><td>查今天</td><td>「專案週會」「客戶簡報」，依開始時間排序</td></tr>
     <tr><td>2</td><td>查明天</td><td>「新人訓練」</td></tr>
     <tr><td>3</td><td>查一個沒有預約的日期</td><td>「這天沒有預約」</td></tr>
-    <tr><td>4</td><td>在試算表「預約」加一列今天的預約，回網頁再查</td><td>新的那筆出現，不用重啟 BFF</td></tr>
+    <tr><td>4</td><td>在試算表「預約」最下面加一列：編號 <span class="cp"><code>B004</code></span>、主旨 <span class="cp">臨時討論</span>、會議室編號 <span class="cp"><code>R01</code></span>，開始、結束時間打今天的 16:00、17:00（例如 <code>2026/12/14 16:00</code>，換成今天的日期），預約人帳號空白。回網頁再查一次今天</td><td>新的那筆出現，不用重啟 BFF</td></tr>
     <tr><td>5</td><td>打開頁面最下方的教學面板，按 F12 → Console，貼上下面的指令送一個錯的日期 <code>2026-13-01</code></td><td><code>DATA-422</code>、<code>invalid_date</code>，而且有 <code>requestId</code></td></tr>
   </table>
+  <div class="note"><p><strong>Console 第一次貼上會被擋</strong>：Chrome 怕你被騙貼上惡意程式，會顯示警告並要你先輸入一段字（英文介面是 <code>allow pasting</code>，中文介面照畫面上引號裡的字打）。照它的提示打完按 Enter，再貼一次指令、按 Enter。結果會印在下面，點三角形可以展開看 <code>extensions</code> 裡的 <code>code</code>、<code>reasonCode</code>、<code>requestId</code>。</p></div>
   <p>第 5 項的指令：</p>
   <pre><code>fetch('/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ operationName: 'Board', query: 'query Board($d: String!) { bookings(date: $d) { items { id } } }', variables: { d: '2026-13-01' } }) })
@@ -149,7 +152,7 @@
         <li>「第 1 步｜輸入你要設定的新密碼」：輸入剛剛想好的密碼，按 Enter。</li>
         <li>「第 2 步｜再輸入一次同一個密碼」：再輸入一次確認沒打錯，按 Enter。</li>
       </ol>
-      兩次一樣，就會印出一行 <code>scrypt$</code> 開頭的雜湊；太短或兩次不一樣，會請你從第 1 步重新輸入。
+      兩次一樣，就會印出一行 <code>scrypt$</code> 開頭的雜湊（很長，可能會折成好幾行顯示，但它是同一行）。用滑鼠從 <code>scrypt$</code> 拖曳選到最後，按右鍵或 Ctrl+C 複製；太短或兩次不一樣，會請你從第 1 步重新輸入。
       <div class="warn"><p>不要請 AI 幫你執行：AI 執行的指令和你輸入的內容會留在對話紀錄裡。這支程式也會拒絕從 AI 傳入的密碼。</p></div>
     </li>
     <li>在試算表「使用者」工作表新增一列：
@@ -271,6 +274,10 @@
   <div class="meta"></div>
   <table>
     <tr><th>看到</th><th>原因</th></tr>
+    <tr><td>輸入 <code>npm</code> 或 <code>node</code> 出現「無法辨識」</td><td>Node.js 沒裝好，或終端機在安裝前就開著。關掉終端機重開；還是不行照<a href="stage0.html#3">課前準備「安裝 Node.js」</a>重裝</td></tr>
+    <tr><td>輸入 <code>npm start</code> 出現 <code>ENOENT</code>、找不到 <code>package.json</code></td><td>終端機不在 <code>bff</code> 資料夾。照<a href="stage0.html#5">課前準備「在 bff 資料夾開終端機」</a>重開，路徑結尾要是 <code>\bff&gt;</code></td></tr>
+    <tr><td>「4000 埠已經被使用」</td><td>另一個終端機還在跑 <code>npm start</code>。到那個視窗按 Ctrl+C，或直接用它</td></tr>
+    <tr><td>Console 貼不上指令，出現警告</td><td>Chrome 的保護：照警告提示先打一段字（英文介面是 <code>allow pasting</code>）按 Enter，再貼一次</td></tr>
     <tr><td>BFF 不肯啟動，列出缺少的設定</td><td><code>bff/.env</code> 沒建、檔名打錯，或少填一行</td></tr>
     <tr><td><code>DATA-503</code>、<code>source_auth_failed</code></td><td><code>.env</code> 的通行碼和指令碼屬性不一樣；或「誰可以存取」不是「所有人」</td></tr>
     <tr><td><code>DATA-503</code>、<code>source_unavailable</code></td><td>網址貼錯、網路不通，或 Google 暫時沒回應（稍等再試）</td></tr>
