@@ -11,7 +11,6 @@
     <tr><td>用 Claude Code 打開起始包</td><td>請 AI 寫程式、帶你驗收</td><td class="nw">階段一起</td></tr>
     <tr><td>在 bff 資料夾開終端機</td><td>之後要自己打 <code>npm start</code> 等指令</td><td class="nw">階段一起</td></tr>
     <tr><td>確認</td><td>三件事都正常</td><td class="nw">上課前</td></tr>
-    <tr><td>安裝 Docker Desktop <span class="optional">沒裝過才做</span></td><td>本地 QS 跑在它裡面；裝在 D 槽</td><td class="nw">階段二起</td></tr>
   </table>
   <h2>需要</h2>
   <ul>
@@ -19,7 +18,7 @@
     <li>記憶體 8GB 以上；D 槽空間 10GB 以上（Docker 和 QS 會用掉大部分）</li>
     <li>可以安裝軟體的權限</li>
     <li>已經安裝好 Claude Code（或 Codex）</li>
-    <li>Docker Desktop：已經裝過就好；還沒有的話，照這一頁最後一段安裝</li>
+    <li>Docker Desktop：已經裝過就好；還沒有的話，看這一頁最後的「補充：安裝 Docker Desktop」</li>
   </ul>
 </section>
 
@@ -112,13 +111,27 @@
     <tr><td>2</td><td>Claude 桌面 App → Code 分頁，打開學員起始包的 <code>初階</code> 資料夾</td><td>AI 能回答你的問題</td></tr>
     <tr><td>3</td><td>在 <code>初階\bff</code> 資料夾開終端機，輸入 <code>dir</code>（Mac：<code>ls</code>）</td><td>看得到 <code>package.json</code></td></tr>
   </table>
-  <p>都正常就可以開始 <a href="stage1.html">階段一：Sheet 版</a>。電腦還沒有 Docker Desktop 的人，再做下一段：它階段二才會用到，但下載和安裝要一段時間，請在上課前裝好。</p>
+  <p>都正常就可以開始 <a href="stage1.html">階段一：Sheet 版</a>。電腦還沒有 Docker Desktop 的人，再看最後的「補充：安裝 Docker Desktop」：它階段二才會用到，但下載和安裝要一段時間，請在上課前裝好。</p>
 </section>
 
-<section data-step data-min="15" data-title="安裝 Docker Desktop">
-  <h1>安裝 Docker Desktop <span class="optional">沒裝過才做</span></h1>
+<section data-step data-min="0" data-title="常見問題">
+  <h1>常見問題</h1>
   <div class="meta"></div>
-  <div class="note"><p><strong>先檢查要不要做</strong>：開始功能表搜尋 <code>Docker Desktop</code>，找得到而且打開後左下角會顯示 <strong>Engine running</strong>，就是已經裝好了，<strong>這一段整個跳過</strong>，直接到階段一。找不到才照下面安裝。</p></div>
+  <table>
+    <tr><th>看到</th><th>原因</th></tr>
+    <tr><td>終端機說找不到 <code>node</code></td><td>終端機在安裝前就開著。關掉重開；還不行就重新開機</td></tr>
+    <tr><td><code>node --version</code> 小於 22.9</td><td>電腦上原本有舊版。到 nodejs.org 重新安裝 LTS 版</td></tr>
+    <tr><td>PowerShell 說找不到 <code>Docker Desktop Installer.exe</code></td><td>安裝檔不在「下載」資料夾（例如瀏覽器存到別的地方），或檔名後面多了 <code>(1)</code>。到檔案總管確認檔名和位置，<code>cd</code> 到那個資料夾再執行</td></tr>
+    <tr><td>Docker Desktop 說 WSL 需要更新（WSL update / <code>wsl --update</code>）</td><td>用系統管理員身分開 PowerShell，輸入 <span class="cp"><code>wsl --update</code></span>，跑完重新打開 Docker Desktop</td></tr>
+    <tr><td>Docker Desktop 說要開虛擬化（virtualization）</td><td>電腦的 BIOS 沒開虛擬化，請 IT 協助</td></tr>
+    <tr><td>已經用連按兩下裝在 C 槽了</td><td>可以照常上課。空間不夠時，到 Docker Desktop 的 <span class="path">Settings → Resources → Advanced → Disk image location</span> 改到 <code>D:\Docker\wsl</code></td></tr>
+  </table>
+</section>
+
+<section data-step data-extra data-min="15" data-title="安裝 Docker Desktop">
+  <h1>補充：安裝 Docker Desktop</h1>
+  <div class="meta"></div>
+  <div class="note"><p><strong>這是補充，大部分人不用做。</strong>先檢查：開始功能表搜尋 <code>Docker Desktop</code>，找得到而且打開後左下角會顯示 <strong>Engine running</strong>，就是已經裝好了，<strong>這一段整個跳過</strong>。找不到才照下面安裝。</p></div>
   <p>本地 QS 跑在 Docker 裡（階段二才啟動）。Docker 會佔掉好幾 GB，所以<strong>程式和資料都裝在 D 槽</strong>：程式放 <code>D:\Docker\Docker</code>，資料放 <code>D:\Docker\wsl</code>。一般連按兩下安裝檔會裝到 C 槽，所以這裡改用指令安裝。</p>
   <h2>Windows</h2>
   <ol class="steps">
@@ -142,19 +155,5 @@
     <tr><td>1</td><td>打開 Docker Desktop</td><td>左下角 <strong>Engine running</strong></td></tr>
     <tr><td>2</td><td>開一個新的 PowerShell（一般身分就好），輸入 <span class="cp"><code>docker --version</code></span></td><td><code>Docker version</code> 開頭的一行</td></tr>
     <tr><td>3</td><td>檔案總管打開 <code>D:\Docker</code></td><td>有 <code>Docker</code>、<code>wsl</code> 兩個資料夾</td></tr>
-  </table>
-</section>
-
-<section data-step data-min="0" data-title="常見問題">
-  <h1>常見問題</h1>
-  <div class="meta"></div>
-  <table>
-    <tr><th>看到</th><th>原因</th></tr>
-    <tr><td>終端機說找不到 <code>node</code></td><td>終端機在安裝前就開著。關掉重開；還不行就重新開機</td></tr>
-    <tr><td><code>node --version</code> 小於 22.9</td><td>電腦上原本有舊版。到 nodejs.org 重新安裝 LTS 版</td></tr>
-    <tr><td>PowerShell 說找不到 <code>Docker Desktop Installer.exe</code></td><td>安裝檔不在「下載」資料夾（例如瀏覽器存到別的地方），或檔名後面多了 <code>(1)</code>。到檔案總管確認檔名和位置，<code>cd</code> 到那個資料夾再執行</td></tr>
-    <tr><td>Docker Desktop 說 WSL 需要更新（WSL update / <code>wsl --update</code>）</td><td>用系統管理員身分開 PowerShell，輸入 <span class="cp"><code>wsl --update</code></span>，跑完重新打開 Docker Desktop</td></tr>
-    <tr><td>Docker Desktop 說要開虛擬化（virtualization）</td><td>電腦的 BIOS 沒開虛擬化，請 IT 協助</td></tr>
-    <tr><td>已經用連按兩下裝在 C 槽了</td><td>可以照常上課。空間不夠時，到 Docker Desktop 的 <span class="path">Settings → Resources → Advanced → Disk image location</span> 改到 <code>D:\Docker\wsl</code></td></tr>
   </table>
 </section>

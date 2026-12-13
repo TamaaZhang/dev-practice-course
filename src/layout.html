@@ -200,7 +200,7 @@ a.btn:hover { text-decoration: none; }
   const done = document.getElementById('done');
   const remaining = document.getElementById('remaining');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const minutes = function (s) { return s.hasAttribute('data-optional') ? 0 : Number(s.dataset.min) || 0; };
+  const minutes = function (s) { return s.hasAttribute('data-optional') || s.hasAttribute('data-extra') ? 0 : Number(s.dataset.min) || 0; };
   let current = -1;
   let finishSlide = null;
 
@@ -229,14 +229,16 @@ a.btn:hover { text-decoration: none; }
     s.tabIndex = -1;
     s.hidden = true;
     const h1 = card.querySelector('h1');
-    if (h1) h1.prepend((i + 1) + '. ');
+    // 補充（data-extra）不是必做的步驟，不加編號。
+    const extra = s.hasAttribute('data-extra');
+    if (h1 && !extra) h1.prepend((i + 1) + '. ');
 
     const li = document.createElement('li');
     const b = document.createElement('button');
     b.type = 'button';
     const num = document.createElement('span');
     num.className = 'num';
-    num.textContent = i + 1;
+    num.textContent = extra ? '補' : i + 1;
     const label = document.createElement('span');
     label.textContent = s.dataset.title;
     b.append(num, label);
@@ -313,7 +315,7 @@ a.btn:hover { text-decoration: none; }
     prev.hidden = i === 0;
     next.hidden = last;
     done.hidden = !last || !onSite;
-    document.title = (i + 1) + '. ' + to.dataset.title + '｜{{TITLE}}';
+    document.title = (to.hasAttribute('data-extra') ? '補充：' : (i + 1) + '. ') + to.dataset.title + '｜{{TITLE}}';
   }
 
   prev.addEventListener('click', function () { go(current - 1); });
