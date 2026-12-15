@@ -10,6 +10,8 @@ GitHub Pages 靜態網站，放學員看的操作說明。網址：<https://tama
 | `stage2.html` | 階段二：Sheet 版（準備、查詢、登入、新增修改刪除、自我練習） |
 | `stage3.html` | 階段三：改接 QS |
 | `stage4.html` | 補充：軟體開發不只有寫程式 |
+| `adv0.html`～`adv4.html` | 進階：個人工作檯 |
+| `adv5.html` | 進階結尾驗收：團體訂餐登記（題目包 `訂餐系統.zip` 由講師發） |
 
 ## 怎麼改
 

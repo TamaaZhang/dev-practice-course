@@ -1,0 +1,197 @@
+<!-- title: 結尾驗收：團體訂餐登記 -->
+
+<section data-step data-min="5" data-title="概覽">
+  <h1>概覽</h1>
+  <div class="meta"></div>
+  <p>最後一個題目，這次<strong>沒有起始包，也沒有步驟指令</strong>。你只會拿到需求和 BFF 的架構規則，從資料怎麼存、畫面長怎樣，到規則怎麼定，都由你和 AI 討論決定，再自己驗收。前面每一段練過的事，這次全部自己串起來。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 680 120" role="img" aria-label="瀏覽器只跟 BFF 說話；BFF 用你自己的 QS 帳號，讀寫你自己建的單元">
+      <g class="node"><rect x="10" y="30" width="170" height="60" rx="6"/><text class="t" x="95" y="58">瀏覽器</text><text class="s" x="95" y="78">web/（你和 AI 做的）</text></g>
+      <g class="node"><rect x="255" y="30" width="170" height="60" rx="6"/><text class="t" x="340" y="58">BFF</text><text class="s" x="340" y="78">bff/（照 AGENTS.md）</text></g>
+      <g class="node"><rect x="500" y="30" width="170" height="60" rx="6"/><text class="t" x="585" y="58">QS</text><text class="s" x="585" y="78">你自己建的單元</text></g>
+      <text class="s" x="217" y="22">GraphQL</text><path d="M180 60 H255" stroke="#1a73e8" stroke-width="2" fill="none"/>
+      <text class="s" x="462" y="22">用你的登入</text><path d="M425 60 H500" stroke="#1a73e8" stroke-width="2" fill="none"/>
+    </svg>
+  </figure>
+  <table>
+    <tr><th>段落</th><th>做什麼</th><th class="nw">誰動手</th></tr>
+    <tr><td>拿到題目包</td><td>解壓縮，用 Claude Code 打開</td><td>你</td></tr>
+    <tr><td>讀需求</td><td>看懂要解決什麼問題</td><td>你</td></tr>
+    <tr><td>和 AI 寫規格</td><td>回答 AI 的問題，一起寫出 <code>規格.md</code></td><td class="nw">你決定，AI 整理</td></tr>
+    <tr><td>在 QS 建單元、開權限</td><td>照規格在 QS 建單元和欄位，把代碼抄給 AI</td><td>你</td></tr>
+    <tr><td>請 AI 一段一段寫</td><td>BFF、測試、前端，每一段都自己試</td><td class="nw">AI 寫程式，你驗收</td></tr>
+    <tr><td>驗收</td><td>照需求從頭跑一次</td><td>你</td></tr>
+    <tr><td>展示</td><td>五分鐘說明你的系統和你的決定</td><td>你</td></tr>
+  </table>
+  <h2>開始前</h2>
+  <ul>
+    <li>本地 QS 能啟動，你有自己的學員帳號，也知道 <code>administrator</code> 的密碼。</li>
+    <li>做過初階的「建單元」和「給預設角色權限」：這次會再做一次，只是單元和欄位由你自己決定。</li>
+    <li>個人工作檯的 BFF 預設用 4200，這題用 4300，兩個可以同時開。</li>
+  </ul>
+</section>
+
+<section data-step data-min="5" data-title="拿到題目包">
+  <h1>拿到題目包</h1>
+  <div class="meta"></div>
+  <ol class="steps">
+    <li>向講師拿 <code>訂餐系統.zip</code>，解壓縮到 <span class="cp"><code>D:\bff-course</code></span>，會得到 <code>D:\bff-course\訂餐系統</code> 資料夾。</li>
+    <li>裡面只有三個檔案：
+      <table>
+        <tr><th>檔案</th><th>是什麼</th></tr>
+        <tr><td><code>需求.md</code></td><td>要做的系統：故事、功能、題目規定、最後要展示什麼。<strong>沒有系統設計</strong></td></tr>
+        <tr><td><code>AGENTS.md</code></td><td>BFF 的架構規則：技術、目錄、安全、怎麼呼叫 QS、錯誤代碼。<strong>沒有任何訂餐的內容</strong></td></tr>
+        <tr><td><code>CLAUDE.md</code></td><td>只有一行，讓 Claude Code 自動讀 <code>AGENTS.md</code></td></tr>
+      </table></li>
+    <li>用 Claude Code 打開 <code>D:\bff-course\訂餐系統</code> 這個資料夾，方法和<a href="stage0.html#4">課前準備「用 Claude Code 打開起始包」</a>一樣。</li>
+  </ol>
+  <div class="note"><p>沒有 <code>package.json</code>、沒有程式，也沒有步驟指令。AI 會照 <code>AGENTS.md</code> 的規則，從零建出 <code>bff/</code> 和 <code>web/</code>。</p></div>
+</section>
+
+<section data-step data-min="10" data-title="讀需求">
+  <h1>讀需求</h1>
+  <div class="meta"></div>
+  <p>先自己打開 <code>需求.md</code> 從頭讀一次。這是使用者的語言，只說「要解決什麼」，不說「怎麼做」。</p>
+  <h2>故事</h2>
+  <p>一群人常一起訂午餐，每次都在群組裡回「我要一個雞腿便當、飯少」。主揪要往上翻訊息整理誰點了什麼、自己算每樣幾份、記誰付過錢，截止後還有人要改。常訂的那幾家，每次都要重貼菜單。</p>
+  <h2>要做到的</h2>
+  <table>
+    <tr><th>#</th><th>等級</th><th>需求</th></tr>
+    <tr><td>1</td><td class="nw">基本</td><td>主揪發起一次訂餐：訂哪一家、什麼時候截止</td></tr>
+    <tr><td>2</td><td class="nw">基本</td><td>大家看菜單，登記點什麼、幾份、特別要求；每一筆都記下是誰點的</td></tr>
+    <tr><td>3</td><td class="nw">基本</td><td>截止前可以修改或取消；截止後就不能再改</td></tr>
+    <tr><td>4</td><td class="nw">基本</td><td>彙總：每樣東西一共幾份（打給餐廳用），每個人點了什麼、要付多少</td></tr>
+    <tr><td>5</td><td class="nw">基本</td><td>記錄誰付過錢，隨時看得到還有誰沒付、總共還差多少</td></tr>
+    <tr><td>6</td><td class="nw">進階</td><td>常訂的餐廳和菜單存起來，下次直接選</td></tr>
+    <tr><td>7</td><td class="nw">進階</td><td>菜單改價之後，已經點過的單不跟著變</td></tr>
+    <tr><td>8</td><td class="nw">進階</td><td>查以前的訂餐紀錄</td></tr>
+    <tr><td>—</td><td class="nw">挑戰</td><td>自己想一個讓大家更方便的功能</td></tr>
+  </table>
+  <h2>題目規定</h2>
+  <ul>
+    <li>每個人做自己的一套：前端、BFF、自己電腦上的 QS。</li>
+    <li>資料都存在 QS，單元由你自己建：<strong>不能用 QS 原本就有的單元，至少 3 個單元</strong>。</li>
+    <li>只用你自己的 QS 帳號登入。「誰點的」用名字記下來，不用替每個人開帳號。</li>
+    <li>BFF 照 <code>AGENTS.md</code> 做；寫程式之前，先和 AI 寫好規格。</li>
+  </ul>
+  <div class="note"><p>建議先做完基本 1～5，驗收過了再做進階，最後才做挑戰。</p></div>
+</section>
+
+<section data-step data-min="50" data-title="和 AI 寫規格">
+  <h1>和 AI 寫規格</h1>
+  <div class="meta"></div>
+  <ol class="steps">
+    <li>在 Claude Code 輸入：<span class="cp"><code>請讀 需求.md，照 AGENTS.md 的工作順序開始。先列出你不確定、需要我決定的地方，一次問我幾題就好。</code></span></li>
+    <li>回答 AI 的問題。<strong>規則由你決定</strong>，AI 只是幫你想到有哪些情況。不知道怎麼選時，請它列出兩三種做法和各自的好壞，再由你挑。</li>
+    <li>請 AI 寫成 <code>規格.md</code>。打開來讀一次，確認裡面有：
+      <ul>
+        <li>畫面：有哪幾頁、每頁看得到什麼、能按什麼。</li>
+        <li>要建哪些 QS 單元、每個單元有哪些欄位、單元之間怎麼連。</li>
+        <li>GraphQL 的型別和操作。</li>
+        <li>每個操作的檢查規則和錯誤代碼。</li>
+        <li>測試案例：怎麼做、預期看到什麼。</li>
+      </ul></li>
+    <li>有不同意的地方就直接說，請它改。你說「規格可以了」之前，AI 不會寫程式。</li>
+  </ol>
+  <h2>你一定會遇到的決定</h2>
+  <p>需求沒寫，但做的時候一定要選一邊。這些沒有標準答案，展示時要說出你選了什麼、為什麼：</p>
+  <ul>
+    <li>截止時間到了以後，還能不能登記付款？主揪能不能延長截止？</li>
+    <li>「取消」是真的刪掉，還是留著標記成已取消？</li>
+    <li>付款是一筆一筆記，還是一個人一次記？</li>
+    <li>改價之後，舊的單怎麼保持原價？</li>
+    <li>菜單上不賣的東西，要刪掉還是停售？刪掉的話，舊的訂餐紀錄還看得到品名嗎？</li>
+  </ul>
+  <div class="note"><p>可以問 AI：<span class="cp"><code>這份規格要在 QS 建幾個單元？為什麼這樣分？如果少一個或多一個，會有什麼差別？</code></span> 展示的第 2 點就是在問這個。</p></div>
+</section>
+
+<section data-step data-min="50" data-title="在 QS 建單元、開權限">
+  <h1>在 QS 建單元、開權限</h1>
+  <div class="meta"></div>
+  <p>AI 看不到 QS 的畫面，所以單元由你照規格在 QS 網頁上建，再把實際的代碼抄給 AI。</p>
+  <ol class="steps">
+    <li>用 <code>administrator</code> 登入 QS，照規格一個一個建單元。操作和初階一樣：<a href="stage2.html#6">階段二「建單元『會議室』」</a>。
+      <ul>
+        <li>先建「被參照」的單元，再建參照它的單元（實體框要選得到它）。</li>
+        <li>編碼自己取，用英文，例如 <code>Lunch.Xxx</code>；資料表名稱也用英文，不要和別的單元重複。</li>
+        <li>欄位的「資料庫欄位」、類型、長度照規格填。要連到別的單元，用「實體框」。</li>
+        <li>想在 QS 網頁上看到或新增資料，記得把欄位移到「表單類型」和「列表類型」。BFF 不需要這一步。</li>
+      </ul></li>
+    <li>給你的帳號權限：<span class="path">系統管理 → 基礎設定 → 組織架構 → 角色</span> →「預設角色」→「許可權」，找到你建的每個單元，在「全部」那一列勾「新增」「查看」「修改」「刪除」，按「保存」。操作和初階一樣：<a href="stage3.html#3">階段三「在 QS 建自己的帳號」</a>第 9、10 步。
+      <div class="warn"><p>QS 建單元時就<strong>自動</strong>幫每個單元產生好這四個權限，你只要勾。<strong>不要自己去「權限」那邊新增權限</strong>：名字一樣，但不是同一個，勾了也沒用，會卡很久。</p></div></li>
+    <li>確認權限通了：用<strong>你自己的帳號</strong>登入 QS 網頁，打開你建的單元，新增一筆試試，存得進去就對了。試完可以刪掉。</li>
+    <li>把每個單元的<strong>名稱、編碼</strong>，和每個欄位的<strong>標題、資料庫欄位、類型、參照哪個單元</strong>打給 AI。可以直接對著 QS 的欄位清單抄。單元代碼、欄位名稱不是秘密，可以貼。</li>
+    <li>如果建的和規格不一樣（例如欄位名稱改了），請 AI 一起改 <code>規格.md</code>。</li>
+  </ol>
+</section>
+
+<section data-step data-min="120" data-title="請 AI 一段一段寫">
+  <h1>請 AI 一段一段寫</h1>
+  <div class="meta"></div>
+  <ol class="steps">
+    <li>在 Claude Code 輸入：<span class="cp"><code>規格可以了，QS 單元也建好了。請照 AGENTS.md 開始寫程式，一次做一小段。第一段先做登入和 me，做完告訴我怎麼試。</code></span></li>
+    <li>第一段做完：
+      <ol>
+        <li>在 <code>bff</code> 資料夾開終端機，執行 <span class="cp"><code>npm install</code></span>。</li>
+        <li>把 <code>.env.example</code> 複製成 <code>.env</code>：<span class="cp"><code>copy .env.example .env</code></span>（Mac：<span class="cp"><code>cp .env.example .env</code></span>）。</li>
+        <li>執行 <span class="cp"><code>npm test</code></span>，全部通過；再執行 <span class="cp"><code>npm start</code></span>。</li>
+        <li>打開 <span class="cp">http://localhost:4300</span>，用你自己的 QS 帳號登入，看到右上角是你的名字。</li>
+      </ol></li>
+    <li>接下來每一段都一樣：請 AI 做一個功能 → <code>npm test</code> → 停掉 BFF（Ctrl+C）再 <code>npm start</code> → 在網頁上自己試。試過了再請它做下一段。</li>
+    <li>試出問題時，把<strong>你做了什麼、看到什麼</strong>（畫面上的字、錯誤代碼、追蹤編號）告訴 AI，請它找原因。不用自己猜是哪裡錯。</li>
+  </ol>
+  <div class="note"><p>一次叫 AI 做完全部，它也做得出來，但出錯時很難找是哪一段。一段一段做、每段都試，比較快。</p></div>
+  <div class="note"><p>可以叫 AI 參考你的個人工作檯：<span class="cp"><code>登入、呼叫 QS、錯誤處理的寫法，可以參考 D:\bff-course\學員起始包\進階\bff 的做法。</code></span> 這些部分兩個系統幾乎一樣。</p></div>
+  <div class="warn"><p>密碼只在 QS 網頁和你系統的登入畫面輸入，<strong>不要貼給 AI</strong>，也不要叫 AI 幫你登入。</p></div>
+</section>
+
+<section data-step data-min="40" data-title="驗收">
+  <h1>驗收</h1>
+  <div class="meta"></div>
+  <p>先照你 <code>規格.md</code> 裡的測試案例全部做一次。再照下面這張表，用<strong>需求</strong>的角度從頭跑一次。這張表只看「使用者有沒有得到他要的」，不管你怎麼設計。</p>
+  <table>
+    <tr><th>#</th><th>怎麼做</th><th>預期結果</th></tr>
+    <tr><td>1</td><td>發起一次訂餐，截止時間設 30 分鐘後</td><td>看得到這一團、這家的菜單，顯示還沒截止</td></tr>
+    <tr><td>2</td><td>用三個不同的名字登記，其中一人點兩樣、一人點兩份，加一個特別要求</td><td>每一筆都看得到是誰點的、點什麼、幾份、特別要求</td></tr>
+    <tr><td>3</td><td>看彙總</td><td>每樣東西的份數對；每個人要付的錢對；總金額對（自己用計算機算一次）</td></tr>
+    <tr><td>4</td><td>截止前，修改一筆的份數，取消一筆</td><td>彙總和金額跟著變</td></tr>
+    <tr><td>5</td><td>記錄其中一人已付款</td><td>看得到誰付了、誰還沒付，還差多少錢</td></tr>
+    <tr><td>6</td><td>另外發起一團，截止時間設 2 分鐘後；過了截止再試著登記、修改、取消</td><td>都做不到，畫面說明已經截止</td></tr>
+    <tr><td>7</td><td>把一樣東西改價，再看第 1 團</td><td>第 1 團已經點的金額不變；新點的才用新價格</td></tr>
+    <tr><td>8</td><td>再發起一團，選同一家</td><td>不用重新輸入菜單</td></tr>
+    <tr><td>9</td><td>查以前的訂餐</td><td>看得到第 1 團大家點了什麼</td></tr>
+    <tr><td>10</td><td>登出，再打開網頁</td><td>只看到登入畫面，看不到任何訂餐資料</td></tr>
+    <tr><td>11</td><td>用 administrator 登入 QS 網頁，打開你建的單元</td><td>看得到剛剛的資料，登記人的名字有記下來</td></tr>
+  </table>
+  <p>不一樣的地方，把看到的畫面文字、錯誤代碼告訴 AI，請它修好，修完再從那一項重試。</p>
+</section>
+
+<section data-step data-min="10" data-title="展示">
+  <h1>展示</h1>
+  <div class="meta"></div>
+  <p>每人約五分鐘，說這四件事：</p>
+  <ol class="steps">
+    <li><strong>怎麼用</strong>：從發起一次訂餐到收完錢，實際操作一次。</li>
+    <li><strong>QS 單元</strong>：建了哪些單元、為什麼這樣分。打開 QS 的欄位清單給大家看。</li>
+    <li><strong>規則上的決定</strong>：例如截止以後怎麼處理、改價怎麼保持舊單不變，你選了什麼、為什麼。</li>
+    <li><strong>最難的問題</strong>：卡在哪裡、怎麼發現原因、怎麼解決的。</li>
+  </ol>
+  <div class="note"><p>可以請 AI 幫你整理講稿：<span class="cp"><code>請照 需求.md 最後「要展示的」四點，根據我的規格和這次的對話，幫我整理五分鐘的展示重點，用條列。</code></span></p></div>
+</section>
+
+<section data-step data-min="0" data-title="常見問題">
+  <h1>常見問題</h1>
+  <div class="meta"></div>
+  <table>
+    <tr><th>看到</th><th>原因</th></tr>
+    <tr><td>登得進去，但什麼都查不到；新增後也看不到</td><td>你的帳號沒有這個單元的「查看」權限。QS 不報錯，只回空的。到「預設角色」的「許可權」勾好、保存</td></tr>
+    <tr><td>新增或修改時說 QS 權限不夠（<code>qs_denied</code>）</td><td>「預設角色」沒勾「新增」或「修改」。如果明明勾了還是不行：確認勾的是 QS 自動產生的那四個，不是你自己新增的權限</td></tr>
+    <tr><td>QS 裡找不到這個單元（<code>unit_not_found</code>）</td><td>給 AI 的單元編碼和 QS 裡的不一樣（大小寫也要一樣），或單元還沒建</td></tr>
+    <tr><td>存得進去，但某個欄位查回來一直是空的</td><td>給 AI 的資料庫欄位名稱打錯，或那個欄位在 QS 裡沒有建成功。打開 QS 的欄位清單對一次</td></tr>
+    <tr><td>參照欄位（例如品項）查回來沒有名稱</td><td>QS 的參照欄位要查「欄位名稱加 <code>$</code>」才有名稱，而且原本的欄位也要一起查。請 AI 照 <code>AGENTS.md</code> 第 7 節檢查</td></tr>
+    <tr><td>截止時間差了 8 小時</td><td>程式用了電腦的時區或 UTC。請 AI 照 <code>AGENTS.md</code> 第 9 節，「現在」一律用台北時間</td></tr>
+    <tr><td>程式說某個東西藏起來了，畫面上卻還看得到</td><td>CSS 的 <code>display</code> 蓋過了 HTML 的 <code>hidden</code>。把現象告訴 AI，它就知道怎麼修</td></tr>
+    <tr><td><code>npm start</code> 說 4300 被占用</td><td>已經有一個 BFF 在跑。找到那個終端機按 Ctrl+C，或在 <code>.env</code> 改 <code>PORT</code></td></tr>
+    <tr><td>在 QS 網頁登入後，系統就被登出了</td><td>同一個帳號在 QS 網頁登入，會把 BFF 那邊的 QS 登入擠掉。看 QS 網頁時用 administrator，或看完重新登入你的系統</td></tr>
+  </table>
+</section>
